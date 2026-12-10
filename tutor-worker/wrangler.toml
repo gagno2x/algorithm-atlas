@@ -1,0 +1,10 @@
+name = "atlas-tutor"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# The only origin allowed to call the tutor (your GitHub Pages site).
+ALLOWED_ORIGIN = "https://gagno2x.github.io"
+
+# Secret, never committed:  npx wrangler secret put ANTHROPIC_API_KEY

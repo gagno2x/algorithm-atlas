@@ -1,5 +1,6 @@
 import { createContext, useContext, useSyncExternalStore } from "react";
 import type { HarnessPayload, HarnessResult } from "./harness";
+import type { TraceResult } from "./tracer";
 import type { WorkerIn, WorkerOut } from "./py.worker";
 
 /**
@@ -19,7 +20,11 @@ export interface Runner {
   /** Start loading Python if it is not loaded yet. Safe to call many times. */
   warm(): void;
   run(payload: HarnessPayload, timeoutMs?: number): Promise<RunOutcome>;
+  /** Trace code line by line (code explorer). Optional so test fakes need not implement it. */
+  trace?(code: string, limit?: number, timeoutMs?: number): Promise<TraceOutcome>;
 }
+
+export type TraceOutcome = ({ kind: "done" } & TraceResult) | { kind: "timeout" } | { kind: "load-error"; message: string };
 
 export const DEFAULT_TIMEOUT_MS = 5000;
 
@@ -119,6 +124,35 @@ class PyodideRunner implements Runner {
         else if (m.type === "run-error") resolve({ kind: "load-error", message: m.message });
       });
       w.postMessage({ type: "run", id, payload } satisfies WorkerIn);
+    });
+  };
+
+  trace = async (code: string, limit = 400, timeoutMs = 6000): Promise<TraceOutcome> => {
+    if (typeof Worker === "undefined") return { kind: "load-error", message: "Web Workers are not available" };
+    try {
+      await this.ensure();
+    } catch (err) {
+      return { kind: "load-error", message: String(err) };
+    }
+    const w = this.worker!;
+    const id = this.nextId++;
+    this.set("running");
+    return new Promise<TraceOutcome>((resolve) => {
+      const timer = window.setTimeout(() => {
+        this.pending.delete(id);
+        w.terminate();
+        this.worker = null;
+        this.ready = null;
+        resolve({ kind: "timeout" });
+        this.warm();
+      }, timeoutMs);
+      this.pending.set(id, (m) => {
+        window.clearTimeout(timer);
+        this.set("ready");
+        if (m.type === "result") resolve({ kind: "done", ...(JSON.parse(m.json) as TraceResult) });
+        else if (m.type === "run-error") resolve({ kind: "load-error", message: m.message });
+      });
+      w.postMessage({ type: "trace", id, code, limit } satisfies WorkerIn);
     });
   };
 }

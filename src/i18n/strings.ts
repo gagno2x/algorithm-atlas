@@ -1,8 +1,8 @@
 export type Lang = "en" | "ka" | "ru";
 export const LANGS: { id: Lang; label: string; name: string }[] = [
-  { id: "ka", label: "ქა", name: "ქართული" },
   { id: "en", label: "En", name: "English" },
   { id: "ru", label: "Ру", name: "Русский" },
+  { id: "ka", label: "ქა", name: "ქართული" },
 ];
 
 export type ChapterId = "kidney" | "ambulance" | "cargo" | "vaccine" | "quake" | "school";

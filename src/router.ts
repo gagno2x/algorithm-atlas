@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 
 /**
  * Tiny hash router (works on any static host, including GitHub Pages).
- * Routes: #/  #/algorithms  #/algorithms/<chapter>  #/python  #/python/<problem>  #/sat  #/sat/<problem>
+ * Routes: #/  #/algorithms[/<chapter>]  #/python[/<problem>]  #/sat[/<problem>]
+ *         #/learn[/<topic>]  #/paths[/<path>]  #/projects[/<project>]  #/progress  #/explore
  */
-export type Section = "home" | "algorithms" | "python" | "sat";
+export type Section = "home" | "algorithms" | "python" | "sat" | "learn" | "paths" | "projects" | "progress" | "explore";
+const SECTIONS: Section[] = ["algorithms", "python", "sat", "learn", "paths", "projects", "progress", "explore"];
 export interface Route {
   section: Section;
   /** chapter id, problem id, or undefined */
@@ -14,7 +16,7 @@ export interface Route {
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const [s, item] = parts;
-  if (s === "algorithms" || s === "python" || s === "sat") return { section: s, item: item ? decodeURIComponent(item) : undefined };
+  if (SECTIONS.includes(s as Section)) return { section: s as Section, item: item ? decodeURIComponent(item) : undefined };
   return { section: "home" };
 }
 

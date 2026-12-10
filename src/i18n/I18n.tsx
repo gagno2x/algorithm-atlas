@@ -13,8 +13,8 @@ const KEY = "atsl-lang";
 function initialLang(): Lang {
   const saved = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
   if (saved === "en" || saved === "ka" || saved === "ru") return saved;
-  const nav = typeof navigator !== "undefined" ? navigator.language.slice(0, 2) : "en";
-  return nav === "ka" || nav === "ru" ? nav : "en";
+  // English is the default for every first visit; the choice is remembered once a visitor switches.
+  return "en";
 }
 
 export function I18nProvider({ children, lang: forced }: { children: ReactNode; lang?: Lang }) {

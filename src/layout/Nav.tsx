@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { Trophy } from "lucide-react";
 import { LANGS } from "../i18n/strings";
 import { useI18n } from "../i18n/I18n";
 import { SITE } from "../i18n/site";
@@ -9,7 +10,9 @@ import { href, type Section } from "../router";
 import { Tooltip } from "../ui/Tooltip";
 import { cn } from "../ui/cn";
 
-const SECTIONS: Exclude<Section, "home">[] = ["algorithms", "python", "sat"];
+const SECTIONS: Exclude<Section, "home">[] = ["learn", "paths", "projects", "algorithms", "python", "sat"];
+/** Sections that light up a nav item other than their own. */
+const ALIAS: Partial<Record<Section, Section>> = { progress: "learn", explore: "learn" };
 
 /** T1 Veil navigation: brand, the three tracks, language switch. On the algorithms page, a chapter progress line on mobile. */
 export function Nav({ section, chapter }: { section: Section; chapter: number }) {
@@ -39,9 +42,9 @@ export function Nav({ section, chapter }: { section: Section; chapter: number })
           <span className="text-[0.98rem] leading-tight font-bold max-lg:hidden">{s.brand}</span>
         </a>
 
-        <ul className="order-last -mx-1 flex w-full min-w-0 items-center gap-1 pt-1.5 md:order-none md:mx-auto md:w-auto md:pt-0">
+        <ul className="no-scrollbar order-last -mx-1 flex w-full min-w-0 items-center gap-1 overflow-x-auto pt-1.5 md:order-none md:mx-auto md:w-auto md:pt-0">
           {SECTIONS.map((id) => {
-            const on = section === id;
+            const on = (ALIAS[section] ?? section) === id;
             return (
               <li key={id}>
                 <a
@@ -66,7 +69,15 @@ export function Nav({ section, chapter }: { section: Section; chapter: number })
           })}
         </ul>
 
-        <div role="group" aria-label="Language" className="glass-bench ml-auto flex shrink-0 gap-0.5 p-1 md:ml-0">
+        <a
+          href={href("progress")}
+          aria-label={s.nav.progress}
+          aria-current={section === "progress" ? "page" : undefined}
+          className={cn("btn btn-icon ml-auto size-10 shrink-0 md:ml-0", section === "progress" && "text-[#FFB23F]")}
+        >
+          <Trophy size={18} strokeWidth={1.9} />
+        </a>
+        <div role="group" aria-label="Language" className="glass-bench flex shrink-0 gap-0.5 p-1">
           {LANGS.map((l) => (
             <Tooltip key={l.id} content={l.name} side="bottom">
               <button

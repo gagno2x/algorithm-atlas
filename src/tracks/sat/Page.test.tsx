@@ -14,7 +14,7 @@ beforeEach(() => {
   resetProgressCache();
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
   globalThis.requestAnimationFrame ??= ((cb: FrameRequestCallback) =>
-    setTimeout(() => cb(0), 0)) as typeof requestAnimationFrame;
+    setTimeout(() => cb(0), 0)) as unknown as typeof requestAnimationFrame;
 });
 
 const tree = (item?: string, lang: Lang = "en") => (

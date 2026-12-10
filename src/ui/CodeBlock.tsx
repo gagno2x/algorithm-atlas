@@ -22,8 +22,8 @@ function highlight(code: string): ReactNode[] {
 }
 
 /** A glass code panel with syntax colours, line numbers and a copy button. */
-export function CodeBlock({ code, label, copyLabel, copiedLabel, footer }: { code: string; label: string; copyLabel: string; copiedLabel: string; footer?: ReactNode }) {
-  const nodes = useMemo(() => highlight(code), [code]);
+export function CodeBlock({ code, label, copyLabel, copiedLabel, footer, plain }: { code: string; label: string; copyLabel: string; copiedLabel: string; footer?: ReactNode; /** Not Python: show without Python highlighting. */ plain?: boolean }) {
+  const nodes = useMemo(() => (plain ? [code] : highlight(code)), [code, plain]);
   const lines = code.split("\n").length;
   const [copied, setCopied] = useState(false);
   return (

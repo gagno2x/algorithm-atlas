@@ -53,7 +53,7 @@ export function StepBar({ s, keyEvents = [], className }: { s: Stepper; keyEvent
         <RSlider.Thumb className="block size-4 rounded-full border-2 border-[var(--accent)] bg-glacier shadow-[0_2px_10px_rgb(6_10_24/.6)] transition-[width,height] duration-150 hover:size-5" />
       </RSlider.Root>
 
-      <div className="glass-bench flex h-14 items-center gap-1 self-start p-1.5 pr-4 max-sm:self-stretch">
+      <div className="glass-bench flex min-h-14 flex-wrap items-center gap-1 self-start p-1.5 pr-4 max-sm:self-stretch">
         <button type="button" className="btn btn-icon" onClick={s.reset} aria-label={t.controls.reset} title={t.controls.reset}>
           <RotateCcw size={18} strokeWidth={1.75} />
         </button>
@@ -95,7 +95,7 @@ export function StepBar({ s, keyEvents = [], className }: { s: Stepper; keyEvent
           <SkipForward size={18} strokeWidth={1.75} />
         </button>
 
-        <div role="group" aria-label={t.controls.speed} className="ml-2 flex rounded-full bg-ink/40 p-0.5 max-sm:hidden">
+        <div role="group" aria-label={t.controls.speed} className="ml-2 flex rounded-full bg-ink/40 p-0.5">
           {SPEEDS.map((sp) => (
             <button
               key={sp}

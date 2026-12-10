@@ -7,10 +7,16 @@ import { Nav } from "./layout/Nav";
 import { Outro } from "./layout/Outro";
 import { Home } from "./pages/Home";
 import { useRoute } from "./router";
+import { setPageContext } from "./learn/tutor/bus";
+import { TutorPanel } from "./learn/tutor/TutorPanel";
 
 const AlgorithmsPage = lazy(() => import("./pages/AlgorithmsPage").then((m) => ({ default: m.AlgorithmsPage })));
 const PythonPage = lazy(() => import("./tracks/python/Page"));
 const SatPage = lazy(() => import("./tracks/sat/Page"));
+const LearnApp = lazy(() => import("./learn/LearnApp"));
+const LEARN = ["learn", "paths", "projects", "progress", "explore"] as const;
+type LearnSection = (typeof LEARN)[number];
+const isLearn = (s: string): s is LearnSection => (LEARN as readonly string[]).includes(s);
 
 function Page() {
   const route = useRoute();
@@ -26,6 +32,8 @@ function Page() {
     const s = SITE[lang];
     const name = route.section === "home" ? "" : s.nav[route.section];
     document.title = name ? `${name} · ${s.brand}` : s.brand;
+    // Learn pages describe themselves to the tutor; elsewhere the section name is the context.
+    if (!isLearn(route.section)) setPageContext({ topic: name || s.brand });
   }, [route.section, lang]);
 
   return (
@@ -38,9 +46,11 @@ function Page() {
           {route.section === "algorithms" && <AlgorithmsPage item={route.item} onChapter={setChapter} />}
           {route.section === "python" && <PythonPage item={route.item} />}
           {route.section === "sat" && <SatPage item={route.item} />}
+          {isLearn(route.section) && <LearnApp section={route.section} item={route.item} />}
         </Suspense>
       </main>
       <Outro />
+      <TutorPanel />
     </>
   );
 }

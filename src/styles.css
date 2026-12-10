@@ -1128,3 +1128,204 @@
 .code-block .tok-propertyName {
   color: #8fd3ff;
 }
+
+/* ---------- Learn: visualizations, lessons, exercises ---------- */
+.inline-code {
+  font-family: "Cascadia Code", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.08em 0.4em;
+  border-radius: 6px;
+  background: rgb(238 243 255 / 0.07);
+  border: 1px solid rgb(238 243 255 / 0.1);
+  color: #dfe7ff;
+  overflow-wrap: anywhere;
+}
+.viz-stage {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgb(106 92 255 / 0.08), transparent 60%),
+    rgb(15 23 48 / 0.55);
+  border: 1px solid rgb(238 243 255 / 0.07);
+}
+.viz-code {
+  background: rgb(10 15 32 / 0.7);
+  border: 1px solid rgb(238 243 255 / 0.07);
+  color: #dfe7ff;
+}
+.viz-line-on {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  box-shadow: inset 3px 0 0 var(--accent);
+  transition: background var(--quick) var(--ease-out);
+}
+.viz-input {
+  min-height: 42px;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  background: rgb(10 15 32 / 0.6);
+  border: 1px solid rgb(238 243 255 / 0.14);
+  color: var(--color-glacier);
+  font-size: 0.9rem;
+  transition: border-color var(--quick) var(--ease-out), box-shadow var(--quick) var(--ease-out);
+}
+.viz-input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.viz-input[aria-invalid="true"] {
+  border-color: #f24e6e;
+}
+select.viz-input {
+  padding-right: 2rem;
+}
+select.viz-input option {
+  background: #121a36;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgb(238 243 255 / 0.12);
+  background: rgb(238 243 255 / 0.03);
+  color: var(--color-glacier);
+  text-align: left;
+  transition: border-color var(--quick) var(--ease-out), background var(--quick) var(--ease-out), transform var(--instant) var(--ease-out);
+}
+.option:hover:not(:disabled) {
+  border-color: rgb(238 243 255 / 0.28);
+  background: rgb(238 243 255 / 0.06);
+}
+.option:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.option-dot {
+  margin-top: 0.3rem;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid rgb(238 243 255 / 0.35);
+  transition: all var(--quick) var(--ease-out);
+}
+.option.is-picked {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.option.is-picked .option-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px #121a36;
+}
+.option.is-ok {
+  border-color: #5ee6c1;
+  background: rgb(94 230 193 / 0.09);
+}
+.option.is-ok .option-dot {
+  border-color: #5ee6c1;
+  background: #5ee6c1;
+  box-shadow: inset 0 0 0 2px #121a36;
+}
+.option.is-bad {
+  border-color: #f24e6e;
+  background: rgb(242 78 110 / 0.08);
+}
+.option.is-bad .option-dot {
+  border-color: #f24e6e;
+}
+.option:disabled {
+  cursor: default;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgb(238 243 255 / 0.12);
+  background: rgb(18 26 54 / 0.7);
+  cursor: grab;
+}
+.order-item.is-ok {
+  border-color: rgb(94 230 193 / 0.6);
+}
+.order-item.is-bad {
+  border-color: rgb(242 78 110 / 0.6);
+}
+
+.code-line-btn {
+  min-height: 28px;
+  align-items: center;
+  transition: background var(--quick) var(--ease-out);
+}
+.code-line-btn:hover {
+  background: rgb(238 243 255 / 0.05);
+}
+.code-line-btn.is-selected {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.code-line-btn.is-ok {
+  background: rgb(94 230 193 / 0.14);
+  box-shadow: inset 3px 0 0 #5ee6c1;
+}
+.code-line-btn.is-bad {
+  background: rgb(242 78 110 / 0.14);
+  box-shadow: inset 3px 0 0 #f24e6e;
+}
+
+.fill-input {
+  display: inline-block;
+  margin: 0 0.15em;
+  padding: 0.05em 0.45em;
+  border-radius: 7px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--color-glacier);
+  font-size: inherit;
+  line-height: 1.5;
+}
+.fill-input:focus-visible {
+  outline: none;
+  border-style: solid;
+  border-color: var(--accent);
+}
+.fill-input.is-bad {
+  border-color: #f24e6e;
+}
+.fill-input.is-ok {
+  border: 1px solid #5ee6c1;
+  background: rgb(94 230 193 / 0.1);
+}
+
+.feedback {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+}
+.feedback-wrong {
+  border: 1px solid rgb(242 78 110 / 0.35);
+  background: rgb(242 78 110 / 0.07);
+}
+.feedback-ok {
+  border: 1px solid rgb(94 230 193 / 0.35);
+  background: rgb(94 230 193 / 0.07);
+}
+.exercise-done {
+  box-shadow: inset 0 0 0 1px rgb(94 230 193 / 0.22);
+}
+
+.lesson h2 {
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

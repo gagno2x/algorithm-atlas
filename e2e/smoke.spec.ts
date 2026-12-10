@@ -59,6 +59,22 @@ test("sat track starts a practice session with a rendered question", async ({ pa
   await page.goto("/#/sat");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("SAT");
   await page.goto("/#/sat/practice");
-  await expect(page.locator(".katex").first()).toBeVisible({ timeout: 20_000 });
+  // Questions are drawn at random and not all contain formulas, so wait for the question itself.
+  await expect(page.getByRole("heading", { level: 1, name: /Question 1 of/ })).toBeVisible({ timeout: 20_000 });
+  expect(errors).toEqual([]);
+});
+
+test("learn hub opens a lesson, checks an answer and shows the tutor honestly", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto("/#/learn");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.goto("/#/learn/http");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("HTTP");
+  const quiz = page.getByRole("radiogroup").first().locator("xpath=..");
+  await page.getByRole("radio", { name: "403 Forbidden" }).click();
+  await quiz.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText(/\+\d+/).first()).toBeVisible();
+  await page.getByRole("button", { name: "CS tutor" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
   expect(errors).toEqual([]);
 });

@@ -7,7 +7,7 @@ export interface SiteText {
   heroSub: string;
   heroCta: string;
   by: string;
-  nav: { home: string; algorithms: string; python: string; sat: string };
+  nav: { home: string; algorithms: string; python: string; sat: string; learn: string; paths: string; projects: string; progress: string; explore: string };
   tracksTitle: string;
   tracksSub: string;
   tracks: Record<
@@ -30,7 +30,7 @@ const en: SiteText = {
     "SAT math practice, Python problems that run right in your browser, and interactive algorithms you can watch, play and try to beat. Made by a high-school student in Tbilisi.",
   heroCta: "Choose a track",
   by: "A project by David Gagnidze, Tbilisi",
-  nav: { home: "Home", algorithms: "Algorithms", python: "Python", sat: "SAT Math" },
+  nav: { home: "Home", algorithms: "Labs", python: "Python", sat: "SAT Math", learn: "Learn", paths: "Paths", projects: "Projects", progress: "Progress", explore: "Code explorer" },
   tracksTitle: "Three ways in",
   tracksSub: "Each track stands on its own. Progress is saved in your browser, no account needed.",
   tracks: {
@@ -75,7 +75,7 @@ const ru: SiteText = {
     "Тренажёр математики SAT, задачи на Python, которые запускаются прямо в браузере, и интерактивные алгоритмы, которые можно смотреть, трогать и пытаться обыграть. Сделал школьник из Тбилиси.",
   heroCta: "Выбрать раздел",
   by: "Проект Давида Гагнидзе, Тбилиси",
-  nav: { home: "Главная", algorithms: "Алгоритмы", python: "Python", sat: "SAT Math" },
+  nav: { home: "Главная", algorithms: "Лаборатории", python: "Python", sat: "SAT Math", learn: "Учёба", paths: "Пути", projects: "Проекты", progress: "Прогресс", explore: "Разбор кода" },
   tracksTitle: "Три раздела",
   tracksSub: "Каждый раздел самостоятельный. Прогресс сохраняется в браузере, аккаунт не нужен.",
   tracks: {
@@ -120,7 +120,7 @@ const ka: SiteText = {
     "SAT-ის მათემატიკის სავარჯიშოები, Python-ის ამოცანები, რომლებიც პირდაპირ ბრაუზერში ეშვება, და ინტერაქტიული ალგორითმები, რომელთა ნახვა, შეხება და დამარცხების ცდაც შეგიძლიათ. შექმნა თბილისელმა მოსწავლემ.",
   heroCta: "აირჩიეთ განყოფილება",
   by: "დავით გაგნიძის პროექტი, თბილისი",
-  nav: { home: "მთავარი", algorithms: "ალგორითმები", python: "Python", sat: "SAT Math" },
+  nav: { home: "მთავარი", algorithms: "ლაბორატორიები", python: "Python", sat: "SAT Math", learn: "სწავლა", paths: "გზები", projects: "პროექტები", progress: "პროგრესი", explore: "კოდის მიმომხილველი" },
   tracksTitle: "სამი განყოფილება",
   tracksSub: "ყოველი განყოფილება დამოუკიდებელია. პროგრესი ბრაუზერში ინახება, ანგარიში საჭირო არ არის.",
   tracks: {

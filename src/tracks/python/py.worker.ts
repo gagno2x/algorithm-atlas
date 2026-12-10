@@ -3,11 +3,12 @@
  * so neither Pyodide nor this worker touches the initial bundle.
  */
 import { HARNESS_PY, type HarnessPayload } from "./harness";
+import { TRACER_PY } from "./tracer";
 
 const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.mjs";
 
 interface PyProxyFn {
-  (arg: string): string;
+  (arg: string, limit?: number): string;
   destroy?: () => void;
 }
 interface PyodideLike {
@@ -15,7 +16,7 @@ interface PyodideLike {
   globals: { get(name: string): PyProxyFn };
 }
 
-export type WorkerIn = { type: "init" } | { type: "run"; id: number; payload: HarnessPayload };
+export type WorkerIn = { type: "init" } | { type: "run"; id: number; payload: HarnessPayload } | { type: "trace"; id: number; code: string; limit: number };
 export type WorkerOut =
   | { type: "stage"; stage: "download" | "boot" }
   | { type: "ready" }
@@ -34,6 +35,7 @@ async function boot(): Promise<PyodideLike> {
   post({ type: "stage", stage: "boot" });
   const py = await mod.loadPyodide();
   py.runPython(HARNESS_PY);
+  py.runPython(TRACER_PY);
   return py;
 }
 
@@ -55,6 +57,18 @@ ctx.onmessage = async (e: MessageEvent<WorkerIn>) => {
       post({ type: "ready" });
     } catch (err) {
       post({ type: "init-error", message: String(err) });
+    }
+    return;
+  }
+  if (msg.type === "trace") {
+    try {
+      const py = await ensure();
+      const fn = py.globals.get("__atlas_trace");
+      const json = fn(msg.code, msg.limit);
+      fn.destroy?.();
+      post({ type: "result", id: msg.id, json });
+    } catch (err) {
+      post({ type: "run-error", id: msg.id, message: String(err) });
     }
     return;
   }
