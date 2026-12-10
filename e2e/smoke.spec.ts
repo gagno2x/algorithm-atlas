@@ -141,3 +141,16 @@ test("a path stage checkpoint marks lessons as known without solving exercises, 
   await expect(page.locator(".state-chip")).toHaveText(/Marked as known/);
   expect(errors).toEqual([]);
 });
+
+test("practice serves lesson exercises without the lesson and counts a solve", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto("/#/practice/topic:strings");
+  await expect(page.getByText("Exercise 1 of 4")).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("radio", { name: "bil si" }).click();
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await expect(page.getByText(/^Correct/)).toBeVisible();
+  await expect(page.getByText("1 of 4 solved")).toBeVisible();
+  await page.getByRole("button", { name: /Next/ }).click();
+  await expect(page.getByText("Exercise 2 of 4")).toBeVisible();
+  expect(errors).toEqual([]);
+});

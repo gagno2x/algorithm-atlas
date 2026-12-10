@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Check, Hammer } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Dumbbell, Hammer } from "lucide-react";
 import { useI18n } from "../../i18n/I18n";
 import { RevealHeading } from "../../layout/Reveal";
 import { href } from "../../router";
@@ -12,6 +12,7 @@ import { PROJECT_POINTS, recordCheck, toggleProject, useLearnProgress } from "..
 import { Checkpoint, type CheckOutcome } from "../Checkpoint";
 import { checkQuestions, lastVisitedIn, lessonState, pathNext, pathStatus, placementQuestions, placementStart, stageStatus, titleOfItem } from "../journey";
 import { UIJ } from "../uiJourney";
+import { UIP } from "../uiPractice";
 import { Rich } from "../Rich";
 import { setPageContext } from "../tutor/bus";
 import { UI } from "../ui";
@@ -149,6 +150,9 @@ export function PathView({ path }: { path: LearningPath }) {
               {j.continueLast}: {titleOfItem(last, lang)}
             </a>
           )}
+          <a href={href("practice", `path:${path.id}`)} className="btn btn-ghost">
+            <Dumbbell size={18} /> {UIP[lang].thisPath}
+          </a>
         </div>
         <p className="t-small measure text-mist">{j.orderNote}</p>
       </header>

@@ -1842,7 +1842,8 @@ select.viz-input option {
 .level-chip:hover {
   background: rgb(238 243 255 / 0.05);
 }
-.level-chip[aria-pressed="true"] {
+.level-chip[aria-pressed="true"],
+.level-chip[aria-current="true"] {
   background: color-mix(in oklab, var(--accent) 14%, transparent);
   box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 70%, transparent);
 }
@@ -1989,4 +1990,54 @@ select.viz-input option {
   font-size: 0.85rem;
   color: var(--color-glacier);
   background: rgb(238 243 255 / 0.05);
+}
+
+/* Practice page: filter rows, the lesson picker and the solved bar. */
+.practice-row {
+  display: grid;
+  gap: 8px;
+  align-items: start;
+}
+@media (min-width: 720px) {
+  .practice-row {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 14px;
+  }
+  .practice-row > .stage-label {
+    padding-top: 9px;
+  }
+}
+.practice-select {
+  height: 36px;
+  width: 15rem;
+  max-width: 100%;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-glacier);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.12);
+  cursor: pointer;
+}
+.practice-select:hover {
+  background: rgb(238 243 255 / 0.05);
+}
+.practice-select option,
+.practice-select optgroup {
+  background: #0d1124;
+  color: var(--color-glacier);
+}
+.practice-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(238 243 255 / 0.08);
+  overflow: hidden;
+}
+.practice-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #5ee6c1;
+  transition: width var(--quick) var(--ease-out);
 }

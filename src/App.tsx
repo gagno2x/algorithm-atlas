@@ -15,7 +15,7 @@ const AlgorithmsPage = lazy(() => import("./pages/AlgorithmsPage").then((m) => (
 const PythonPage = lazy(() => import("./tracks/python/Page"));
 const SatPage = lazy(() => import("./tracks/sat/Page"));
 const LearnApp = lazy(() => import("./learn/LearnApp"));
-const LEARN = ["learn", "paths", "projects", "progress", "explore"] as const;
+const LEARN = ["learn", "practice", "paths", "projects", "progress", "explore"] as const;
 type LearnSection = (typeof LEARN)[number];
 const isLearn = (s: string): s is LearnSection => (LEARN as readonly string[]).includes(s);
 

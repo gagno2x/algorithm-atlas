@@ -10,7 +10,7 @@ import { href, type Section } from "../router";
 import { Tooltip } from "../ui/Tooltip";
 import { cn } from "../ui/cn";
 
-const SECTIONS: Exclude<Section, "home">[] = ["learn", "paths", "projects", "algorithms", "python", "sat"];
+const SECTIONS: Exclude<Section, "home">[] = ["learn", "practice", "paths", "projects", "algorithms", "python", "sat"];
 /** Sections that light up a nav item other than their own. */
 const ALIAS: Partial<Record<Section, Section>> = { progress: "learn", explore: "learn" };
 
@@ -36,10 +36,10 @@ export function Nav({ section, chapter }: { section: Section; chapter: number })
       <a href="#main" className="sr-only-focusable btn btn-bead absolute top-2 left-2 z-50">
         {t.skipIntro}
       </a>
-      <nav aria-label={s.brand} className="mx-auto flex max-w-[1360px] flex-wrap items-center gap-x-3 px-[var(--page-x)] max-md:pt-2.5 max-md:pb-1.5 md:h-[var(--nav-h)]">
+      <nav aria-label={s.brand} className="mx-auto flex max-w-[1360px] flex-wrap items-center gap-x-3 md:flex-nowrap px-[var(--page-x)] max-md:pt-2.5 max-md:pb-1.5 md:h-[var(--nav-h)]">
         <a href={href("home")} className="flex shrink-0 items-center gap-3 rounded-xl" aria-label={s.nav.home}>
           <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={32} height={32} className="rounded-[10px]" />
-          <span className="text-[0.98rem] leading-tight font-bold max-lg:hidden">{s.brand}</span>
+          <span className="text-[0.98rem] leading-tight font-bold max-xl:hidden">{s.brand}</span>
         </a>
 
         <ul className="no-scrollbar order-last -mx-1 flex w-full min-w-0 items-center gap-1 overflow-x-auto pt-1.5 md:order-none md:mx-auto md:w-auto md:pt-0">
@@ -51,7 +51,7 @@ export function Nav({ section, chapter }: { section: Section; chapter: number })
                   href={href(id)}
                   aria-current={on ? "page" : undefined}
                   className={cn(
-                    "relative flex h-9 items-center rounded-full px-2.5 text-[0.84rem] font-semibold whitespace-nowrap transition-colors duration-150 sm:px-3.5 sm:text-[0.9rem]",
+                    "relative flex h-9 items-center rounded-full px-2.5 text-[0.84rem] font-semibold whitespace-nowrap transition-colors duration-150 xl:px-3.5 xl:text-[0.9rem]",
                     on ? "text-glacier" : "text-mist hover:text-glacier",
                   )}
                 >

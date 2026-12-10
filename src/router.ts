@@ -3,10 +3,10 @@ import { useEffect, useState } from "react";
 /**
  * Tiny hash router (works on any static host, including GitHub Pages).
  * Routes: #/  #/algorithms[/<chapter>]  #/python[/<problem>]  #/sat[/<problem>]
- *         #/learn[/<topic>]  #/paths[/<path>]  #/projects[/<project>]  #/progress  #/explore
+ *         #/learn[/<topic>]  #/paths[/<path>]  #/projects[/<project>]  #/progress  #/explore  #/practice[/path:<id>|topic:<id>]
  */
-export type Section = "home" | "algorithms" | "python" | "sat" | "learn" | "paths" | "projects" | "progress" | "explore";
-const SECTIONS: Section[] = ["algorithms", "python", "sat", "learn", "paths", "projects", "progress", "explore"];
+export type Section = "home" | "algorithms" | "python" | "sat" | "learn" | "paths" | "projects" | "progress" | "explore" | "practice";
+const SECTIONS: Section[] = ["algorithms", "python", "sat", "learn", "paths", "projects", "progress", "explore", "practice"];
 export interface Route {
   section: Section;
   /** chapter id, problem id, or undefined */

@@ -4,13 +4,14 @@ import { href, type Section } from "../router";
 import { PATH_BY_ID, PROJECT_BY_ID, TOPIC_BY_ID } from "./content";
 import { ExplorePage } from "./pages/ExplorePage";
 import { Hub } from "./pages/Hub";
+import { PracticePage } from "./pages/PracticePage";
 import { PathsList, PathView, ProjectsList, ProjectView } from "./pages/PathsProjects";
 import { ProgressPage } from "./pages/ProgressPage";
 import { TopicPage } from "./pages/TopicPage";
 import { setPageContext } from "./tutor/bus";
 import { UI } from "./ui";
 
-type LearnSection = Extract<Section, "learn" | "paths" | "projects" | "progress" | "explore">;
+type LearnSection = Extract<Section, "learn" | "practice" | "paths" | "projects" | "progress" | "explore">;
 
 /** Everything under #/learn, #/paths, #/projects, #/progress and #/explore. Loaded lazily with its content. */
 export default function LearnApp({ section, item }: { section: LearnSection; item?: string }) {
@@ -36,6 +37,7 @@ export default function LearnApp({ section, item }: { section: LearnSection; ite
     else missing = true;
   } else if (section === "progress") page = <ProgressPage />;
   else if (section === "explore") page = <ExplorePage />;
+  else if (section === "practice") page = <PracticePage item={item} />;
 
   if (missing)
     page = (

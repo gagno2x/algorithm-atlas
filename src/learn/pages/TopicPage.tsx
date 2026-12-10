@@ -1,5 +1,5 @@
 import { useEffect, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Check, Clock } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Check, Clock } from "lucide-react";
 import { useI18n } from "../../i18n/I18n";
 import { href } from "../../router";
 import { cn } from "../../ui/cn";
@@ -9,6 +9,8 @@ import { Lesson } from "../Lesson";
 import { forgetKnown, recordVisit, TOPIC_BONUS, toggleSaved, useLearnProgress } from "../progress";
 import { lessonState, placesOf, titleOfItem } from "../journey";
 import { UIJ } from "../uiJourney";
+import { UIP } from "../uiPractice";
+import { jumpToId } from "../../motion/SmoothScroll";
 import { setPageContext } from "../tutor/bus";
 import { UI } from "../ui";
 import type { Topic } from "../types";
@@ -75,6 +77,11 @@ export function TopicPage({ topic }: { topic: Topic }) {
           <button type="button" className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 text-mist transition-colors hover:text-glacier" aria-pressed={isSaved} onClick={() => toggleSaved(topic.id)}>
             {isSaved ? <BookmarkCheck size={15} className="text-[var(--accent)]" /> : <Bookmark size={15} />} {isSaved ? j.saved : j.save}
           </button>
+          {topic.exercises.length > 0 && (
+            <button type="button" className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 text-mist transition-colors hover:text-glacier" onClick={() => jumpToId("practice-h", -110)}>
+              <ArrowDown size={15} /> {UIP[lang].toExercises}
+            </button>
+          )}
         </div>
         {state !== "new" && state !== "done" && (
           <p className="t-small measure text-mist">

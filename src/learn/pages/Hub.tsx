@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Check, Clock, Code2, Search, Trophy } from "lucide-react";
+import { ArrowRight, Check, Clock, Code2, Dumbbell, Search, Trophy } from "lucide-react";
 import { useI18n } from "../../i18n/I18n";
 import { RevealHeading } from "../../layout/Reveal";
 import { jumpToId } from "../../motion/SmoothScroll";
@@ -12,6 +12,7 @@ import { UI } from "../ui";
 import type { Topic } from "../types";
 import { lessonState, pathStatus } from "../journey";
 import { UIJ } from "../uiJourney";
+import { UIP } from "../uiPractice";
 import { DailyChallenge } from "./DailyChallenge";
 import { KnowledgeMap } from "./KnowledgeMap";
 import { usePoints } from "./usePoints";
@@ -90,6 +91,16 @@ export function Hub() {
               <ArrowRight size={18} />
             </a>
           )}
+          <a href={href("practice")} className="glass-stack group flex items-center gap-4 rounded-[22px] p-5 transition-transform duration-200 hover:-translate-y-0.5">
+            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#4F9DFF]/12 text-[#4F9DFF]">
+              <Dumbbell size={22} />
+            </span>
+            <span className="flex min-w-0 flex-col">
+              <span className="t-body font-semibold text-glacier">{UIP[lang].hubTitle}</span>
+              <span className="t-small line-clamp-2 text-mist">{UIP[lang].hubSub(totalEx)}</span>
+            </span>
+            <ArrowRight size={18} className="ml-auto shrink-0 text-mist transition-transform group-hover:translate-x-1" />
+          </a>
           <a href={href("explore")} className="glass-stack group flex items-center gap-4 rounded-[22px] p-5 transition-transform duration-200 hover:-translate-y-0.5">
             <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#5EE6C1]/12 text-[#5EE6C1]">
               <Code2 size={22} />
