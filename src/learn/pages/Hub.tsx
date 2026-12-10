@@ -1,14 +1,18 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Check, Clock, Code2, Search, Trophy } from "lucide-react";
 import { useI18n } from "../../i18n/I18n";
 import { RevealHeading } from "../../layout/Reveal";
-import { href } from "../../router";
+import { jumpToId } from "../../motion/SmoothScroll";
+import { clearLearnArea, href, peekLearnArea } from "../../router";
 import { cn } from "../../ui/cn";
-import { AREAS, PATHS, TOPIC_BY_ID, TOPICS, topicDone, topicRatio } from "../content";
+import { AREAS, PATHS, TOPIC_BY_ID, TOPICS, topicRatio } from "../content";
 import { useLearnProgress } from "../progress";
 import { UI } from "../ui";
 import type { Topic } from "../types";
+import { lessonState, pathStatus } from "../journey";
+import { UIJ } from "../uiJourney";
+import { DailyChallenge } from "./DailyChallenge";
 import { KnowledgeMap } from "./KnowledgeMap";
 import { usePoints } from "./usePoints";
 
@@ -26,6 +30,25 @@ export function Hub() {
   const last = Object.entries(prog.visits).sort((a, b) => b[1] - a[1])[0];
   const lastTopic = last ? TOPIC_BY_ID[last[0]] : undefined;
   const totalEx = TOPICS.reduce((s, t) => s + t.exercises.length, 0);
+
+  // Arriving from a node of the hero tree: start at that area (after the router's scroll-to-top).
+  useEffect(() => {
+    const area = peekLearnArea();
+    if (!area) return;
+    // Jump once the hub has rendered, and once more after late layout (fonts, lazy panels) has settled.
+    const first = window.setTimeout(() => {
+      clearLearnArea();
+      jumpToId(area, -96);
+    }, 60);
+    const settle = window.setTimeout(() => {
+      const el = document.getElementById(area);
+      if (el && Math.abs(el.getBoundingClientRect().top - 96) > 40) jumpToId(area, -96);
+    }, 600);
+    return () => {
+      window.clearTimeout(first);
+      window.clearTimeout(settle);
+    };
+  }, []);
 
   return (
     <div className="mx-auto flex max-w-[1360px] flex-col gap-20 px-[var(--page-x)] pt-[120px] pb-28 md:pt-[140px]">
@@ -80,6 +103,8 @@ export function Hub() {
         </div>
       </header>
 
+      <DailyChallenge />
+
       <section aria-labelledby="paths-h" className="flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-2">
@@ -91,8 +116,7 @@ export function Hub() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {PATHS.map((p) => {
-            const items = p.stages.flatMap((s) => s.items).filter((x) => !x.startsWith("project:"));
-            const done = items.filter((x) => TOPIC_BY_ID[x] && topicDone(TOPIC_BY_ID[x], prog.solved)).length;
+            const { covered: done, total } = pathStatus(p, prog);
             return (
               <a key={p.id} href={href("paths", p.id)} className="glass-stack group flex flex-col gap-3 rounded-[22px] p-5 transition-transform duration-200 hover:-translate-y-0.5" style={{ "--accent": p.accent } as CSSProperties}>
                 <span className="h-1 w-10 rounded-full bg-[var(--accent)]" />
@@ -100,9 +124,9 @@ export function Hub() {
                 <span className="t-small line-clamp-3 text-mist">{p.blurb[lang]}</span>
                 <span className="mt-auto flex items-center gap-2 pt-2">
                   <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-glacier/10">
-                    <span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${(done / Math.max(1, items.length)) * 100}%` }} />
+                    <span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${(done / Math.max(1, total)) * 100}%` }} />
                   </span>
-                  <span className="t-small text-mist">{u.pathProgress(done, items.length)}</span>
+                  <span className="t-small text-mist">{u.pathProgress(done, total)}</span>
                 </span>
               </a>
             );
@@ -181,6 +205,7 @@ export function TopicCard({ t }: { t: Topic }) {
   const prog = useLearnProgress();
   const r = topicRatio(t, prog.solved);
   const done = r === 1;
+  const state = lessonState(t, prog);
   const accent = AREAS.find((a) => a.id === t.area)!.accent;
   return (
     <motion.a
@@ -197,8 +222,9 @@ export function TopicCard({ t }: { t: Topic }) {
           <Clock size={13} /> {u.minutes(t.minutes)}
         </span>
         <span>{u.exercisesCount(t.exercises.length)}</span>
+        {state !== "new" && <span className={state === "known" ? "text-[#8fc0ff]" : done ? "text-[#5EE6C1]" : ""}>{UIJ[lang].states[state]}</span>}
       </span>
-      <Ring ratio={r} done={done} />
+      <Ring ratio={state === "known" && !done ? 1 : r} done={done || state === "known"} />
     </motion.a>
   );
 }

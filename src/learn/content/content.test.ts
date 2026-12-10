@@ -29,12 +29,12 @@ describe("learning content", () => {
     const areas = new Set(AREAS.map((a) => a.id));
     for (const t of TOPICS) {
       expect(areas.has(t.area), t.id).toBe(true);
-      for (const p of t.prereqs) expect(TOPIC_BY_ID[p], `${t.id} needs ${p}`).toBeDefined();
+      for (const p of [...t.prereqs, ...(t.recommended ?? [])]) expect(TOPIC_BY_ID[p], `${t.id} needs ${p}`).toBeDefined();
     }
     const projects = new Set(PROJECTS.map((p) => p.id));
     for (const path of PATHS)
       for (const s of path.stages)
-        for (const item of s.items) {
+        for (const item of [...s.items, ...(s.optional ?? [])]) {
           if (item.startsWith("project:")) expect(projects.has(item.slice(8)), `${path.id}: ${item}`).toBe(true);
           else expect(TOPIC_BY_ID[item], `${path.id}: ${item}`).toBeDefined();
         }
@@ -107,10 +107,38 @@ describe("learning content", () => {
     });
   }
 
+  it("gives every path stage an id, an intro, goals and no duplicate items", () => {
+    for (const p of PATHS) {
+      expect(new Set(p.stages.map((s) => s.id)).size, p.id).toBe(p.stages.length);
+      const all = p.stages.flatMap((s) => [...s.items, ...(s.optional ?? [])]);
+      expect(new Set(all).size, `${p.id} repeats an item`).toBe(all.length);
+      for (const s of p.stages) {
+        expect(s.items.length, `${p.id}/${s.id}`).toBeGreaterThan(0);
+        expect(s.goals.length, `${p.id}/${s.id} goals`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("orders each path so a lesson's required prerequisites inside the path come before it", () => {
+    for (const p of PATHS) {
+      const seen = new Set<string>();
+      const inPath = new Set(p.stages.flatMap((s) => s.items));
+      for (const s of p.stages)
+        for (const it of s.items) {
+          for (const pre of TOPIC_BY_ID[it]?.prereqs ?? []) if (inPath.has(pre)) expect(seen.has(pre), `${p.id}: ${it} before ${pre}`).toBe(true);
+          seen.add(it);
+        }
+    }
+  });
+
   it("has trilingual paths and projects", () => {
     for (const p of PATHS) {
       trilingual(p.title, p.id);
-      p.stages.forEach((s) => trilingual(s.title, `${p.id} stage`));
+      p.stages.forEach((s) => {
+        trilingual(s.title, `${p.id} stage`);
+        trilingual(s.intro, `${p.id}/${s.id} intro`);
+        s.goals.forEach((g) => trilingual(g, `${p.id}/${s.id} goal`));
+      });
     }
     for (const p of PROJECTS) {
       trilingual(p.title, p.id);

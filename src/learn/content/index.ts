@@ -8,12 +8,23 @@ import { GRAPH_ALGOS } from "./graphalgos";
 import { TECHNIQUES } from "./techniques";
 import { ENGINEERING } from "./engineering";
 import { TECH } from "./tech";
+import { FRONTEND, FRONTEND_EXTRA } from "./frontend";
 import { PATHS } from "./paths";
 import { PROJECTS } from "./projects";
 
 export { AREAS, PATHS, PROJECTS };
 
-export const TOPICS: Topic[] = [...FUNDAMENTALS, ...OOP, ...DS, ...SORTING, ...GRAPH_ALGOS, ...TECHNIQUES, ...ENGINEERING, ...TECH];
+/** Web lessons get their deeper sections appended; the browser-side lessons sit right after them in the tech area. */
+const TECH_FULL: Topic[] = TECH.flatMap((t) => {
+  const extra = FRONTEND_EXTRA[t.id];
+  const merged = extra ? { ...t, body: [...t.body, ...extra.body], exercises: [...t.exercises, ...extra.exercises] } : t;
+  if (t.id === "css") return [merged, FRONTEND.find((f) => f.id === "css-layout")!];
+  if (t.id === "javascript") return [merged, ...FRONTEND.filter((f) => f.id === "dom-events" || f.id === "async-js")];
+  if (t.id === "react") return [FRONTEND.find((f) => f.id === "web-performance")!, merged];
+  return [merged];
+});
+
+export const TOPICS: Topic[] = [...FUNDAMENTALS, ...OOP, ...DS, ...SORTING, ...GRAPH_ALGOS, ...TECHNIQUES, ...ENGINEERING, ...TECH_FULL];
 
 export const TOPIC_BY_ID: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
 export const PROJECT_BY_ID: Record<string, Project> = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));

@@ -1,12 +1,14 @@
 import { useEffect, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight, Check, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Check, Clock } from "lucide-react";
 import { useI18n } from "../../i18n/I18n";
 import { href } from "../../router";
 import { cn } from "../../ui/cn";
-import { AREAS, TOPIC_BY_ID, TOPICS, topicDone, unlocks } from "../content";
+import { AREAS, PATHS, TOPIC_BY_ID, TOPICS, topicDone, unlocks } from "../content";
 import { ExerciseCard } from "../Exercise";
 import { Lesson } from "../Lesson";
-import { recordVisit, TOPIC_BONUS, useLearnProgress } from "../progress";
+import { forgetKnown, recordVisit, TOPIC_BONUS, toggleSaved, useLearnProgress } from "../progress";
+import { lessonState, placesOf, titleOfItem } from "../journey";
+import { UIJ } from "../uiJourney";
 import { setPageContext } from "../tutor/bus";
 import { UI } from "../ui";
 import type { Topic } from "../types";
@@ -25,6 +27,14 @@ export function TopicPage({ topic }: { topic: Topic }) {
   const prev = inArea[idx - 1];
   const next = inArea[idx + 1];
   const opens = unlocks(topic.id);
+  const j = UIJ[lang];
+  const state = lessonState(topic, prog);
+  const isSaved = prog.saved.includes(topic.id);
+  const places = placesOf(topic.id, PATHS);
+  const outline = topic.body.filter((b) => b.kind === "h").map((b) => (b.kind === "h" ? b.text[lang] : ""));
+  const hasMistakes = topic.body.some((b) => b.kind === "note" && b.tone === "warn");
+  const missing = topic.prereqs.some((p) => TOPIC_BY_ID[p] && !["done", "known"].includes(lessonState(TOPIC_BY_ID[p], prog)));
+  const recommended = (topic.recommended ?? []).filter((p) => TOPIC_BY_ID[p]);
 
   useEffect(() => {
     recordVisit(topic.id);
@@ -58,30 +68,52 @@ export function TopicPage({ topic }: { topic: Topic }) {
           <span>
             {solvedHere}/{topic.exercises.length} {u.exercisesCount(topic.exercises.length).replace(/^\d+\s*/, "")}
           </span>
-          {done && (
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#5EE6C1]">
-              <Check size={14} strokeWidth={3} /> {u.topicDone} · +{TOPIC_BONUS}
-            </span>
-          )}
+          <span className="state-chip" data-state={state} title={j.stateHelp[state]}>
+            {(state === "done" || state === "known") && <Check size={13} strokeWidth={3} />}
+            {done ? `${u.topicDone} · +${TOPIC_BONUS}` : j.states[state]}
+          </span>
+          <button type="button" className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 text-mist transition-colors hover:text-glacier" aria-pressed={isSaved} onClick={() => toggleSaved(topic.id)}>
+            {isSaved ? <BookmarkCheck size={15} className="text-[var(--accent)]" /> : <Bookmark size={15} />} {isSaved ? j.saved : j.save}
+          </button>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="t-small text-mist">{u.prereqs}:</span>
-          {topic.prereqs.length ? (
-            topic.prereqs
-              .filter((p) => TOPIC_BY_ID[p])
-              .map((p) => {
-                const t = TOPIC_BY_ID[p];
-                const ok = topicDone(t, prog.solved);
-                return (
-                  <a key={p} href={href("learn", p)} className={cn("t-small inline-flex items-center gap-1.5 rounded-full border px-3 py-1 transition-colors hover:bg-glacier/5", ok ? "border-[#5EE6C1]/40 text-glacier" : "border-glacier/15 text-glacier/90")}>
-                    {ok && <Check size={12} strokeWidth={3} className="text-[#5EE6C1]" />}
-                    {t.title[lang]}
-                  </a>
-                );
-              })
-          ) : (
-            <span className="t-small text-glacier/80">{u.noPrereqs}</span>
+        {state !== "new" && state !== "done" && (
+          <p className="t-small measure text-mist">
+            {j.stateHelp[state]}{" "}
+            {state === "known" && (
+              <button type="button" className="underline decoration-glacier/30 underline-offset-4 hover:text-glacier" onClick={() => forgetKnown(topic.id)}>
+                {j.undoKnown}
+              </button>
+            )}
+          </p>
+        )}
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="t-small text-mist">{topic.prereqs.length ? `${j.required}:` : `${u.prereqs}:`}</span>
+            {topic.prereqs.length ? (
+              topic.prereqs.filter((p) => TOPIC_BY_ID[p]).map((p) => <PrereqChip key={p} id={p} />)
+            ) : (
+              <span className="t-small text-glacier/80">{u.noPrereqs}</span>
+            )}
+          </div>
+          {recommended.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="t-small text-mist">{j.helpful}:</span>
+              {recommended.map((p) => (
+                <PrereqChip key={p} id={p} soft />
+              ))}
+            </div>
           )}
+          {missing && <p className="t-small measure text-mist/80">{j.prereqNote}</p>}
+        </div>
+        <div className="flex flex-col gap-2">
+          <span className="stage-label">{j.inThisLesson}</span>
+          <ul className="lesson-outline">
+            {outline.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+            {hasMistakes && <li>{j.mistakesLine}</li>}
+            {topic.exercises.length > 0 && <li>{j.exercisesLine(topic.exercises.length)}</li>}
+          </ul>
         </div>
       </header>
 
@@ -98,6 +130,32 @@ export function TopicPage({ topic }: { topic: Topic }) {
           {topic.exercises.map((ex, i) => (
             <ExerciseCard key={ex.id} ex={ex} index={i} topicTitle={topic.title[lang]} />
           ))}
+        </section>
+      )}
+
+      {places.length > 0 && (
+        <section aria-labelledby="paths-in-h" className="flex flex-col gap-4">
+          <h2 id="paths-in-h" className="t-h3">
+            {j.inPathsTitle}
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {places.map((pl) => (
+              <div key={pl.path.id} className="check-panel" style={{ "--accent": pl.path.accent } as CSSProperties}>
+                <a href={href("paths", pl.path.id)} className="t-body font-semibold text-glacier hover:underline">
+                  {pl.path.title[lang]}
+                </a>
+                <span className="t-small text-mist">
+                  {j.stageLabel(pl.stage + 1, pl.path.stages[pl.stage].title[lang])}
+                  {pl.optional && ` · ${j.optionalTag}`}
+                </span>
+                {pl.next && (
+                  <a href={pl.next.startsWith("project:") ? href("projects", pl.next.slice(8)) : href("learn", pl.next)} className="t-small group inline-flex items-center gap-1.5 self-start font-semibold text-[var(--accent)]">
+                    {j.nextInPath}: {titleOfItem(pl.next, lang)} <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
         </section>
       )}
 
@@ -131,5 +189,25 @@ export function TopicPage({ topic }: { topic: Topic }) {
         )}
       </nav>
     </article>
+  );
+}
+
+function PrereqChip({ id, soft }: { id: string; soft?: boolean }) {
+  const { lang } = useI18n();
+  const prog = useLearnProgress();
+  const t = TOPIC_BY_ID[id];
+  const st = lessonState(t, prog);
+  const ok = st === "done" || st === "known";
+  return (
+    <a
+      href={href("learn", id)}
+      className={cn(
+        "t-small inline-flex items-center gap-1.5 rounded-full border px-3 py-1 transition-colors hover:bg-glacier/5",
+        ok ? "border-[#5EE6C1]/40 text-glacier" : soft ? "border-dashed border-glacier/15 text-glacier/80" : "border-glacier/15 text-glacier/90",
+      )}
+    >
+      {ok && <Check size={12} strokeWidth={3} className="text-[#5EE6C1]" />}
+      {t.title[lang]}
+    </a>
   );
 }

@@ -58,7 +58,7 @@ export const TECH: Topic[] = [
     area: "tech",
     title: tr("HTML", "HTML", "HTML"),
     summary: tr("The structure and meaning of a page: semantic elements, forms, accessibility.", "Структура и смысл страницы: семантические элементы, формы, доступность.", "გვერდის სტრუქტურა და აზრი: სემანტიკური ელემენტები, ფორმები, ხელმისაწვდომობა."),
-    prereqs: ["variables"],
+    prereqs: [],
     minutes: 12,
     body: [
       P(
@@ -75,7 +75,7 @@ export const TECH: Topic[] = [
     <button type="submit">Register</button>
   </form>
 </main>
-`, "text"),
+`, "html"),
       TIP(
         "A real `<button>` is focusable, works with Enter and Space and is announced as a button. A `<div onclick>` does none of that unless you rebuild it all.",
         "Настоящая `<button>` получает фокус, работает с Enter и пробелом и озвучивается как кнопка. `<div onclick>` ничего этого не умеет, если не воссоздать всё вручную.",
@@ -124,7 +124,7 @@ export const TECH: Topic[] = [
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
-`, "text"),
+`, "css"),
     ],
     exercises: [
       mcq(
@@ -248,7 +248,8 @@ function label(s: Student): string {
     area: "tech",
     title: tr("React", "React", "React"),
     summary: tr("Build UIs from components; describe the UI for a state and let React update the DOM.", "Строить интерфейс из компонентов; описывать интерфейс для состояния, а DOM обновит React.", "ინტერფეისის აგება კომპონენტებისგან; მდგომარეობისთვის ინტერფეისის აღწერა, DOM-ს კი React განაახლებს."),
-    prereqs: ["javascript"],
+    prereqs: ["javascript", "dom-events"],
+    recommended: ["async-js", "typescript"],
     minutes: 16,
     body: [
       P(

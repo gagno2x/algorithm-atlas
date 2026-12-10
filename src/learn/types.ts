@@ -21,7 +21,7 @@ export type Block =
   | { kind: "p"; text: L }
   | { kind: "h"; text: L }
   | { kind: "list"; items: L[]; ordered?: boolean }
-  | { kind: "code"; code: string; lang?: "python" | "js" | "ts" | "sql" | "bash" | "http" | "json" | "text"; caption?: L }
+  | { kind: "code"; code: string; lang?: "python" | "js" | "ts" | "sql" | "bash" | "http" | "json" | "html" | "css" | "text"; caption?: L }
   | { kind: "note"; text: L; tone?: "tip" | "warn" }
   /**
    * Interactive picture. `run` traces `code` in real Python; `class` animates method lookup on `classes`;
@@ -94,8 +94,10 @@ export interface Topic {
   title: L;
   /** One sentence for cards and the knowledge map. */
   summary: L;
-  /** Topic ids that should be understood first. */
+  /** Topic ids the lesson relies on: without them it is hard to follow. */
   prereqs: string[];
+  /** Topics that help but are not needed to follow the lesson. */
+  recommended?: string[];
   minutes: number;
   body: Block[];
   exercises: Exercise[];
@@ -130,5 +132,19 @@ export interface LearningPath {
   blurb: L;
   accent: string;
   /** Ordered stages; each is a list of topic ids (and optionally project ids prefixed "project:"). */
-  stages: { title: L; items: string[] }[];
+  stages: PathStage[];
+}
+
+export interface PathStage {
+  /** Stable id inside the path (used for checkpoint results). */
+  id: string;
+  title: L;
+  /** Why this stage exists and what it builds on. */
+  intro: L;
+  /** What the learner can do after the stage. */
+  goals: L[];
+  /** Core lessons and projects: these count towards completing the stage. */
+  items: string[];
+  /** Deeper or neighbouring material: useful, never required. */
+  optional?: string[];
 }

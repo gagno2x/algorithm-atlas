@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { I18nProvider, useI18n } from "./i18n/I18n";
 import { SITE } from "./i18n/site";
+import { PointerFx } from "./motion/PointerFx";
 import { SmoothScroll } from "./motion/SmoothScroll";
 import { TooltipProvider } from "./ui/Tooltip";
 import { Nav } from "./layout/Nav";
@@ -39,6 +40,7 @@ function Page() {
   return (
     <>
       <SmoothScroll />
+      <PointerFx />
       <Nav section={route.section} chapter={chapter} />
       <main id="main">
         {route.section === "home" && <Home />}

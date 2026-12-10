@@ -19,7 +19,8 @@ const CodeEditor = lazy(() => import("../tracks/python/CodeEditor"));
 const LEVEL_TONE = { beginner: "#5EE6C1", intermediate: "#4F9DFF", advanced: "#C3A6FF", expert: "#F24E6E" } as const;
 
 /** One exercise card: task, interaction, hints, solution, points. */
-export function ExerciseCard({ ex, index, topicTitle }: { ex: Exercise; index: number; topicTitle: string }) {
+/** `index` numbers the card inside a lesson; the daily challenge shows it without a number. */
+export function ExerciseCard({ ex, index, topicTitle }: { ex: Exercise; index?: number; topicTitle: string }) {
   const { lang } = useI18n();
   const u = UI[lang];
   const prog = useLearnProgress();
@@ -46,7 +47,7 @@ export function ExerciseCard({ ex, index, topicTitle }: { ex: Exercise; index: n
   return (
     <article className={cn("exercise glass-stack flex flex-col gap-5 rounded-[24px] p-5 sm:p-7", done && "exercise-done")} aria-labelledby={`${ex.id}-t`}>
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="t-data grid size-8 place-items-center rounded-full border border-glacier/15 text-[0.85rem] text-mist">{index + 1}</span>
+        {index !== undefined && <span className="t-data grid size-8 place-items-center rounded-full border border-glacier/15 text-[0.85rem] text-mist">{index + 1}</span>}
         <span id={`${ex.id}-t`} className="t-small font-semibold text-glacier">
           {u.exTypes[ex.type]}
         </span>
@@ -193,7 +194,7 @@ function Solution({ ex }: { ex: Exercise }) {
   );
 }
 
-function OptionText({ text }: { text: L | string }) {
+export function OptionText({ text }: { text: L | string }) {
   const { lang } = useI18n();
   if (typeof text === "string") return <code className="code-font whitespace-pre-wrap text-[0.9rem]">{text}</code>;
   return <Rich text={text[lang]} />;
@@ -201,7 +202,7 @@ function OptionText({ text }: { text: L | string }) {
 
 type BodyProps<E> = { ex: E; done: boolean; onCorrect: () => void; onWrong: (n: ReactNode) => void };
 
-function CodeShow({ code, onLine, selected, marks }: { code: string; onLine?: (n: number) => void; selected?: number | null; marks?: Record<number, "ok" | "bad"> }) {
+export function CodeShow({ code, onLine, selected, marks }: { code: string; onLine?: (n: number) => void; selected?: number | null; marks?: Record<number, "ok" | "bad"> }) {
   return (
     <pre className="code-font viz-code overflow-x-auto rounded-[14px] py-3 text-[0.84rem] leading-[1.7]" role={onLine ? "listbox" : undefined}>
       {code.split("\n").map((ln, i) =>
@@ -237,6 +238,8 @@ function ChoiceBody({ ex, done, onCorrect, onWrong }: BodyProps<ChoiceExercise>)
   const u = UI[lang];
   const [pick, setPick] = useState<number | null>(done ? ex.options.findIndex((o) => o.correct) : null);
   const [checked, setChecked] = useState<number | null>(done ? pick : null);
+  // Authors tend to put the right answer first; show options in a stable shuffled order instead.
+  const order = useMemo(() => shuffled(ex.options, `${ex.id}:options`), [ex]);
   const check = () => {
     if (pick === null) return;
     setChecked(pick);
@@ -248,7 +251,8 @@ function ChoiceBody({ ex, done, onCorrect, onWrong }: BodyProps<ChoiceExercise>)
     <div className="flex flex-col gap-4">
       {ex.code && <CodeShow code={ex.code} />}
       <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
-        {ex.options.map((o, i) => {
+        {order.map((i) => {
+          const o = ex.options[i];
           const state = checked === i ? (o.correct ? "ok" : "bad") : done && o.correct ? "ok" : null;
           return (
             <button
@@ -283,7 +287,8 @@ function ChoiceBody({ ex, done, onCorrect, onWrong }: BodyProps<ChoiceExercise>)
   );
 }
 
-function shuffled<T>(arr: T[], seed: string): number[] {
+/** A stable permutation of indexes, seeded by a string, never the identity (for arrays longer than one). */
+export function shuffled<T>(arr: T[], seed: string): number[] {
   let h = 0;
   for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const r = rng(h || 7);

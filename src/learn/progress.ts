@@ -26,10 +26,25 @@ export interface LearnProgress {
   projects: Record<string, number>;
   /** Local dates (YYYY-MM-DD) with at least one first solve. */
   days: string[];
+  /** Topics the learner showed they already know in a checkpoint (not the same as solving the lesson). */
+  known: Record<string, number>;
+  /** Checkpoint results by key `path/stage` (or `path/placement`): best score kept, last attempt time. */
+  checks: Record<string, CheckResult>;
+  /** Lessons saved for later, newest first. */
+  saved: string[];
+}
+
+export interface CheckResult {
+  at: number;
+  score: number;
+  total: number;
+  best: number;
+  /** For placement checks: index of the stage recommended to start from. */
+  start?: number;
 }
 
 const KEY = "atlas-learn-v1";
-const EMPTY: LearnProgress = { v: 1, solved: {}, peeked: [], hints: {}, visits: {}, projects: {}, days: [] };
+const EMPTY: LearnProgress = { v: 1, solved: {}, peeked: [], hints: {}, visits: {}, projects: {}, days: [], known: {}, checks: {}, saved: [] };
 export const PROJECT_POINTS = 40;
 export const TOPIC_BONUS = 25;
 export const PATH_BONUS = 100;
@@ -47,6 +62,9 @@ function read(): LearnProgress {
       visits: p.visits && typeof p.visits === "object" ? p.visits : {},
       projects: p.projects && typeof p.projects === "object" ? p.projects : {},
       days: Array.isArray(p.days) ? p.days : [],
+      known: p.known && typeof p.known === "object" ? p.known : {},
+      checks: p.checks && typeof p.checks === "object" ? p.checks : {},
+      saved: Array.isArray(p.saved) ? p.saved.filter((x) => typeof x === "string") : [],
     };
   } catch {
     return EMPTY;
@@ -126,6 +144,32 @@ export function toggleProject(id: string) {
   if (projects[id]) delete projects[id];
   else projects[id] = Date.now();
   write({ ...state, projects });
+}
+
+/** Store a checkpoint attempt; `knownTopics` are the topics answered fully correctly in it. */
+export function recordCheck(key: string, score: number, total: number, knownTopics: string[] = [], start?: number) {
+  const prev = state.checks[key];
+  const now = Date.now();
+  const known = { ...state.known };
+  for (const t of knownTopics) known[t] ??= now;
+  write({
+    ...state,
+    known,
+    checks: { ...state.checks, [key]: { at: now, score, total, best: Math.max(score, prev?.best ?? 0), start } },
+  });
+}
+
+/** Undo "I know this": the lesson goes back to its real state. */
+export function forgetKnown(topic: string) {
+  if (!state.known[topic]) return;
+  const known = { ...state.known };
+  delete known[topic];
+  write({ ...state, known });
+}
+
+export function toggleSaved(topic: string) {
+  const saved = state.saved.includes(topic) ? state.saved.filter((x) => x !== topic) : [topic, ...state.saved].slice(0, 60);
+  write({ ...state, saved });
 }
 
 export function resetLearnProgress() {

@@ -3,7 +3,7 @@
 ## 1. Concept
 The world arrives as a tangle: hundreds of people, places and supplies joined by grey, crossing lines. An algorithm does not add anything to that world. It changes how you see it. So the site is built around a **lens**. Everywhere else the network is noise; through the glass it resolves into a plan: a closed donor cycle, an ambulance route, a matched pair. The look is a Tbilisi night seen through cold glass: deep indigo, plum haze, light that only gathers where a problem is solved. Each chapter is a glass "lab" on a bench, made by a student who wants you to touch everything.
 
-**The one memorable element: the Atlas.** The home hero is a dark glass planet whose surface is a knowledge graph: front nodes and edges read clearly, the far side is hidden by the planet body. Routes arc above the surface in the chapter accents and draw themselves, like flights crossing a globe. Three satellites on tilted rings, one per track (Pomegranate Algorithms, Mint Python, Gold SAT), circle it. Under it, the three tracks stand as physical 3D cards on the planet's lit horizon. Every other part of the site stays calm so that this one moment carries the weight.
+**The one memorable element: the Living Algorithm Tree.** The home hero is a recursion tree grown in glass: translucent filaments rise from one root, split in two at every junction and end in six glass nodes, one per learning area; their twigs are the topics. Light travels from the root to the tips. Pointing at a node lights the whole path back to the root in that area's colour and names it; clicking opens that area in Learn. Under it, the three tracks stand as physical 3D cards on a silver horizon. Every other part of the site stays calm so that this one moment carries the weight. (The chapter labs keep the original idea of the site: the algorithm as a lens that turns a tangle into a plan.)
 
 ## 2. Palette
 | Name | Hex | Role |
@@ -19,7 +19,7 @@ The world arrives as a tangle: hundreds of people, places and supplies joined by
 - **Contrast on Ink:** Glacier 16:1, Mist 8.5:1, Pomegranate 5.2:1 (AA body). Nebula is 3.7:1 and is used only for non-text UI and focus.
 - **Pomegranate buttons get Ink text (5.2:1). Never Glacier on Pomegranate: that is 3.1:1 and fails.**
 - **White on glass:** a text-bearing tier must have an Ink tint alpha of **at least 0.66**. Even over a pure white backdrop the composite reaches about #607182, so Glacier on it stays at **5.2:1 or better**.
-- Tiers below 0.66 (Lens Panel, Bench) may hold only large text (24px+, 3:1) or icons, and the 3D layout keeps bloom out from behind them (§5).
+- Tiers below 0.66 (Bench and other thin glass) may hold only large text (24px+, 3:1) or icons, and the 3D layout keeps bloom out from behind them (§5).
 - If `backdrop-filter` is unsupported (`@supports not`), every tint alpha goes up to 0.9.
 
 ## 3. Typography
@@ -67,17 +67,17 @@ Every tier except Veil shares a rim-only sheen (the parent needs `position:relat
 **Lab container (not a tier, the "bench top"):** sits on the solid page background, so it has no blur. `background: linear-gradient(180deg, rgba(43,30,79,.30), rgba(15,23,48,.10)); border: 1px solid rgba(238,243,255,.08); border-radius: 28px;`
 **Performance:** at most 4 elements with an active backdrop-filter in view at once; blur capped at 12px on mobile. Never animate `backdrop-filter`: crossfade the opacity of a pre-blurred layer instead.
 
-## 5. 3D hero (the Atlas)
-- **Layout:** copy on the left (no panel), the globe on the right, the three track cards (`#tracks`) directly underneath, so every way in is in the first screen. Mobile: globe on top (max 360px), copy, then the cards stacked.
-- **Globe** (`src/hero/AtlasGlobe.tsx`): radius 1.6, 420 Fibonacci-sphere nodes (240 on narrow screens), each linked to its 3-4 nearest neighbours; edges Mist 34%. Body: fresnel shader, Ink to Plum with a Nebula rim, alpha 0.96. Atmosphere: additive back-face shell x1.2, Nebula fading to a muted rose at the bottom, intensity capped at 0.3.
-- **Routes:** 7 (4 mobile) quadratic arcs lifted above the surface, `TubeGeometry` revealed with `setDrawRange`, a bright head, hold, fade, re-route.
-- **Orbits:** three thin tori in the track colours with one satellite each.
-- **Interaction:** drag to spin with inertia; slow drift; the camera leans toward the pointer. Reduced motion: no drift, no routes animating, `frameloop="demand"`. Off-screen: `frameloop="never"`.
-- **Post:** Bloom only on wide screens (`intensity 0.7, threshold 0.82`). No WebGL 2: a static SVG globe.
-- **Background:** nebula and rose radial glows behind the globe, a faint 30px star-chart dot grid masked toward the edges, and a lit planet horizon under the cards; the whole layer fades out at the bottom into the page.
+## 5. 3D hero (the Living Algorithm Tree)
+- **Layout:** copy on the left (no panel), the tree on the right with its six branches as real links underneath it ("Fields of study"), and the three track cards (`#tracks`) directly below, so every way in is in the first screen. Mobile: tree on top (max 400px, camera pulled back so all six nodes fit), the branch links as one horizontal scroller, then the copy and the cards.
+- **Shape** (`src/hero/treeShape.ts`, shared by the 3D scene and its SVG still): a binary tree, deterministic (seeded). Stem, two limbs, two sub-limbs, six area nodes (Fundamentals, OOP, Data structures, Algorithms, Software engineering, Technologies, in the order of `AREAS`), two twigs per area that split once more (once only on narrow screens), short side shoots on the load-bearing filaments, and a few roots that fade out. Every filament carries a bit mask of the areas it leads to.
+- **Material** (`src/hero/AlgorithmTree.tsx`): one merged geometry of tapered tubes, additive, fresnel rim (silver-blue at the stem, cyan toward the tips) with a faint bright core; helical glass fibres wound around the stem and limbs. Nodes: a dark clear shell with a thin-film rim (cyan, lilac, silver shifting with view angle), a lit core in the area colour, and a hairline ring that opens on hover. Junctions and tips are point sprites with a glass rim.
+- **Motion:** the tree grows from the root on load (about 2.6 s; a bright growing front); one slow wave of light runs root to tips every ~12 s; the crown sways (the GLSL and JS `sway` must match); dust in three depth layers drifts up and separates by parallax as the camera leans toward the pointer. Leaving the hero, the tree rises, recedes and dims.
+- **Interaction:** hover or keyboard focus on a branch link selects an area: its path to the root takes the area colour and carries faster pulses, everything else steps back to 50%, the node grows and a glass label appears. Touch: first tap labels, second tap opens. Click opens `#/learn` scrolled to that area (`openLearnAt`).
+- **Fallbacks:** reduced motion: fully grown, still, `frameloop="demand"` (hover still works). Off-screen: `frameloop="never"`. No WebGL 2 (or <2 GB memory): the same tree as SVG, also shown while the 3D chunk loads. Bloom only on wide screens (`intensity 0.85, threshold 0.7`).
+- **Background:** cool blue and cyan glows behind the tree, a 56px survey grid masked to the tree's area, and a silver horizon under the cards; the layer fades out at the bottom into the page.
 - **Logo:** a small planet with meridians, a gold orbit and satellite, and a Pomegranate route between two nodes (`public/favicon.svg`).
 - **Track cards:** perspective 1400px. Each card is a face plus five stacked layers 3px apart (a visible edge on turns), art at translateZ 48px, text at 26px. At rest they fan (rotateX 9deg, rotateY ±10deg) and float; hover flattens, lifts 34px and tilts up to 9deg toward the pointer with a moving sheen. Touch and reduced motion: no tilt, no float.
-- **"Choose a track" (`.btn-launch`):** solid Pomegranate pill with Ink text (5.2:1), an Ink well holding an arrow that drops on hover, a light sweep across the pill.
+- **"Choose a track" (`.btn-launch`):** solid Pomegranate pill with Ink text (5.2:1), an Ink well holding an arrow that drops on hover, a light sweep across the pill. **"Explore learning paths" (`.btn-orbit`):** the quieter secondary, a clear glass pill with a silver edge that turns cyan on hover and an arrow that travels.
 
 ## 6. Per-chapter identity
 Each chapter section sets `--accent`. In "Try it", "You" is drawn as a dashed Glacier stroke (4 4) and "Optimal" as a solid accent stroke. All accents are at least 6:1 on Ink.
@@ -99,12 +99,11 @@ Only chapters 3 and 5 lazy-load a second R3F canvas. On mobile they fall back to
 ```
 PAGE (desktop)
 ┌ Veil: logo glyph ............................ Chapters ▾   [ქა|En|Ру] ┐
-│ ╭ Lens Panel cols 1-5 ╮       tangled network + LENS (cols 5-12)    ◯ │  hero 100vh + pinned exit
-│ │ display headline    │                                             │ │  ◯ = progress chain
-│ │ subline             │                                             ◯ │
-│ │ [Start with kidneys]│                                               │
-│ ╰─────────────────────╯                                               │
-│ Chapter labs 1..6  >  "How I built this" + sources  >  footer         │
+│ display headline (cols 1-6)        LIVING ALGORITHM TREE (cols 7-12)  │  home hero
+│ subline                            (six glass nodes = learning areas) │
+│ [Choose a track ↓] [Learning paths →]   · Fields of study links ·     │
+│ three 3D track cards: SAT Math · Python · Algorithms                  │
+│ (algorithms page) chapter labs 1..6 > "How I built this" > footer     │
 └───────────────────────────────────────────────────────────────────────┘
 CHAPTER LAB (≥1024)
 ┌ cols 1-5 STORY (scrolls) ┬ cols 6-12 LAB  sticky; top 88px; height calc(100vh - 120px) ┐
@@ -129,15 +128,15 @@ MOBILE (<768)
 
 ## 8. Motion system
 - **Durations:** `--instant 90ms`, `--quick 160ms`, `--base 260ms`, `--slow 420ms`, `--cinematic 900ms`, `--epic 1600ms` (load only).
-- **Easing:** `--ease-out cubic-bezier(.22,1,.36,1)` (default); `--ease-in-out cubic-bezier(.65,0,.35,1)` (scrubs, state morphs); `--ease-in cubic-bezier(.55,0,1,.45)` (exits only); `--ease-settle cubic-bezier(.34,1.36,.64,1)` (node snaps, lens landing; max one per view); Motion spring `{stiffness:420, damping:32, mass:0.8}` (tab indicator, toggles).
+- **Easing:** `--ease-out cubic-bezier(.22,1,.36,1)` (default); `--ease-in-out cubic-bezier(.65,0,.35,1)` (scrubs, state morphs); `--ease-in cubic-bezier(.55,0,1,.45)` (exits only); `--ease-settle cubic-bezier(.34,1.36,.64,1)` (node snaps; max one per view); Motion spring `{stiffness:420, damping:32, mass:0.8}` (tab indicator, toggles).
 - **Stagger:** lists 40ms. Graph nodes 24ms in BFS order, with the total capped at 600ms.
 
 **Page load, the only orchestrated moment (2.4s max; any input skips to the end state):**
 | t (ms) | What happens |
 |---|---|
-| 0 | Background and Veil are already static. Nodes ignite from the centre outward (scale 0→1, staggered by distance, `--cinematic`). |
-| 400 | Edges draw in (opacity 0→0.28). |
-| 900 | The lens descends from y +3 with `--ease-settle` over 1200ms. As it lands, the solved paths bloom inside it. |
+| 0 | Background and Veil are already static. The tree starts growing from its root; a bright front climbs every filament. |
+| 900 | Junction beads appear as the front passes them. |
+| 1800 | The six area nodes open (scale 0→1) as the front reaches the crown; the twigs finish by ~2600. |
 | 1500 | Headline lines reveal through a per-line `clip-path: inset(0 0 100% 0)` mask (`--slow`, 80ms stagger). |
 | 1900 | Subline and buttons fade in (`--base`). |
 | 2100 | The progress chain draws its line. |
@@ -150,7 +149,7 @@ MOBILE (<768)
 
 **Entrances, one per element type (no global fade-up):** headings use the line mask. The lab's bench-top border draws clockwise (`--cinematic`), then its nodes ignite in BFS order. Notes slide 12px from their anchored corner. In Stack, the back sheet lands before the front.
 **Micro-interactions:** algorithm steps tween at `--base` / speed. An optimal answer gets one accent ring pulse (scale 1→1.04→1, `--slow`). On language switch, text blurs 4px and crossfades (`--quick`).
-**Reduced motion:** Lenis off and the Canvas on `frameloop="demand"`. The hero is a still with the lens at home and the solved paths visible; its exit becomes a cut. All movement becomes opacity crossfades of `--quick` or less. Simulations default to manual stepping with no autoplay, and story triggers still set lab state instantly.
+**Reduced motion:** Lenis off and the Canvas on `frameloop="demand"`. The hero tree is fully grown and still (no sway, no light waves); selecting an area still lights its path. All movement becomes opacity crossfades of `--quick` or less. Simulations default to manual stepping with no autoplay, and story triggers still set lab state instantly.
 
 ## 9. Components
 No arrow glyphs on buttons (the run button's keyboard chip shows ↵ as a key name, not an arrow). Lucide icons (1.75 stroke, 20px) appear only where they carry meaning. **Focus-visible everywhere:** `outline: 2px solid #EEF3FF; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(106,92,255,.45)`.
@@ -159,7 +158,7 @@ No arrow glyphs on buttons (the run button's keyboard chip shows ↵ as a key na
 | **Primary "Seed"** (one per view) | **Base:** height 52, padding 0 28px, pill, Pomegranate fill, Ink text 650, `box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 28px -10px rgba(242,78,110,.6)`. **Hover:** fill `#FF6482`, translateY(-1px), larger shadow, inner highlight follows cursor x (`--mx` radial gradient). **Press:** scale .97 + `inset 0 2px 6px rgba(15,23,48,.35)` (`--instant`). **Loading:** width locked, label kept, 2px conic-gradient ring travels the border (1.2s loop), `aria-busy`. **Disabled:** fill `#5A3A55`, Mist text, no shadow. |
 | **Secondary "Bead"** | **Base:** height 48, radius 16px, T4 with tint .10 and border .22, Glacier text 600. **Hover:** border .36, sheen band sweeps across (`::after` -120%→120%, `--slow`). **Press:** tint .16, scale .98. **Loading:** sheen loops every 1.2s, label dims to Mist. **Disabled:** opacity .45, no blur. |
 | **Ghost "Ink line"** | **Base:** no fill, Glacier text, 1px Mist underline at offset 6px. **Hover:** underline 2px in `--accent`. **Press:** text Mist. **Loading:** underline dashes march. For "Read the source", "Skip intro". |
-| **Buttons by role** (`src/ui/Button.tsx`) | One family, a different shape per job. **Seed** takes the view's `--accent` (chapter colour, Python mint, SAT gold); disabled = accent mixed 24% into Ink with an accent hairline. **Lens** (hero only): 60px glass pill, conic iridescent ring that turns on hover, a glass "eye" whose core flares. **Run** (Python): seed body + dark play well (spins while running) + keyboard chip. **Stamp** (SAT check/continue): 14px radius, 4px accent-dark base that the press pushes into; hollow and dashed until an answer exists; tick opens its own room and draws in. **Versus** (compare with the algorithm): accent-tinted glass with two marks (dashed you, solid algorithm) that meet on hover. **Shuffle** (new scenario): compact pill, icon turns 180° on a springy ease. **Erase** (clear/reset/restart/try again): Mist text, icon winds back, soft plate on hover. **Toggle** (flag): accent fill + icon pop when pressed. **Hint**: amber-lit bulb, speech-bubble radius, "1/2" count. **Code** (show code / solution): tab with `</>` glyph and turning chevron. **Warn**: Pom-tinted, for stepping past a warning. **Danger**: two taps; armed state fills Pom and a 4 s fuse line burns down, then disarms. **Pair nav**: previous/next as one split pill. All roles respect reduced motion. |
+| **Buttons by role** (`src/ui/Button.tsx`) | One family, a different shape per job. **Seed** takes the view's `--accent` (chapter colour, Python mint, SAT gold); disabled = accent mixed 24% into Ink with an accent hairline. **Launch** (hero only): 62px Pomegranate pill, Ink well with a dropping arrow. **Orbit** (hero secondary): clear glass pill, silver edge, travelling arrow. **Magnetic primaries:** Launch, Seed, Orbit and Run lean up to 6px toward a fine pointer and spring back (`translate`, `cubic-bezier(.34,1.56,.64,1)`); one delegated listener (`src/motion/PointerFx.tsx`), off on touch and with reduced motion. Interactive glass cards (`a.glass-stack`) catch a soft pointer reflection and take a hint of their accent on the edge; static panels do not. **Run** (Python): seed body + dark play well (spins while running) + keyboard chip. **Stamp** (SAT check/continue): 14px radius, 4px accent-dark base that the press pushes into; hollow and dashed until an answer exists; tick opens its own room and draws in. **Versus** (compare with the algorithm): accent-tinted glass with two marks (dashed you, solid algorithm) that meet on hover. **Shuffle** (new scenario): compact pill, icon turns 180° on a springy ease. **Erase** (clear/reset/restart/try again): Mist text, icon winds back, soft plate on hover. **Toggle** (flag): accent fill + icon pop when pressed. **Hint**: amber-lit bulb, speech-bubble radius, "1/2" count. **Code** (show code / solution): tab with `</>` glyph and turning chevron. **Warn**: Pom-tinted, for stepping past a warning. **Danger**: two taps; armed state fills Pom and a 4 s fuse line burns down, then disarms. **Pair nav**: previous/next as one split pill. All roles respect reduced motion. |
 | **Step-control bar** | T4 pill, height 56, padding 6. Order: Reset (`RotateCcw`), Step back, **Play/Pause** (48px accent circle, Ink icon morphing over `--quick`), Step forward, segmented speed `0.5× 1× 2× 4×`, then "Step 7 of 23" in the data style. Above it: a 4px Radix Slider scrubber, one tick per step, 8px accent ticks for key events. Keys: Space, ←/→, R, `[` `]`. Icon buttons are 40px circles (hover tint .10, press scale .94). |
 | **Slider (Radix)** | 4px track `rgba(238,243,255,.16)`, range `--accent`. Thumb 20px Glacier with 2px accent ring, 24px on hover. While dragging, a T3 bubble shows the tabular value. Step 1, Shift for 10. Label left and value right, above the track. |
 | **Tabs (Radix)** "Watch / Try it / Compare" | Text only: inactive Mist 600, active Glacier. The active marker is a T4 lozenge sliding via Motion `layoutId` with the spring. Tabs size to content; Georgian never truncates. |

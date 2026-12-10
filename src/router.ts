@@ -39,3 +39,31 @@ export function useRoute(): Route {
   }, []);
   return route;
 }
+
+/**
+ * Open the Learn hub scrolled to an element (an area, today's challenge). The hash router has no
+ * anchors, so the target waits in sessionStorage until the hub has rendered and takes it.
+ */
+const AREA_KEY = "atlas-area-jump";
+export function openLearnAt(elementId: string) {
+  try {
+    sessionStorage.setItem(AREA_KEY, elementId);
+  } catch {
+    /* storage blocked: the hub simply opens at the top */
+  }
+  navigate("learn");
+}
+export function peekLearnArea(): string | null {
+  try {
+    return sessionStorage.getItem(AREA_KEY);
+  } catch {
+    return null;
+  }
+}
+export function clearLearnArea() {
+  try {
+    sessionStorage.removeItem(AREA_KEY);
+  } catch {
+    /* ignore */
+  }
+}

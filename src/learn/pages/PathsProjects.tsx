@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, Hammer } from "lucide-react";
 import { useI18n } from "../../i18n/I18n";
@@ -7,13 +7,16 @@ import { href } from "../../router";
 import { Button } from "../../ui/Button";
 import { CodeBlock } from "../../ui/CodeBlock";
 import { cn } from "../../ui/cn";
-import { PATHS, PROJECT_BY_ID, PROJECTS, TOPIC_BY_ID, TOPICS, topicDone } from "../content";
-import { PROJECT_POINTS, toggleProject, useLearnProgress } from "../progress";
+import { PATHS, PROJECTS, TOPIC_BY_ID, topicDone } from "../content";
+import { PROJECT_POINTS, recordCheck, toggleProject, useLearnProgress } from "../progress";
+import { Checkpoint, type CheckOutcome } from "../Checkpoint";
+import { checkQuestions, lastVisitedIn, lessonState, pathNext, pathStatus, placementQuestions, placementStart, stageStatus, titleOfItem } from "../journey";
+import { UIJ } from "../uiJourney";
 import { Rich } from "../Rich";
-import { pathItemDone } from "../stats";
 import { setPageContext } from "../tutor/bus";
 import { UI } from "../ui";
-import type { L, LearningPath, Project } from "../types";
+import { UIX } from "../uiMore";
+import type { L, LearningPath, PathStage, Project } from "../types";
 
 const LEVEL_TONE = { beginner: "#5EE6C1", intermediate: "#4F9DFF", advanced: "#C3A6FF", expert: "#F24E6E" } as const;
 
@@ -37,30 +40,46 @@ export function PathsList() {
   );
 }
 
+const LEVEL_ORDER = ["beginner", "intermediate", "advanced", "expert"] as const;
+
+/** Lessons, total minutes and the span of exercise levels in a path: all read from its real topics. */
+function pathMeta(p: LearningPath) {
+  const topics = p.stages.flatMap((s) => s.items).filter((x) => TOPIC_BY_ID[x]).map((x) => TOPIC_BY_ID[x]);
+  const minutes = topics.reduce((m, t) => m + t.minutes, 0);
+  const levels = topics.flatMap((t) => t.exercises.map((e) => LEVEL_ORDER.indexOf(e.level)));
+  const lo = levels.length ? LEVEL_ORDER[Math.min(...levels)] : null;
+  const hi = levels.length ? LEVEL_ORDER[Math.max(...levels)] : null;
+  return { lessons: topics.length, minutes, lo, hi };
+}
+
 function PathCard({ p }: { p: LearningPath }) {
   const { lang } = useI18n();
   const u = UI[lang];
+  const x = UIX[lang];
   const prog = useLearnProgress();
-  const doneSet = new Set(TOPICS.filter((t) => topicDone(t, prog.solved)).map((t) => t.id));
-  const items = p.stages.flatMap((s) => s.items);
-  const done = items.filter((x) => pathItemDone(x, prog, doneSet)).length;
+  const { covered: done, total } = pathStatus(p, prog);
+  const m = pathMeta(p);
   return (
-    <a href={href("paths", p.id)} className="glass-stack group flex flex-col gap-4 rounded-[26px] p-6 transition-transform duration-200 hover:-translate-y-1 sm:p-8" style={{ "--accent": p.accent } as CSSProperties}>
-      <span className="h-1 w-12 rounded-full bg-[var(--accent)]" />
+    <a href={href("paths", p.id)} className="glass-stack group flex flex-col gap-4 rounded-[26px] p-6 hover:-translate-y-1 sm:p-8" style={{ "--accent": p.accent } as CSSProperties}>
+      <span className="path-mini" aria-hidden>
+        {p.stages.map((s, i) => {
+          const ss = stageStatus(s, prog);
+          return <span key={i} data-state={ss.complete ? "done" : ss.covered || ss.started ? "part" : undefined} />;
+        })}
+      </span>
       <span className="t-h2">{p.title[lang]}</span>
       <span className="t-body text-mist">{p.blurb[lang]}</span>
-      <ol className="flex flex-wrap gap-1.5">
-        {p.stages.map((s, i) => (
-          <li key={i} className="t-small rounded-full border border-glacier/12 px-2.5 py-1 text-glacier/85">
-            {s.title[lang]}
-          </li>
-        ))}
-      </ol>
+      <span className="t-small flex flex-wrap gap-x-4 gap-y-1 text-mist">
+        <span>{x.lessons(m.lessons)}</span>
+        <span>{x.stages(p.stages.length)}</span>
+        <span>≈ {x.duration(m.minutes)}</span>
+        {m.lo && m.hi && <span>{m.lo === m.hi ? u.levels[m.lo] : `${u.levels[m.lo]} → ${u.levels[m.hi]}`}</span>}
+      </span>
       <span className="mt-auto flex items-center gap-3 pt-2">
         <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-glacier/10">
-          <span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${(done / items.length) * 100}%` }} />
+          <span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${(done / total) * 100}%` }} />
         </span>
-        <span className="t-small text-mist">{u.pathProgress(done, items.length)}</span>
+        <span className="t-small text-mist">{u.pathProgress(done, total)}</span>
         <ArrowRight size={18} className="text-mist transition-transform group-hover:translate-x-1" />
       </span>
     </a>
@@ -70,13 +89,16 @@ function PathCard({ p }: { p: LearningPath }) {
 export function PathView({ path }: { path: LearningPath }) {
   const { lang } = useI18n();
   const u = UI[lang];
+  const x = UIX[lang];
+  const j = UIJ[lang];
   const prog = useLearnProgress();
-  const doneSet = new Set(TOPICS.filter((t) => topicDone(t, prog.solved)).map((t) => t.id));
-  const all = path.stages.flatMap((s) => s.items);
-  const nextItem = all.find((x) => !pathItemDone(x, prog, doneSet));
+  const st = pathStatus(path, prog);
+  const next = pathNext(path, prog);
+  const last = lastVisitedIn(path, prog);
+  const m = pathMeta(path);
   useEffect(() => setPageContext({ topic: path.title[lang], summary: path.blurb[lang] }), [path, lang]);
-  const linkOf = (it: string) => (it.startsWith("project:") ? href("projects", it.slice(8)) : href("learn", it));
-  const titleOf = (it: string) => (it.startsWith("project:") ? PROJECT_BY_ID[it.slice(8)]?.title[lang] : TOPIC_BY_ID[it]?.title[lang]) ?? it;
+  // How far down the filament the light has travelled: up to the stage that holds the next item.
+  const reached = next ? next.stage : path.stages.length - 1;
   return (
     <div className="mx-auto flex max-w-[1040px] flex-col gap-10 px-[var(--page-x)] pt-[120px] pb-28 md:pt-[140px]" style={{ "--accent": path.accent } as CSSProperties}>
       <a href={href("paths")} className="t-small inline-flex items-center gap-1.5 self-start text-mist hover:text-glacier">
@@ -85,91 +107,364 @@ export function PathView({ path }: { path: LearningPath }) {
       <header className="flex flex-col gap-4">
         <h1 className="t-h1">{path.title[lang]}</h1>
         <p className="t-body-l measure text-mist">{path.blurb[lang]}</p>
-        <p className="t-small text-mist">{u.pathProgress(all.filter((x) => pathItemDone(x, prog, doneSet)).length, all.length)}</p>
-        {nextItem && (
-          <a href={linkOf(nextItem)} className="btn btn-seed self-start">
-            {u.nextStep}: {titleOf(nextItem)}
-            <ArrowRight size={18} />
-          </a>
-        )}
+        <dl className="path-facts">
+          <div>
+            <dt>{x.facts.lessons}</dt>
+            <dd>{m.lessons}</dd>
+          </div>
+          <div>
+            <dt>{x.facts.stages}</dt>
+            <dd>{path.stages.length}</dd>
+          </div>
+          <div>
+            <dt>{x.facts.time}</dt>
+            <dd>≈ {x.duration(m.minutes)}</dd>
+          </div>
+          {m.lo && m.hi && (
+            <div>
+              <dt>{x.levelSpan}</dt>
+              <dd>{m.lo === m.hi ? u.levels[m.lo] : `${u.levels[m.lo]} → ${u.levels[m.hi]}`}</dd>
+            </div>
+          )}
+          <div>
+            <dt>{x.facts.done}</dt>
+            <dd>
+              {st.covered}/{st.total}
+            </dd>
+          </div>
+        </dl>
+        <div className="flex flex-wrap items-center gap-3">
+          {next ? (
+            <a href={linkOf(next.item)} className="btn btn-seed">
+              {st.covered || last ? `${x.continuePath}: ${titleOfItem(next.item, lang)}` : `${x.startPath}: ${titleOfItem(next.item, lang)}`}
+              <ArrowRight size={18} />
+            </a>
+          ) : (
+            <p className="t-body inline-flex items-center gap-2 font-semibold text-[#5EE6C1]">
+              <Check size={18} strokeWidth={3} /> {x.pathDone}
+            </p>
+          )}
+          {last && last !== next?.item && (
+            <a href={linkOf(last)} className="btn btn-ghost">
+              {j.continueLast}: {titleOfItem(last, lang)}
+            </a>
+          )}
+        </div>
+        <p className="t-small measure text-mist">{j.orderNote}</p>
       </header>
-      <ol className="relative flex flex-col gap-8 border-l border-glacier/10 pl-6 sm:pl-9">
-        {path.stages.map((s, i) => {
-          const sd = s.items.filter((x) => pathItemDone(x, prog, doneSet)).length;
-          return (
-            <motion.li key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} className="relative flex flex-col gap-3">
-              <span className={cn("absolute top-1 -left-[33px] grid size-4 place-items-center rounded-full border-2 sm:-left-[45px]", sd === s.items.length ? "border-[#5EE6C1] bg-[#5EE6C1]" : "border-[var(--accent)] bg-ink")} aria-hidden />
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <span className="t-small font-semibold text-[var(--accent)]">{u.stage(i + 1)}</span>
-                <h2 className="t-h3">{s.title[lang]}</h2>
-                <span className="t-small text-mist">
-                  {sd}/{s.items.length}
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {s.items.map((it) => {
-                  const ok = pathItemDone(it, prog, doneSet);
-                  const isNext = it === nextItem;
-                  return (
-                    <a
-                      key={it}
-                      href={linkOf(it)}
-                      className={cn(
-                        "t-small inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 transition-colors hover:bg-glacier/5",
-                        ok ? "border-[#5EE6C1]/40 text-glacier" : isNext ? "border-[var(--accent)] text-glacier" : "border-glacier/14 text-glacier/85",
-                      )}
-                    >
-                      {ok ? <Check size={13} strokeWidth={3} className="text-[#5EE6C1]" /> : it.startsWith("project:") ? <Hammer size={13} className="text-mist" /> : null}
-                      {titleOf(it)}
-                    </a>
-                  );
-                })}
-              </div>
-            </motion.li>
-          );
-        })}
+
+      <Placement path={path} />
+
+      <ol className="path-branch" style={{ "--reach": `${((reached + 0.5) / path.stages.length) * 100}%` } as CSSProperties}>
+        {path.stages.map((s, i) => (
+          <Stage key={s.id} path={path} stage={s} index={i} now={i === reached} nextItem={next?.item} />
+        ))}
       </ol>
     </div>
+  );
+}
+
+const linkOf = (it: string) => (it.startsWith("project:") ? href("projects", it.slice(8)) : href("learn", it));
+
+function PathItem({ it, nextItem, optional }: { it: string; nextItem?: string; optional?: boolean }) {
+  const { lang } = useI18n();
+  const u = UI[lang];
+  const j = UIJ[lang];
+  const prog = useLearnProgress();
+  const t = TOPIC_BY_ID[it];
+  const state = t ? lessonState(t, prog) : prog.projects[it.slice(8)] ? "done" : "new";
+  const isNext = it === nextItem;
+  return (
+    <a
+      href={linkOf(it)}
+      className={cn("path-item group", state === "done" && "path-item-done", state === "known" && "path-item-known", state === "started" && "path-item-started", isNext && "path-item-next", optional && "path-item-optional")}
+    >
+      <span className="path-item-mark" aria-hidden>
+        {state === "done" || state === "known" ? <Check size={13} strokeWidth={3} /> : it.startsWith("project:") ? <Hammer size={13} /> : null}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="t-small truncate font-semibold text-glacier">{titleOfItem(it, lang)}</span>
+        <span className="t-small text-mist">
+          {t ? `${u.minutes(t.minutes)} · ${j.states[state]}` : j.states[state === "done" ? "done" : "new"]}
+        </span>
+      </span>
+      {isNext && <span className="path-next-tag">{u.nextStep}</span>}
+    </a>
+  );
+}
+
+function Stage({ path, stage: s, index: i, now, nextItem }: { path: LearningPath; stage: PathStage; index: number; now: boolean; nextItem?: string }) {
+  const { lang } = useI18n();
+  const u = UI[lang];
+  const x = UIX[lang];
+  const j = UIJ[lang];
+  const prog = useLearnProgress();
+  const ss = stageStatus(s, prog);
+  return (
+    <motion.li id={`stage-${s.id}`} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} className="path-stage scroll-mt-28">
+      <span className={cn("path-node", ss.complete && "path-node-done", now && !ss.complete && "path-node-now")} aria-hidden>
+        {ss.complete ? <Check size={14} strokeWidth={3} /> : i + 1}
+      </span>
+      <div className="flex flex-wrap items-baseline gap-x-3">
+        <span className="t-small font-semibold text-[var(--accent)]">{j.stageOf(i + 1, path.stages.length)}</span>
+        <h2 className="t-h3">{s.title[lang]}</h2>
+        <span className="t-small text-mist">{ss.complete ? x.stageDone : `${ss.covered}/${ss.total}`}</span>
+      </div>
+      <div className="stage-brief">
+        <p className="t-body text-glacier/85">{s.intro[lang]}</p>
+        <div className="flex flex-col gap-1.5">
+          <span className="stage-label">{j.goalsTitle}</span>
+          <ul className="stage-goals t-small text-glacier/85">
+            {s.goals.map((g, k) => (
+              <li key={k}>{g[lang]}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <span className="stage-label">{j.core}</span>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {s.items.map((it) => (
+          <PathItem key={it} it={it} nextItem={nextItem} />
+        ))}
+      </div>
+      {s.optional?.length ? (
+        <>
+          <span className="stage-label">
+            {j.optional} <span className="font-normal normal-case tracking-normal">· {j.optionalNote}</span>
+          </span>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {s.optional.map((it) => (
+              <PathItem key={it} it={it} optional />
+            ))}
+          </div>
+        </>
+      ) : null}
+      <StageCheck path={path} stage={s} />
+      <span className="sr-only">{u.stage(i + 1)}</span>
+    </motion.li>
+  );
+}
+
+function StageCheck({ path, stage }: { path: LearningPath; stage: PathStage }) {
+  const { lang } = useI18n();
+  const j = UIJ[lang];
+  const prog = useLearnProgress();
+  const [open, setOpen] = useState(false);
+  const [run, setRun] = useState(0);
+  const lessons = stage.items.filter((it) => TOPIC_BY_ID[it]);
+  const { questions, untested } = useMemo(() => checkQuestions(lessons), [stage]); // eslint-disable-line react-hooks/exhaustive-deps
+  const key = `${path.id}/${stage.id}`;
+  const prev = prog.checks[key];
+  if (!questions.length) return null;
+  const onSubmit = (r: CheckOutcome[]) => {
+    const byTopic = new Map<string, boolean>();
+    for (const q of r) byTopic.set(q.topic, (byTopic.get(q.topic) ?? true) && q.ok);
+    const known = [...byTopic].filter(([, ok]) => ok).map(([t]) => t);
+    recordCheck(key, r.filter((q) => q.ok).length, r.length, known);
+  };
+  const summary = (r: CheckOutcome[]) => {
+    const score = r.filter((q) => q.ok).length;
+    const byTopic = new Map<string, boolean>();
+    for (const q of r) byTopic.set(q.topic, (byTopic.get(q.topic) ?? true) && q.ok);
+    const good = [...byTopic].filter(([, ok]) => ok).map(([t]) => t);
+    const bad = [...byTopic].filter(([, ok]) => !ok).map(([t]) => t);
+    return (
+      <div className="flex flex-col gap-2" role="status">
+        <p className="t-h3">{j.score(score, r.length)}</p>
+        <p className="t-body text-mist">{bad.length ? j.notPassed : j.passed}</p>
+        <TopicLinks label={j.markedKnown} ids={good} />
+        <TopicLinks label={j.toReview} ids={bad} />
+        {untested.length > 0 && <TopicLinks label={j.untested} ids={untested} />}
+      </div>
+    );
+  };
+  return (
+    <div className="check-panel">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col gap-1">
+          <span className="t-body font-semibold">{j.checkTitle}</span>
+          {!open && <span className="t-small measure text-mist">{j.checkBody(questions.length)}</span>}
+          {prev && !open && <span className="t-small text-glacier/80">{j.checkBest(prev.best, prev.total)}</span>}
+        </div>
+        {!open && (
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => {
+              setRun((n) => n + 1);
+              setOpen(true);
+            }}
+          >
+            {prev ? j.checkRetake : j.checkStart}
+          </button>
+        )}
+      </div>
+      {open && <Checkpoint key={run} id={key} items={questions} onSubmit={onSubmit} onClose={() => setOpen(false)} summary={summary} />}
+    </div>
+  );
+}
+
+function TopicLinks({ label, ids }: { label: string; ids: string[] }) {
+  const { lang } = useI18n();
+  if (!ids.length) return null;
+  return (
+    <p className="t-small flex flex-wrap items-center gap-x-2 gap-y-1 text-mist">
+      <span>{label}:</span>
+      {ids.map((id) => (
+        <a key={id} href={href("learn", id)} className="font-semibold text-glacier underline decoration-glacier/30 underline-offset-4 hover:decoration-glacier">
+          {titleOfItem(id, lang)}
+        </a>
+      ))}
+    </p>
+  );
+}
+
+function Placement({ path }: { path: LearningPath }) {
+  const { lang } = useI18n();
+  const j = UIJ[lang];
+  const prog = useLearnProgress();
+  const [open, setOpen] = useState(false);
+  const [run, setRun] = useState(0);
+  const qs = useMemo(() => placementQuestions(path), [path]);
+  const key = `${path.id}/placement`;
+  const prev = prog.checks[key];
+  if (qs.length < 2) return null;
+  const items = qs.map((q) => ({ topic: q.topic, ex: q.ex, stage: q.stage }));
+  const goTo = (stage: number) => {
+    const el = document.getElementById(`stage-${path.stages[stage].id}`);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const resultLine = (start: number, allRight: boolean) => (allRight ? j.placeAllRight : j.placeResult(start + 1, path.stages[start].title[lang]));
+  return (
+    <section className="check-panel" aria-labelledby={`${path.id}-place`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex max-w-[64ch] flex-col gap-1">
+          <h2 id={`${path.id}-place`} className="t-body font-semibold">
+            {j.placeTitle}
+          </h2>
+          {!open && <p className="t-small text-mist">{j.placeBody(qs.length)}</p>}
+          {prev && !open && prev.start !== undefined && <p className="t-small text-glacier/85">{resultLine(prev.start, prev.score === prev.total)}</p>}
+        </div>
+        {!open && (
+          <div className="flex flex-wrap gap-2">
+            {prev && prev.start !== undefined && prev.score !== prev.total && (
+              <button type="button" className="btn btn-ghost" onClick={() => goTo(prev.start!)}>
+                {j.placeGo}
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => {
+                setRun((n) => n + 1);
+                setOpen(true);
+              }}
+            >
+              {prev ? j.placeRetake : j.placeStart}
+            </button>
+          </div>
+        )}
+      </div>
+      {open && (
+        <Checkpoint
+          key={run}
+          id={key}
+          items={items}
+          onSubmit={(r) => {
+            const start = placementStart(r.map((q) => ({ stage: q.stage ?? 0, ok: q.ok })), path.stages.length);
+            recordCheck(key, r.filter((q) => q.ok).length, r.length, [], start);
+          }}
+          onClose={() => setOpen(false)}
+          summary={(r) => {
+            const score = r.filter((q) => q.ok).length;
+            const start = placementStart(r.map((q) => ({ stage: q.stage ?? 0, ok: q.ok })), path.stages.length);
+            return (
+              <div className="flex flex-col items-start gap-2" role="status">
+                <p className="t-h3">{j.score(score, r.length)}</p>
+                <p className="t-body text-glacier/90">{resultLine(start, score === r.length)}</p>
+                {score !== r.length && (
+                  <button
+                    type="button"
+                    className="btn btn-seed"
+                    onClick={() => {
+                      setOpen(false);
+                      setTimeout(() => goTo(start), 50);
+                    }}
+                  >
+                    {j.placeGo} <ArrowRight size={18} />
+                  </button>
+                )}
+              </div>
+            );
+          }}
+        />
+      )}
+    </section>
   );
 }
 
 export function ProjectsList() {
   const { lang } = useI18n();
   const u = UI[lang];
+  const x = UIX[lang];
   const prog = useLearnProgress();
+  const [level, setLevel] = useState<Project["level"] | "all">("all");
+  const levels = LEVEL_ORDER.filter((l) => PROJECTS.some((p) => p.level === l));
+  const shown = PROJECTS.filter((p) => level === "all" || p.level === level).sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
   return (
-    <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-[var(--page-x)] pt-[120px] pb-28 md:pt-[140px]">
+    <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-[var(--page-x)] pt-[120px] pb-28 md:pt-[140px]">
       <header className="flex max-w-[60ch] flex-col gap-4">
         <RevealHeading as="h1" className="t-h1">
           {u.projectsTitle}
         </RevealHeading>
         <p className="t-body-l text-mist">{u.projectsSub}</p>
       </header>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {PROJECTS.map((p) => (
-          <a key={p.id} href={href("projects", p.id)} className="glass-stack group flex flex-col gap-3 rounded-[22px] p-5 transition-transform duration-200 hover:-translate-y-1" style={{ "--accent": LEVEL_TONE[p.level] } as CSSProperties}>
-            <span className="flex items-center justify-between gap-3">
-              <span className="t-small rounded-full px-2.5 py-0.5 font-semibold" style={{ color: LEVEL_TONE[p.level], background: `color-mix(in srgb, ${LEVEL_TONE[p.level]} 14%, transparent)` }}>
-                {u.levels[p.level]}
-              </span>
-              {prog.projects[p.id] && (
-                <span className="t-small inline-flex items-center gap-1 text-[#5EE6C1]">
-                  <Check size={13} strokeWidth={3} /> {u.projectDone}
-                </span>
-              )}
-            </span>
-            <span className="t-h3">{p.title[lang]}</span>
-            <span className="t-small text-mist">{p.goal[lang]}</span>
-            <span className="mt-auto flex flex-wrap gap-1.5 pt-2">
-              {p.tech.slice(0, 4).map((t) => (
-                <span key={t} className="code-font rounded-[7px] bg-glacier/[0.06] px-2 py-0.5 text-[0.75rem] text-glacier/80">
-                  {t}
-                </span>
-              ))}
-            </span>
-          </a>
+      <div role="group" aria-label={x.allLevels} className="flex flex-wrap gap-2">
+        {(["all", ...levels] as const).map((l) => (
+          <button
+            key={l}
+            type="button"
+            aria-pressed={level === l}
+            onClick={() => setLevel(l)}
+            className="level-chip"
+            style={{ "--accent": l === "all" ? "#EEF3FF" : LEVEL_TONE[l] } as CSSProperties}
+          >
+            {l === "all" ? x.allLevels : u.levels[l]}
+            <span className="text-mist">{l === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.level === l).length}</span>
+          </button>
         ))}
       </div>
+      {shown.length ? (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {shown.map((p) => (
+            <a key={p.id} href={href("projects", p.id)} className="glass-stack group flex flex-col gap-3 rounded-[22px] p-5 hover:-translate-y-1" style={{ "--accent": LEVEL_TONE[p.level] } as CSSProperties}>
+              <span className="flex items-center justify-between gap-3">
+                <span className="t-small rounded-full px-2.5 py-0.5 font-semibold" style={{ color: LEVEL_TONE[p.level], background: `color-mix(in srgb, ${LEVEL_TONE[p.level]} 14%, transparent)` }}>
+                  {u.levels[p.level]}
+                </span>
+                <span className={cn("t-small inline-flex items-center gap-1", prog.projects[p.id] ? "text-[#5EE6C1]" : "text-mist")}>
+                  {prog.projects[p.id] ? <Check size={13} strokeWidth={3} /> : <Hammer size={13} />}
+                  {prog.projects[p.id] ? x.status2.built : x.status2.notBuilt}
+                </span>
+              </span>
+              <span className="t-h3">{p.title[lang]}</span>
+              <span className="t-small text-mist">{p.goal[lang]}</span>
+              <span className="t-small text-mist/90">
+                {x.stepsCount(p.steps.length)} · {x.basedOn(p.topics.filter((t) => TOPIC_BY_ID[t]).length)}
+              </span>
+              <span className="mt-auto flex flex-wrap gap-1.5 pt-2">
+                {p.tech.slice(0, 4).map((t) => (
+                  <span key={t} className="code-font rounded-[7px] bg-glacier/[0.06] px-2 py-0.5 text-[0.75rem] text-glacier/80">
+                    {t}
+                  </span>
+                ))}
+              </span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p className="t-body text-mist">{x.nothingAtLevel}</p>
+      )}
     </div>
   );
 }
@@ -193,6 +488,7 @@ function ProjectSection({ title, items }: { title: string; items: L[] }) {
 export function ProjectView({ project: p }: { project: Project }) {
   const { lang } = useI18n();
   const u = UI[lang];
+  const x = UIX[lang];
   const prog = useLearnProgress();
   const built = !!prog.projects[p.id];
   useEffect(() => setPageContext({ topic: p.title[lang], summary: p.goal[lang] }), [p, lang]);
@@ -206,6 +502,9 @@ export function ProjectView({ project: p }: { project: Project }) {
           {u.levels[p.level]}
         </span>
         <h1 className="t-h1">{p.title[lang]}</h1>
+        <p className="t-small text-mist">
+          {x.stepsCount(p.steps.length)} · {built ? x.status2.built : x.status2.notBuilt}
+        </p>
         <p className="t-body-l measure text-mist">
           <span className="font-semibold text-glacier">{u.goal}: </span>
           {p.goal[lang]}
@@ -218,6 +517,23 @@ export function ProjectView({ project: p }: { project: Project }) {
           ))}
         </div>
       </header>
+      <section className="flex flex-col gap-3">
+        <h2 className="t-h3">{x.beforeYouStart}</h2>
+        <p className="t-small text-mist">{x.basedOn(p.topics.filter((t) => TOPIC_BY_ID[t]).length)}</p>
+        <div className="flex flex-wrap gap-2">
+          {p.topics
+            .filter((t) => TOPIC_BY_ID[t])
+            .map((t) => {
+              const ok = topicDone(TOPIC_BY_ID[t], prog.solved);
+              return (
+                <a key={t} href={href("learn", t)} className={cn("t-small inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-glacier/90 hover:bg-glacier/5", ok ? "border-[#5EE6C1]/40" : "border-glacier/14")}>
+                  {ok && <Check size={13} strokeWidth={3} className="text-[#5EE6C1]" />}
+                  {TOPIC_BY_ID[t].title[lang]}
+                </a>
+              );
+            })}
+        </div>
+      </section>
       <ProjectSection title={u.requirements} items={p.requirements} />
       <section className="flex flex-col gap-4">
         <h2 className="t-h3">{u.steps}</h2>
@@ -238,18 +554,10 @@ export function ProjectView({ project: p }: { project: Project }) {
       </section>
       <ProjectSection title={u.challenges} items={p.challenges} />
       <ProjectSection title={u.extensions} items={p.extensions} />
-      <ProjectSection title={u.skills} items={p.skills} />
-      <section className="flex flex-col gap-3">
-        <h2 className="t-h3">{u.builtOn}</h2>
-        <div className="flex flex-wrap gap-2">
-          {p.topics
-            .filter((t) => TOPIC_BY_ID[t])
-            .map((t) => (
-              <a key={t} href={href("learn", t)} className="t-small rounded-full border border-glacier/14 px-3 py-1.5 text-glacier/90 hover:bg-glacier/5">
-                {TOPIC_BY_ID[t].title[lang]}
-              </a>
-            ))}
-        </div>
+      <ProjectSection title={x.whatYouLearn} items={p.skills} />
+      <section className="flex flex-col gap-2">
+        <h2 className="t-h3">{x.completion}</h2>
+        <p className="t-body measure text-glacier/85">{x.completionBody}</p>
       </section>
       <div className="flex flex-wrap items-center gap-3 border-t border-glacier/10 pt-8">
         <Button variant={built ? "toggle" : "stamp"} active={built} onClick={() => toggleProject(p.id)}>

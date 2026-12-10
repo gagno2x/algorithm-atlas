@@ -275,6 +275,19 @@
       inset 0 1px 0 rgb(255 255 255 / 0.14),
       0 30px 60px -30px rgb(6 10 24 / 0.9);
   }
+  /* Interactive glass catches the light where the pointer is (PointerFx sets --gx/--gy). */
+  a.glass-stack,
+  button.glass-stack {
+    background-image: radial-gradient(260px circle at var(--gx, -300px) var(--gy, -300px), rgb(238 243 255 / 0.07), transparent 65%);
+    transition:
+      transform var(--base) var(--ease-out),
+      border-color var(--base) var(--ease-out),
+      box-shadow var(--base) var(--ease-out);
+  }
+  a.glass-stack:hover,
+  button.glass-stack:hover {
+    border-color: color-mix(in oklab, var(--accent, #eef3ff) 34%, rgb(238 243 255 / 0.14));
+  }
   /* Lab "bench top": sits on the page, no blur */
   .lab-top {
     border-radius: 28px;
@@ -327,6 +340,20 @@
   }
   .btn:active:not(:disabled) {
     transition-duration: var(--instant);
+  }
+  /* Magnetic primaries (src/motion/PointerFx.tsx sets translate): they follow quickly and spring back with a little overshoot. */
+  .btn-launch,
+  .btn-seed,
+  .btn-orbit,
+  .btn-run {
+    transition:
+      transform var(--quick) var(--ease-out),
+      translate 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow var(--base) var(--ease-out),
+      background-color var(--base) var(--ease-out),
+      border-color var(--base) var(--ease-out),
+      color var(--quick) var(--ease-out),
+      filter var(--base) var(--ease-out);
   }
   .btn:disabled {
     cursor: not-allowed;
@@ -551,6 +578,39 @@
     40% { transform: translateY(16px); opacity: 0; }
     41% { transform: translateY(-16px); opacity: 0; }
     80%, 100% { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Hero secondary: a clear glass pill, quieter than Launch. A silver edge and an arrow that travels on hover. */
+  .btn-orbit {
+    height: 52px;
+    padding: 0 22px 0 24px;
+    gap: 10px;
+    border-radius: 999px;
+    color: var(--color-glacier);
+    font-weight: 650;
+    background:
+      radial-gradient(110px 50px at var(--mx, 50%) 0%, rgb(238 243 255 / 0.12), transparent 70%),
+      rgb(238 243 255 / 0.04);
+    box-shadow:
+      inset 0 0 0 1px rgb(238 243 255 / 0.2),
+      inset 0 1px 0 rgb(255 255 255 / 0.14);
+  }
+  .btn-orbit svg {
+    color: #7fe3ff;
+    transition: transform var(--base) var(--ease-out);
+  }
+  .btn-orbit:hover {
+    background-color: rgb(238 243 255 / 0.08);
+    box-shadow:
+      inset 0 0 0 1px rgb(127 227 255 / 0.45),
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0 12px 30px -16px rgb(127 227 255 / 0.55);
+  }
+  .btn-orbit:hover svg {
+    transform: translateX(4px);
+  }
+  .btn-orbit:active {
+    transform: scale(0.97);
   }
 
   /* Run: seed body, a dark well holding the play mark, the shortcut on the right. */
@@ -1029,21 +1089,24 @@
   mask-image: linear-gradient(180deg, #000 70%, transparent);
   -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
   background:
-    radial-gradient(38% 46% at 76% 30%, rgb(106 92 255 / 0.34), transparent 70%),
-    radial-gradient(26% 30% at 90% 58%, rgb(242 78 110 / 0.16), transparent 70%),
-    radial-gradient(40% 34% at 8% 4%, rgb(72 229 217 / 0.07), transparent 70%);
+    radial-gradient(34% 44% at 75% 34%, rgb(79 157 255 / 0.2), transparent 70%),
+    radial-gradient(22% 26% at 76% 18%, rgb(127 227 255 / 0.1), transparent 70%),
+    radial-gradient(30% 30% at 92% 70%, rgb(106 92 255 / 0.14), transparent 70%),
+    radial-gradient(40% 34% at 6% 4%, rgb(195 166 255 / 0.06), transparent 70%);
 }
-/* A faint star chart over the whole hero, fading out toward the edges. */
+/* Fine survey lines behind the tree, fading out toward the edges. */
 .atlas-bg::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgb(238 243 255 / 0.13) 1px, transparent 1.6px);
-  background-size: 30px 30px;
-  mask-image: radial-gradient(70% 55% at 60% 35%, #000 20%, transparent 78%);
-  -webkit-mask-image: radial-gradient(70% 55% at 60% 35%, #000 20%, transparent 78%);
+  background-image:
+    linear-gradient(rgb(185 214 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(185 214 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(48% 52% at 74% 40%, #000 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(48% 52% at 74% 40%, #000 10%, transparent 75%);
 }
-/* The planet's horizon: a lit limb the track cards stand on. */
+/* The ground the tree grows from: a silver horizon the track cards stand on. */
 .atlas-bg::after {
   content: "";
   position: absolute;
@@ -1052,12 +1115,103 @@
   bottom: -62%;
   height: 100%;
   border-radius: 50%;
-  border-top: 1px solid rgb(143 134 255 / 0.35);
-  background: radial-gradient(50% 30% at 50% 0%, rgb(106 92 255 / 0.24), transparent 70%), linear-gradient(180deg, rgb(15 23 48 / 0.25), rgb(15 23 48 / 0.7) 40%);
-  box-shadow: 0 -30px 80px -40px rgb(106 92 255 / 0.6);
+  border-top: 1px solid rgb(185 214 255 / 0.28);
+  background: radial-gradient(50% 30% at 50% 0%, rgb(79 157 255 / 0.18), transparent 70%), linear-gradient(180deg, rgb(15 23 48 / 0.25), rgb(15 23 48 / 0.7) 40%);
+  box-shadow: 0 -30px 80px -40px rgb(127 227 255 / 0.45);
 }
 .atlas-title {
   text-wrap: balance;
+}
+
+/* Tree: the label a node shows when pointed at, and the six branches as links under it. */
+.tree-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--color-glacier);
+  background: rgb(12 19 40 / 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 10px 24px -12px color-mix(in oklab, var(--accent) 70%, transparent);
+  animation: tree-label-in 0.24s var(--ease-out);
+}
+.tree-label-dot,
+.tree-branch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  flex: none;
+}
+.tree-label-open {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  color: var(--color-ink);
+  background: var(--accent);
+}
+@keyframes tree-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+}
+.tree-branches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 640px;
+}
+.tree-branches a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-mist);
+  background: rgb(15 23 48 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.1);
+  transition:
+    color var(--quick) var(--ease-out),
+    box-shadow var(--quick) var(--ease-out),
+    background-color var(--quick) var(--ease-out);
+}
+.tree-branches a .tree-branch-dot {
+  width: 6px;
+  height: 6px;
+  box-shadow: none;
+  opacity: 0.8;
+}
+.tree-branches a:hover,
+.tree-branches a:focus-visible,
+.tree-branches a[data-on] {
+  color: var(--color-glacier);
+  background: rgb(15 23 48 / 0.8);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent);
+}
+@media (max-width: 767px) {
+  .tree-branches {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
 }
 
 /* ---------- Home: 3D track cards ---------- */
@@ -1228,6 +1382,9 @@
   .btn-launch:hover .launch-well svg {
     animation: none;
     transition: none;
+  }
+  .tree-label {
+    animation: none;
   }
 }
 
@@ -1467,4 +1624,369 @@ select.viz-input option {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* ---------- Learn: daily challenge ---------- */
+.daily-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-size: 0.875rem;
+}
+.daily-kind {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 650;
+  color: var(--color-ink);
+  background: var(--accent);
+}
+.daily-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 8px;
+  margin: 0 -8px;
+  border-radius: 12px;
+  transition: background-color var(--quick) var(--ease-out);
+}
+.daily-row:hover,
+.daily-row:focus-visible {
+  background: rgb(238 243 255 / 0.05);
+}
+.daily-dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 999px;
+  border: 1.5px solid;
+}
+
+/* ---------- Learn: paths as branches ---------- */
+/* Card: one bead per stage on a thin filament, lit as stages are completed. */
+.path-mini {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 200px);
+  height: 12px;
+}
+.path-mini::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: rgb(238 243 255 / 0.16);
+}
+.path-mini span {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in oklab, var(--accent) 60%, transparent);
+  background: var(--color-ink);
+}
+.path-mini span[data-state="part"] {
+  background: color-mix(in oklab, var(--accent) 40%, var(--color-ink));
+}
+.path-mini span[data-state="done"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--accent) 60%, transparent);
+}
+.path-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.path-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgb(238 243 255 / 0.04);
+  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.08);
+}
+.path-facts dt {
+  font-size: 0.78rem;
+  color: var(--color-mist);
+}
+.path-facts dd {
+  font-weight: 650;
+  color: var(--color-glacier);
+}
+/* View: the stages hang off one vertical filament; light has travelled down it as far as the next step. */
+.path-branch {
+  --rail: 15px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-left: 52px;
+}
+.path-branch::before,
+.path-branch::after {
+  content: "";
+  position: absolute;
+  left: var(--rail);
+  top: 6px;
+  width: 2px;
+  border-radius: 2px;
+}
+.path-branch::before {
+  bottom: 6px;
+  background: rgb(238 243 255 / 0.1);
+}
+.path-branch::after {
+  height: var(--reach);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 30%, transparent), var(--accent));
+  box-shadow: 0 0 14px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.path-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.path-node {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--rail) - 52px - 14px + 1px);
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-mist);
+  background: var(--color-ink);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(238 243 255 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+.path-node-done {
+  color: var(--color-ink);
+  background: var(--accent);
+  box-shadow: 0 0 16px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.path-node-now {
+  color: var(--color-glacier);
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent),
+    0 0 0 5px color-mix(in oklab, var(--accent) 16%, transparent);
+}
+.path-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgb(238 243 255 / 0.03);
+  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.09);
+  transition:
+    background-color var(--quick) var(--ease-out),
+    box-shadow var(--quick) var(--ease-out);
+}
+.path-item:hover,
+.path-item:focus-visible {
+  background: rgb(238 243 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.18);
+}
+.path-item-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  color: var(--color-mist);
+  box-shadow: inset 0 0 0 1.5px rgb(238 243 255 / 0.16);
+}
+.path-item-done .path-item-mark {
+  color: #5ee6c1;
+  box-shadow: inset 0 0 0 1.5px rgb(94 230 193 / 0.5);
+}
+.path-item-next {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.path-next-tag {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  background: var(--accent);
+}
+/* Project level filter */
+.level-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-glacier);
+  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.12);
+  transition:
+    background-color var(--quick) var(--ease-out),
+    box-shadow var(--quick) var(--ease-out);
+}
+.level-chip:hover {
+  background: rgb(238 243 255 / 0.05);
+}
+.level-chip[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 70%, transparent);
+}
+@media (max-width: 639px) {
+  .path-branch {
+    padding-left: 44px;
+    --rail: 13px;
+  }
+  .path-node {
+    left: calc(var(--rail) - 44px - 14px + 1px);
+  }
+}
+
+/* ── Learning journey: stage briefs, lesson states, checkpoints ─────────────── */
+.path-item-known .path-item-mark {
+  color: #4f9dff;
+  box-shadow: inset 0 0 0 1.5px rgb(79 157 255 / 0.5);
+}
+.path-item-started .path-item-mark::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: conic-gradient(var(--accent) 0 50%, transparent 50% 100%);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.path-item-optional {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.06);
+}
+.path-item-optional:hover {
+  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.14);
+}
+.stage-brief {
+  display: grid;
+  gap: 10px 28px;
+  max-width: 72ch;
+}
+.stage-goals {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 0;
+  list-style: none;
+}
+.stage-goals li {
+  position: relative;
+  padding-left: 18px;
+}
+.stage-goals li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 8px;
+  height: 1.5px;
+  background: var(--accent);
+}
+.stage-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-mist);
+}
+:lang(en) .stage-label,
+:lang(ru) .stage-label {
+  text-transform: uppercase;
+}
+.state-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-mist);
+  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.14);
+}
+.state-chip[data-state="started"] {
+  color: var(--color-glacier);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.state-chip[data-state="known"] {
+  color: #8fc0ff;
+  box-shadow: inset 0 0 0 1px rgb(79 157 255 / 0.5);
+}
+.state-chip[data-state="done"] {
+  color: #5ee6c1;
+  box-shadow: inset 0 0 0 1px rgb(94 230 193 / 0.5);
+}
+.check-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgb(238 243 255 / 0.025);
+  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.08);
+}
+.check-q {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgb(15 23 48 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.09);
+}
+.check-q-ok {
+  box-shadow: inset 0 0 0 1px rgb(94 230 193 / 0.4);
+}
+.check-q-bad {
+  box-shadow: inset 0 0 0 1px rgb(255 178 63 / 0.45);
+}
+.check-input {
+  width: 100%;
+  max-width: 24rem;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgb(238 243 255 / 0.18);
+  background: rgb(238 243 255 / 0.04);
+  color: var(--color-glacier);
+}
+.check-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.check-review {
+  padding-top: 10px;
+  border-top: 1px solid rgb(238 243 255 / 0.08);
+}
+.lesson-outline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 0;
+  list-style: none;
+}
+.lesson-outline li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--color-glacier);
+  background: rgb(238 243 255 / 0.05);
 }

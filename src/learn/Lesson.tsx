@@ -9,7 +9,7 @@ import type { Block } from "./types";
 // Visualizations pull in motion-heavy renderers; load them with the first lesson that needs one.
 const Viz = lazy(() => import("./viz/registry"));
 
-const CODE_LABEL: Record<string, string> = { python: "Python", js: "JavaScript", ts: "TypeScript", sql: "SQL", bash: "Shell", http: "HTTP", json: "JSON", text: "" };
+const CODE_LABEL: Record<string, string> = { python: "Python", js: "JavaScript", ts: "TypeScript", sql: "SQL", bash: "Shell", http: "HTTP", json: "JSON", html: "HTML", css: "CSS", text: "" };
 
 /** Renders a lesson body. Blocks are plain data from content/*.ts. */
 export function Lesson({ blocks }: { blocks: Block[] }) {
@@ -46,7 +46,7 @@ export function Lesson({ blocks }: { blocks: Block[] }) {
           case "code":
             return (
               <div key={i} className="flex flex-col gap-2">
-                <CodeBlock code={b.code} label={CODE_LABEL[b.lang ?? "python"] || u.vizLabel} copyLabel={u.copy} copiedLabel={u.copied} plain={(b.lang ?? "python") !== "python"} />
+                <CodeBlock code={b.code} label={CODE_LABEL[b.lang ?? "python"] ?? ""} copyLabel={u.copy} copiedLabel={u.copied} plain={(b.lang ?? "python") !== "python"} />
                 {b.caption && <p className="t-small text-mist">{b.caption[lang]}</p>}
               </div>
             );
