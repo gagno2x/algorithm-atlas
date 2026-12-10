@@ -5,7 +5,7 @@ import { cn } from "./cn";
  * One family, a different shape for each job (DESIGN.md §9, "Buttons by role").
  *
  * seed    primary action of a view; takes the view's accent (chapter, Python mint, SAT gold)
- * lens    the single hero call to action: a glass ring with a focusing lens
+ * launch  the single hero call to action: a solid Pomegranate pill with an arrow well
  * run     Python "Run tests": seed body with a play well and the keyboard shortcut
  * stamp   SAT "Check answer": squared gold stamp; a tick draws in; hollow until an answer is chosen
  * versus  "Compare with the algorithm": two marks (yours, the algorithm's) that meet on hover
@@ -22,7 +22,7 @@ import { cn } from "./cn";
  */
 type Variant =
   | "seed"
-  | "lens"
+  | "launch"
   | "run"
   | "stamp"
   | "versus"
@@ -45,7 +45,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   armed?: boolean;
 }
 
-const LIT_BY_POINTER: Variant[] = ["seed", "run", "stamp", "lens"];
+const LIT_BY_POINTER: Variant[] = ["seed", "run", "stamp", "launch"];
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   { variant = "bead", loading, active, armed, className, onPointerMove, disabled, children, ...rest },
@@ -74,15 +74,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     </button>
   );
 });
-
-/** The lens the hero button focuses on hover. */
-export function LensEye() {
-  return (
-    <span className="lens-eye" aria-hidden>
-      <span className="lens-core" />
-    </span>
-  );
-}
 
 /** Play well for the run button; becomes a spinning ring while the code runs. */
 export function RunWell({ children }: { children: ReactNode }) {

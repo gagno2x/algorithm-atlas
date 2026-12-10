@@ -3,7 +3,7 @@
 ## 1. Concept
 The world arrives as a tangle: hundreds of people, places and supplies joined by grey, crossing lines. An algorithm does not add anything to that world. It changes how you see it. So the site is built around a **lens**. Everywhere else the network is noise; through the glass it resolves into a plan: a closed donor cycle, an ambulance route, a matched pair. The look is a Tbilisi night seen through cold glass: deep indigo, plum haze, light that only gathers where a problem is solved. Each chapter is a glass "lab" on a bench, made by a student who wants you to touch everything.
 
-**The one memorable element: the Solving Lens.** In the hero a real refractive glass lens (MeshTransmissionMaterial) floats over the tangled network. Its transmission buffer is not the scene behind it. It is a second render of the *solved* network. Move the pointer and the lens shows order wherever it passes. The lens also works as the table of contents: six solution glyphs hide in the tangle, and each one lights up in its chapter colour when the lens crosses it. Scrolling pushes the camera through the lens into Chapter 1. Every other part of the site stays calm so that this one moment carries the weight.
+**The one memorable element: the Atlas.** The home hero is a dark glass planet whose surface is a knowledge graph: front nodes and edges read clearly, the far side is hidden by the planet body. Routes arc above the surface in the chapter accents and draw themselves, like flights crossing a globe. Three satellites on tilted rings, one per track (Pomegranate Algorithms, Mint Python, Gold SAT), circle it. Under it, the three tracks stand as physical 3D cards on the planet's lit horizon. Every other part of the site stays calm so that this one moment carries the weight.
 
 ## 2. Palette
 | Name | Hex | Role |
@@ -67,36 +67,17 @@ Every tier except Veil shares a rim-only sheen (the parent needs `position:relat
 **Lab container (not a tier, the "bench top"):** sits on the solid page background, so it has no blur. `background: linear-gradient(180deg, rgba(43,30,79,.30), rgba(15,23,48,.10)); border: 1px solid rgba(238,243,255,.08); border-radius: 28px;`
 **Performance:** at most 4 elements with an active backdrop-filter in view at once; blur capped at 12px on mobile. Never animate `backdrop-filter`: crossfade the opacity of a pre-blurred layer instead.
 
-## 5. 3D hero
-- **Composition:** the network is a flattened ellipsoid (4.2 x 2.4 x 1.6) centred at world x = +1.6, so the Lens Panel on the left covers dark space.
-  - 420 instanced icosahedrons (detail 1, r 0.035–0.07), each one a person.
-  - About 900 edges in one `LineSegments` call, Mist at 0.28 opacity.
-  - Six embedded solution glyphs, one per chapter: a 3-cycle, a shortest-path tree, a packed cluster, a branching flow, 3 centroid clusters, 5 matched pairs.
-  - The lens is a biconvex `LatheGeometry` (radius 1.5, centre thickness 0.42, 96 segments), home at (1.2, 0.2, 2.2).
-- **Solved buffer:** each frame (`useFrame`), set the camera to layer 1, render the solved scene into `useFBO(512,512)`, then pass that texture as the material's `buffer`. The solved scene shares the same instance matrices. Solution edges are drei `<Line>` width 2.5 in the chapter accent with `toneMapped={false}`; all other edges drop to 0.06 opacity.
-- **MeshTransmissionMaterial:** `samples 6, resolution 512, transmission 1, thickness 0.9, roughness 0.04, ior 1.35, chromaticAberration 0.06, anisotropicBlur 0.12, distortion 0.22, distortionScale 0.4, temporalDistortion 0.06, backside false, color #EEF3FF, attenuationColor #6A5CFF, attenuationDistance 2.4`.
-- **Lighting and environment:** no HDR download. Use `<Environment resolution={256} frames={1}>` with three Lightformers:
-  - a Nebula rect, intensity 2, back left;
-  - a Pomegranate ring, intensity 1.5, behind the lens, scale 3;
-  - a Glacier strip, intensity 3, on top.
-  Add `ambientLight 0.15` and one directional light (#EEF3FF, intensity 0.6, from (3,5,4)). Nodes use `meshBasicMaterial` with per-instance colour.
-- **Post-processing:** `EffectComposer multisampling={0}` with:
-  - Bloom `mipmapBlur, intensity 0.85, luminanceThreshold 0.62, luminanceSmoothing 0.2, radius 0.7`;
-  - Vignette `offset 0.3, darkness 0.55`;
-  - Noise `opacity 0.025, premultiply`;
-  - SMAA.
-- **Camera:** perspective, fov 32, target (1.2, 0, 0). On load it dollies from z 12 to z 9. Pointer parallax is ±0.25 (`maath easing.damp3`, smoothTime 0.6).
-- **Pointer:**
-  - The lens follows the pointer within a 2.2 radius of home (damp3, smoothTime 0.25) and tilts toward its travel direction, up to 12°.
-  - When the lens centre stays within 0.6 of a glyph for 400ms, a T3 Note appears with the chapter name and a one-line question, and the glyph pulses (scale 1.15). Clicking then scrolls to that chapter.
-  - Keyboard: a visually hidden list of glyph buttons; focusing one moves the lens to it.
-- **Scroll exit:** the hero is pinned for 100vh (scrub 0.6). The camera pushes to z 2.6 through the lens until the solved buffer fills the screen, then the page crossfades to Chapter 1.
-- **Budget:**
-  - `dpr={[1, 1.5]}`.
-  - `<PerformanceMonitor>` on decline: dpr 1, MTM samples 3 and resolution 256, 220 nodes.
-  - Under 12 draw calls and 60k triangles; target 16ms on Intel Iris Xe.
-  - `frameloop="never"` when the hero is off-screen; the Canvas is lazy-mounted after the Lens Panel paints.
-- **Mobile fallback** (width < 768, no WebGL2, `deviceMemory < 4`, or `prefers-reduced-data`): two stacked AVIF stills, tangled and solved (1080x1350, about 90KB each). A draggable 160px CSS lens (T4) applies `clip-path: circle()` to the solved still. Same idea, zero GPU. Glyph hit zones are positioned buttons.
+## 5. 3D hero (the Atlas)
+- **Layout:** copy on the left (no panel), the globe on the right, the three track cards (`#tracks`) directly underneath, so every way in is in the first screen. Mobile: globe on top (max 360px), copy, then the cards stacked.
+- **Globe** (`src/hero/AtlasGlobe.tsx`): radius 1.6, 420 Fibonacci-sphere nodes (240 on narrow screens), each linked to its 3-4 nearest neighbours; edges Mist 34%. Body: fresnel shader, Ink to Plum with a Nebula rim, alpha 0.96. Atmosphere: additive back-face shell x1.2, Nebula fading to a muted rose at the bottom, intensity capped at 0.3.
+- **Routes:** 7 (4 mobile) quadratic arcs lifted above the surface, `TubeGeometry` revealed with `setDrawRange`, a bright head, hold, fade, re-route.
+- **Orbits:** three thin tori in the track colours with one satellite each.
+- **Interaction:** drag to spin with inertia; slow drift; the camera leans toward the pointer. Reduced motion: no drift, no routes animating, `frameloop="demand"`. Off-screen: `frameloop="never"`.
+- **Post:** Bloom only on wide screens (`intensity 0.7, threshold 0.82`). No WebGL 2: a static SVG globe.
+- **Background:** nebula and rose radial glows behind the globe, a faint 30px star-chart dot grid masked toward the edges, and a lit planet horizon under the cards; the whole layer fades out at the bottom into the page.
+- **Logo:** a small planet with meridians, a gold orbit and satellite, and a Pomegranate route between two nodes (`public/favicon.svg`).
+- **Track cards:** perspective 1400px. Each card is a face plus five stacked layers 3px apart (a visible edge on turns), art at translateZ 48px, text at 26px. At rest they fan (rotateX 9deg, rotateY ±10deg) and float; hover flattens, lifts 34px and tilts up to 9deg toward the pointer with a moving sheen. Touch and reduced motion: no tilt, no float.
+- **"Choose a track" (`.btn-launch`):** solid Pomegranate pill with Ink text (5.2:1), an Ink well holding an arrow that drops on hover, a light sweep across the pill.
 
 ## 6. Per-chapter identity
 Each chapter section sets `--accent`. In "Try it", "You" is drawn as a dashed Glacier stroke (4 4) and "Optimal" as a solid accent stroke. All accents are at least 6:1 on Ink.
