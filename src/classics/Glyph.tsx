@@ -125,8 +125,18 @@ export function Glyph({ id }: { id: ClassicId }) {
       break;
     case "merge-sort":
     case "quicksort":
-    case "heapsort": {
-      const h = id === "merge-sort" ? [3, 6, 9, 12, 2, 5, 8, 11] : id === "quicksort" ? [4, 2, 6, 3, 8, 12, 10, 11] : [12, 9, 11, 5, 7, 8, 3, 2];
+    case "heapsort":
+    case "insertion-sort":
+    case "bubble-sort":
+    case "counting-sort": {
+      const h = {
+        "merge-sort": [3, 6, 9, 12, 2, 5, 8, 11],
+        quicksort: [4, 2, 6, 3, 8, 12, 10, 11],
+        heapsort: [12, 9, 11, 5, 7, 8, 3, 2],
+        "insertion-sort": [2, 5, 8, 11, 6, 3, 9, 4],
+        "bubble-sort": [5, 3, 7, 2, 8, 9, 11, 12],
+        "counting-sort": [2, 2, 5, 5, 5, 9, 12, 12],
+      }[id];
       body = (
         <>
           {h.map((v, k) => (
@@ -209,6 +219,68 @@ export function Glyph({ id }: { id: ClassicId }) {
             <rect key={x} x={x - 4} y={22} width={10} height={10} rx={2} {...f} opacity={0.5 + k * 0.15} />
           ))}
           <path d="M11 20C16 8 26 8 31 20M27 34C32 46 42 46 47 34" {...s} />
+        </>
+      );
+      break;
+    case "fibonacci":
+      body = (
+        <>
+          <rect x={6} y={18} width={8} height={8} {...s} />
+          <rect x={6} y={26} width={8} height={8} {...s} />
+          <rect x={14} y={18} width={16} height={16} {...s} />
+          <rect x={6} y={34} width={24} height={16} {...s} opacity={0.6} />
+          <rect x={30} y={10} width={28} height={40} {...s} opacity={0.4} />
+          <path d="M14 26A8 8 0 0 1 22 18A12 12 0 0 1 30 34A24 24 0 0 1 6 50" {...s} />
+        </>
+      );
+      break;
+    case "dfs":
+      body = (
+        <>
+          <path d="M32 6L16 22L10 38L14 50M16 22L26 38M32 6L48 22L54 38" {...s} opacity={0.35} />
+          <path d="M32 6L16 22L10 38L14 50" {...s} />
+          {[[32, 6], [16, 22], [10, 38], [14, 50]].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r={3.2} {...f} />
+          ))}
+          {[[26, 38], [48, 22], [54, 38]].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r={3} {...s} />
+          ))}
+        </>
+      );
+      break;
+    case "knapsack":
+    case "lcs":
+      body = (
+        <>
+          {Array.from({ length: 20 }, (_, k) => (
+            <rect key={k} x={6 + (k % 5) * 11} y={6 + Math.floor(k / 5) * 11} width={9} height={9} rx={2} {...f} opacity={id === "lcs" && k % 5 === Math.floor(k / 5) + 1 ? 0.9 : 0.12 + ((k % 5) + Math.floor(k / 5)) * 0.08} />
+          ))}
+          {id === "knapsack" && <path d="M6 50H60" {...s} />}
+        </>
+      );
+      break;
+    case "trie":
+      body = (
+        <>
+          <path d="M32 6L18 22M32 6L46 22M18 22L10 38M18 22L26 38M46 22L46 38M26 38L26 50" {...s} />
+          <circle cx={32} cy={6} r={3} {...f} />
+          {[[18, 22], [46, 22], [10, 38], [26, 38], [46, 38], [26, 50]].map(([x, y], k) => (
+            <circle key={k} cx={x} cy={y} r={3} {...f} opacity={k > 1 ? 1 : 0.6} />
+          ))}
+        </>
+      );
+      break;
+    case "union-find":
+      body = (
+        <>
+          <path d="M18 14L10 34M18 14L26 34M46 14L46 34M26 34L46 14" {...s} />
+          <path d="M26 34L46 14" {...s} strokeDasharray="3 3" opacity={0.6} />
+          {[[18, 14], [46, 14]].map(([x, y]) => (
+            <circle key={x} cx={x} cy={y} r={4} {...f} />
+          ))}
+          {[[10, 34], [26, 34], [46, 34]].map(([x, y]) => (
+            <circle key={x} cx={x} cy={y} r={3} {...f} opacity={0.55} />
+          ))}
         </>
       );
       break;

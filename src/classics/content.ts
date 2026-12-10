@@ -1,6 +1,7 @@
 import type { L } from "../learn/types";
 import { tr } from "../learn/viz/core";
 import { MORE_CLASSICS } from "./contentMore";
+import { THIRD_CLASSICS } from "./contentThird";
 
 export type ClassicId =
   | "euclid"
@@ -25,7 +26,16 @@ export type ClassicId =
   | "quicksort"
   | "floyd-warshall"
   | "topo-sort"
-  | "heapsort";
+  | "heapsort"
+  | "fibonacci"
+  | "dfs"
+  | "insertion-sort"
+  | "counting-sort"
+  | "bubble-sort"
+  | "knapsack"
+  | "trie"
+  | "union-find"
+  | "lcs";
 
 export interface Classic {
   id: ClassicId;
@@ -527,7 +537,7 @@ const FIRST: Classic[] = [
 ];
 
 /** Oldest first. The sort is stable, so equal years keep their written order. */
-export const CLASSICS: Classic[] = [...FIRST, ...MORE_CLASSICS].sort((a, b) => a.year - b.year);
+export const CLASSICS: Classic[] = [...FIRST, ...MORE_CLASSICS, ...THIRD_CLASSICS].sort((a, b) => a.year - b.year);
 
 export const classicById = (id: string) => CLASSICS.find((c) => c.id === id);
 

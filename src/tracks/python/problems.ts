@@ -1,5 +1,6 @@
 import type { Problem } from "./types";
 import { CLASSIC_PROBLEMS } from "./classicProblems";
+import { EXTRA_PROBLEMS } from "./extraProblems";
 import { MORE_CLASSIC_PROBLEMS } from "./moreClassicProblems";
 
 /**
@@ -7,7 +8,7 @@ import { MORE_CLASSIC_PROBLEMS } from "./moreClassicProblems";
  * Statements are original. Tests are Python literals (see types.ts).
  * Keep this file free of runtime imports: scripts/verify loads it directly in Node.
  */
-export const PROBLEMS: Problem[] = [
+const SET: Problem[] = [
   {
     id: "tick-tock",
     topic: "basics",
@@ -377,6 +378,7 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: "insertion-sort",
+    classic: "insertion-sort",
     topic: "sorting",
     difficulty: 2,
     title: { en: "Sort it like cards", ru: "Сортировка, как карты в руке", ka: "დაალაგე, როგორც ბანქო" },
@@ -613,6 +615,7 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: "fib-memo",
+    classic: "fibonacci",
     topic: "dp",
     difficulty: 2,
     title: { en: "Rabbits with a memory", ru: "Кролики с памятью", ka: "კურდღლები მეხსიერებით" },
@@ -706,6 +709,7 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: "count-islands",
+    classic: "dfs",
     topic: "graphs",
     difficulty: 2,
     title: { en: "Islands on the map", ru: "Острова на карте", ka: "კუნძულები რუკაზე" },
@@ -797,6 +801,12 @@ export const PROBLEMS: Problem[] = [
   },
   ...CLASSIC_PROBLEMS,
   ...MORE_CLASSIC_PROBLEMS,
+  ...EXTRA_PROBLEMS,
 ];
+
+const TOPIC_ORDER: Problem["topic"][] = ["basics", "strings", "lists", "dicts", "recursion", "sorting", "searching", "dp", "graphs"];
+
+/** Grouped by topic and, inside a topic, from easy to hard (stable, so the hand-made order survives inside a level). */
+export const PROBLEMS: Problem[] = [...SET].sort((a, b) => TOPIC_ORDER.indexOf(a.topic) - TOPIC_ORDER.indexOf(b.topic) || a.difficulty - b.difficulty);
 
 export const PROBLEM_INDEX: Record<string, number> = Object.fromEntries(PROBLEMS.map((p, i) => [p.id, i]));

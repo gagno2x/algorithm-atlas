@@ -19,7 +19,8 @@ import {
   SieveDemo,
 } from "./demos";
 import { Glyph } from "./Glyph";
-import { BacktrackViz, GraphViz, GreedyViz, SearchViz, SortViz } from "../learn/viz/AlgoWidgets";
+import { BacktrackViz, DpViz, GraphViz, GreedyViz, SearchViz, SortViz } from "../learn/viz/AlgoWidgets";
+import { TrieViz, UnionFindViz } from "../learn/viz/ds/DsWidgets";
 
 const DEMOS: Record<ClassicId, () => ReactElement> = {
   euclid: EuclidDemo,
@@ -46,6 +47,15 @@ const DEMOS: Record<ClassicId, () => ReactElement> = {
   "floyd-warshall": () => <GraphViz algo="floyd" />,
   "topo-sort": () => <GraphViz algo="topo" />,
   heapsort: () => <SortViz algo="heap" />,
+  fibonacci: () => <DpViz algo="fib" />,
+  dfs: () => <GraphViz algo="dfs" />,
+  "insertion-sort": () => <SortViz algo="insertion" />,
+  "counting-sort": () => <SortViz algo="counting" />,
+  "bubble-sort": () => <SortViz algo="bubble" />,
+  knapsack: () => <DpViz algo="knapsack" />,
+  trie: () => <TrieViz />,
+  "union-find": () => <UnionFindViz />,
+  lcs: () => <DpViz algo="lcs" />,
 };
 
 /** One famous algorithm: who and when, the story, the idea, a live run of the Python code, and a problem. */
