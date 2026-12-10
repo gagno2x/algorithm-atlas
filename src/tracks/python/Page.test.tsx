@@ -76,7 +76,7 @@ describe("python track: list", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Hard" }));
     expect(within(list()).getAllByRole("link")).toHaveLength(1);
-    expect(within(list()).getByText("Fastest way across town")).toBeInTheDocument();
+    expect(within(list()).getByText("Shortest path in a grid")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Basics" }));
     expect(screen.getByText("No problems match these filters.")).toBeInTheDocument();

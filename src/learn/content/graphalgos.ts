@@ -115,9 +115,9 @@ def bfs(graph, start):
     minutes: 16,
     body: [
       P(
-        "Dijkstra keeps a tentative distance for every node and a priority queue ordered by it. It repeatedly takes the closest node, whose distance is now final, and **relaxes** its edges: if going through it makes a neighbour closer, update the neighbour. Ambulance routing and map apps are built on this idea.",
-        "Дейкстра хранит предварительное расстояние для каждой вершины и очередь с приоритетом по нему. Он многократно берёт ближайшую вершину — её расстояние теперь окончательно — и **ослабляет** её рёбра: если путь через неё делает соседа ближе, сосед обновляется. На этой идее построены маршруты скорой помощи и картографические приложения.",
-        "დეიქსტრა ყოველი წვეროსთვის წინასწარ მანძილს და მის მიხედვით პრიორიტეტულ რიგს ინახავს. ის განმეორებით იღებს უახლოეს წვეროს — მისი მანძილი ახლა საბოლოოა — და მის წიბოებს **ასუსტებს**: თუ მასზე გავლა მეზობელს აახლოებს, მეზობელი განახლდება. ამ იდეაზეა აგებული სასწრაფოს მარშრუტები და რუკების აპლიკაციები.",
+        "Dijkstra keeps a tentative distance for every node and a priority queue ordered by it. It repeatedly takes the closest node, whose distance is now final, and **relaxes** its edges: if going through it makes a neighbour closer, update the neighbour. With non-negative weights each node is settled once, so with a binary heap the total time is O((V + E) log V).",
+        "Дейкстра хранит предварительное расстояние для каждой вершины и очередь с приоритетом по нему. Он многократно берёт ближайшую вершину — её расстояние теперь окончательно — и **ослабляет** её рёбра: если путь через неё делает соседа ближе, сосед обновляется. При неотрицательных весах каждая вершина фиксируется один раз, поэтому с двоичной кучей общее время — O((V + E) log V).",
+        "დეიქსტრა ყოველი წვეროსთვის წინასწარ მანძილს და მის მიხედვით პრიორიტეტულ რიგს ინახავს. ის განმეორებით იღებს უახლოეს წვეროს — მისი მანძილი ახლა საბოლოოა — და მის წიბოებს **ასუსტებს**: თუ მასზე გავლა მეზობელს აახლოებს, მეზობელი განახლდება. არაუარყოფითი წონებისას ყოველი წვერო ერთხელ ფიქსირდება, ამიტომ ორობითი გროვით საერთო დრო O((V + E) log V)-ია.",
       ),
       VIZ("graph:dijkstra"),
       CODE(`

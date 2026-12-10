@@ -750,11 +750,11 @@ export const PROBLEMS: Problem[] = [
     id: "grid-path",
     topic: "graphs",
     difficulty: 3,
-    title: { en: "Fastest way across town", ru: "Самый быстрый путь через город", ka: "ყველაზე სწრაფი გზა ქალაქში" },
+    title: { en: "Shortest path in a grid", ru: "Кратчайший путь в сетке", ka: "უმოკლესი გზა ბადეში" },
     statement: {
-      en: 'An ambulance starts in the top-left cell of a city grid and must reach the bottom-right cell. `"."` is street and `"#"` is a building. Each move goes up, down, left or right and takes one minute.\n\nReturn the fewest moves, or `-1` if there is no way through. Breadth-first search finds it, because it explores the city in rings of equal distance.',
-      ru: "Скорая выезжает из левой верхней клетки сетки города и должна добраться до правой нижней. `\".\"` — улица, `\"#\"` — здание. Каждый ход вверх, вниз, влево или вправо занимает минуту.\n\nВерните наименьшее число ходов или `-1`, если проезда нет. Поиск в ширину (BFS) находит ответ, потому что обходит город кольцами равного расстояния.",
-      ka: "სასწრაფო ქალაქის ბადის ზედა მარცხენა უჯრიდან გადის და ქვედა მარჯვენა უჯრამდე უნდა მივიდეს. `\".\"` ქუჩაა, `\"#\"` კი შენობა. ყოველი სვლა ზემოთ, ქვემოთ, მარცხნივ ან მარჯვნივ ერთ წუთს გრძელდება.\n\nდააბრუნეთ სვლების უმცირესი რაოდენობა, ან `-1`, თუ გასასვლელი არ არსებობს. სიგანეში ძებნა (BFS) პასუხს პოულობს, რადგან ქალაქს თანაბარი მანძილის რგოლებად იკვლევს.",
+      en: 'Start in the top-left cell of a grid and reach the bottom-right cell. `"."` is a free cell and `"#"` is a wall. Each move goes up, down, left or right and has length 1.\n\nReturn the fewest moves, or `-1` if there is no way through. Breadth-first search finds it, because it explores the grid in layers of equal distance.',
+      ru: "Начните в левой верхней клетке сетки и доберитесь до правой нижней. `\".\"` — свободная клетка, `\"#\"` — стена. Каждый ход вверх, вниз, влево или вправо имеет длину 1.\n\nВерните наименьшее число ходов или `-1`, если пути нет. Поиск в ширину (BFS) находит ответ, потому что обходит сетку слоями равного расстояния.",
+      ka: "დაიწყეთ ბადის ზედა მარცხენა უჯრაში და მიდით ქვედა მარჯვენა უჯრამდე. `\".\"` თავისუფალი უჯრაა, `\"#\"` კი კედელი. ყოველი სვლა ზემოთ, ქვემოთ, მარცხნივ ან მარჯვნივ 1 სიგრძისაა.\n\nდააბრუნეთ სვლების უმცირესი რაოდენობა, ან `-1`, თუ გასასვლელი არ არსებობს. სიგანეში ძებნა (BFS) პასუხს პოულობს, რადგან ბადეს თანაბარი მანძილის ფენებად იკვლევს.",
     },
     fn: "shortest_path",
     signature: "shortest_path(grid: list[str]) -> int",
@@ -771,9 +771,9 @@ export const PROBLEMS: Problem[] = [
     ],
     hints: [
       {
-        en: "Use `collections.deque` as a queue of `(row, col, moves)`, starting from `(0, 0, 0)`. Check first that the start is not a building.",
-        ru: "Используйте `collections.deque` как очередь из `(row, col, moves)`, начиная с `(0, 0, 0)`. Сначала проверьте, что старт — не здание.",
-        ka: "გამოიყენეთ `collections.deque` რიგად, `(row, col, moves)` ელემენტებით, დაწყებული `(0, 0, 0)`-დან. ჯერ შეამოწმეთ, რომ საწყისი უჯრა შენობა არ არის.",
+        en: "Use `collections.deque` as a queue of `(row, col, moves)`, starting from `(0, 0, 0)`. Check first that the start is not a wall.",
+        ru: "Используйте `collections.deque` как очередь из `(row, col, moves)`, начиная с `(0, 0, 0)`. Сначала проверьте, что старт — не стена.",
+        ka: "გამოიყენეთ `collections.deque` რიგად, `(row, col, moves)` ელემენტებით, დაწყებული `(0, 0, 0)`-დან. ჯერ შეამოწმეთ, რომ საწყისი უჯრა კედელი არ არის.",
       },
       {
         en: "Mark a cell as seen when you push it, not when you pop it, so no cell enters the queue twice. The first time you pop the target, its moves are the answer.",
@@ -784,9 +784,9 @@ export const PROBLEMS: Problem[] = [
     solution: {
       code: "from collections import deque\n\n\ndef shortest_path(grid):\n    rows, cols = len(grid), len(grid[0])\n    if grid[0][0] == \"#\" or grid[-1][-1] == \"#\":\n        return -1\n    queue = deque([(0, 0, 0)])\n    seen = {(0, 0)}\n    while queue:\n        r, c, d = queue.popleft()\n        if (r, c) == (rows - 1, cols - 1):\n            return d\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == \".\" and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                queue.append((nr, nc, d + 1))\n    return -1\n",
       explain: {
-        en: "The queue hands out cells in order of distance, so the first time the target comes out, no shorter route can exist. With roads of different lengths you would need Dijkstra, which the shortest-paths chapter animates.",
-        ru: "Очередь выдаёт клетки в порядке расстояния, поэтому когда цель выходит впервые, более короткого пути быть не может. Если у дорог разная длина, нужен Дейкстра — его анимирует глава о кратчайших путях.",
-        ka: "რიგი უჯრებს მანძილის მიხედვით გასცემს, ამიტომ როცა მიზანი პირველად გამოდის, უფრო მოკლე გზა ვერ იარსებებს. თუ გზებს სხვადასხვა სიგრძე აქვს, დეიქსტრა დაგჭირდებათ, რომელსაც უმოკლესი გზების თავი ანიმაციით აჩვენებს.",
+        en: "The queue hands out cells in order of distance, so the first time the target comes out, no shorter route can exist. With edges of different weights you would need Dijkstra, which the shortest-paths chapter animates.",
+        ru: "Очередь выдаёт клетки в порядке расстояния, поэтому когда цель выходит впервые, более короткого пути быть не может. Если у рёбер разный вес, нужен Дейкстра — его анимирует глава о кратчайших путях.",
+        ka: "რიგი უჯრებს მანძილის მიხედვით გასცემს, ამიტომ როცა მიზანი პირველად გამოდის, უფრო მოკლე გზა ვერ იარსებებს. თუ წიბოებს სხვადასხვა წონა აქვს, დეიქსტრა დაგჭირდებათ, რომელსაც უმოკლესი გზების თავი ანიმაციით აჩვენებს.",
       },
       bigO: "O(rows · cols)",
     },

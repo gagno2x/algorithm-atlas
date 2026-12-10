@@ -73,9 +73,9 @@ def fib_table(n):
     minutes: 16,
     body: [
       P(
-        "Each item is either taken or left (0/1). Define `best[i][c]` = the best value using the first i items with capacity c. For item i: skip it (`best[i-1][c]`) or take it if it fits (`value + best[i-1][c - weight]`). Filling the table is O(n · C). Loading a relief truck with the most useful supplies is this problem.",
-        "Каждый предмет либо берут, либо оставляют (0/1). Пусть `best[i][c]` — лучшая ценность из первых i предметов при вместимости c. Для предмета i: пропустить (`best[i-1][c]`) или взять, если влезает (`value + best[i-1][c - weight]`). Заполнение таблицы — O(n · C). Погрузка грузовика с гуманитарной помощью самыми нужными вещами — это та же задача.",
-        "ყოველ ნივთს ან იღებენ, ან ტოვებენ (0/1). ვთქვათ `best[i][c]` — პირველი i ნივთიდან საუკეთესო ღირებულება c ტევადობით. i-ე ნივთისთვის: გამოტოვება (`best[i-1][c]`) ან აღება, თუ ეტევა (`value + best[i-1][c - weight]`). ცხრილის შევსება O(n · C)-ია. ჰუმანიტარული ტვირთის სატვირთოში ყველაზე საჭირო ნივთებით ჩატვირთვა იგივე ამოცანაა.",
+        "Each item is either taken or left (0/1). Define `best[i][c]` = the best value using the first i items with capacity c. For item i: skip it (`best[i-1][c]`) or take it if it fits (`value + best[i-1][c - weight]`). Filling the table is O(n · C). The time is polynomial in the value of C, not in its number of digits, which is why it is called pseudo-polynomial.",
+        "Каждый предмет либо берут, либо оставляют (0/1). Пусть `best[i][c]` — лучшая ценность из первых i предметов при вместимости c. Для предмета i: пропустить (`best[i-1][c]`) или взять, если влезает (`value + best[i-1][c - weight]`). Заполнение таблицы — O(n · C). Время полиномиально по величине C, а не по числу её цифр, поэтому его называют псевдополиномиальным.",
+        "ყოველ ნივთს ან იღებენ, ან ტოვებენ (0/1). ვთქვათ `best[i][c]` — პირველი i ნივთიდან საუკეთესო ღირებულება c ტევადობით. i-ე ნივთისთვის: გამოტოვება (`best[i-1][c]`) ან აღება, თუ ეტევა (`value + best[i-1][c - weight]`). ცხრილის შევსება O(n · C)-ია. დრო პოლინომიალურია C-ს სიდიდისგან და არა მისი ციფრების რაოდენობისგან, ამიტომ მას ფსევდოპოლინომიალურს უწოდებენ.",
       ),
       VIZ("dp:knapsack"),
       CX([ALL, "O(n · C)", "O(C)"]),
