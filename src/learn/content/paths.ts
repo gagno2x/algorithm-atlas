@@ -106,8 +106,9 @@ const ALL: LearningPath[] = [
         goals: [
           tr("Write and run small Python programs that read input and print results", "Писать и запускать небольшие программы на Python, читающие ввод и печатающие результат", "პატარა Python-პროგრამების წერა და გაშვება, რომლებიც შესავალს კითხულობს და შედეგს ბეჭდავს"),
           tr("Split a task into functions with clear inputs and outputs", "Делить задачу на функции с понятными входами и выходами", "ამოცანის ფუნქციებად დაყოფა გასაგები შესავლებითა და გამოსავლებით"),
+          tr("Work with text, lists and dictionaries without fighting them", "Уверенно работать с текстом, списками и словарями", "ტექსტთან, სიებთან და ლექსიკონებთან თავდაჯერებული მუშაობა"),
         ],
-        items: ["variables", "operators", "conditions", "loops", "functions", "io"],
+        items: ["variables", "operators", "strings", "conditions", "loops", "functions", "collections", "io"],
       },
       {
         id: "well",
@@ -117,7 +118,7 @@ const ALL: LearningPath[] = [
           tr("Handle errors deliberately instead of letting programs crash", "Обрабатывать ошибки осознанно, а не позволять программе падать", "შეცდომების გააზრებული დამუშავება პროგრამის ჩავარდნის ნაცვლად"),
           tr("Find bugs systematically with prints, a debugger and small experiments", "Систематически находить баги через print, отладчик и небольшие эксперименты", "ხარვეზების სისტემური პოვნა print-ით, დებაგერითა და პატარა ექსპერიმენტებით"),
         ],
-        items: ["scope", "errors", "debugging", "recursion"],
+        items: ["scope", "errors", "debugging", "recursion", "modules", "iterators"],
       },
       {
         id: "oop",
@@ -127,7 +128,7 @@ const ALL: LearningPath[] = [
           tr("Model a problem with classes, methods and constructors", "Моделировать задачу классами, методами и конструкторами", "ამოცანის მოდელირება კლასებით, მეთოდებითა და კონსტრუქტორებით"),
           tr("Choose between inheritance and composition", "Выбирать между наследованием и композицией", "მემკვიდრეობასა და კომპოზიციას შორის არჩევანი"),
         ],
-        items: ["classes", "methods", "constructors", "encapsulation", "inheritance", "polymorphism", "composition"],
+        items: ["classes", "methods", "constructors", "encapsulation", "inheritance", "polymorphism", "composition", "type-hints"],
         optional: ["design-principles"],
       },
       {
@@ -198,7 +199,7 @@ const ALL: LearningPath[] = [
           tr("Explain how arrays, linked lists and hash tables store data", "Объяснять, как хранят данные массивы, связные списки и хеш-таблицы", "ახსნა, როგორ ინახავს მონაცემებს მასივები, ბმული სიები და ჰეშ-ცხრილები"),
           tr("Pick a structure by the operations a task needs", "Выбирать структуру по операциям, нужным задаче", "სტრუქტურის არჩევა იმ ოპერაციების მიხედვით, რომლებიც ამოცანას სჭირდება"),
         ],
-        items: ["arrays", "binary-search", "dynamic-arrays", "linked-lists", "stacks", "queues", "hash-tables", "sets"],
+        items: ["arrays", "binary-search", "two-pointers", "dynamic-arrays", "linked-lists", "stacks", "queues", "hash-tables", "sets"],
       },
       {
         id: "sorting",
@@ -207,7 +208,7 @@ const ALL: LearningPath[] = [
         goals: [
           tr("Compare sorting algorithms by time, memory and stability", "Сравнивать сортировки по времени, памяти и устойчивости", "დალაგებების შედარება დროის, მეხსიერებისა და მდგრადობის მიხედვით"),
         ],
-        items: ["bubble-sort", "insertion-sort", "merge-sort", "quick-sort"],
+        items: ["bubble-sort", "insertion-sort", "divide-conquer", "merge-sort", "quick-sort"],
         optional: ["selection-sort", "counting-sort"],
       },
       {
@@ -239,7 +240,7 @@ const ALL: LearningPath[] = [
         goals: [
           tr("Describe processes, memory and the layers of a network", "Описывать процессы, память и уровни сети", "პროცესების, მეხსიერებისა და ქსელის დონეების აღწერა"),
         ],
-        items: ["os", "networking", "project:sorting-visualizer", "project:pathfinding-visualizer"],
+        items: ["data-representation", "os", "networking", "project:sorting-visualizer", "project:pathfinding-visualizer"],
         optional: ["project:search-engine"],
       },
     ],
@@ -278,7 +279,7 @@ const ALL: LearningPath[] = [
           tr("Design a normalised schema and write joins", "Проектировать нормализованную схему и писать соединения", "ნორმალიზებული სქემის დაპროექტება და შეერთებების წერა"),
           tr("Use a cache without serving stale data by accident", "Пользоваться кэшем, не отдавая случайно устаревшие данные", "ქეშის გამოყენება მოძველებული მონაცემების შემთხვევით გაცემის გარეშე"),
         ],
-        items: ["databases", "sql", "relational", "postgresql", "redis"],
+        items: ["databases", "sql", "relational", "transactions", "postgresql", "redis"],
       },
       {
         id: "frameworks",
@@ -297,8 +298,9 @@ const ALL: LearningPath[] = [
         goals: [
           tr("Implement login with hashed passwords and tokens", "Реализовать вход с хешированными паролями и токенами", "შესვლის რეალიზაცია ჰეშირებული პაროლებითა და ტოკენებით"),
           tr("Test endpoints and separate layers of a service", "Тестировать эндпоинты и разделять слои сервиса", "ენდპოინტების ტესტირება და სერვისის ფენების გამიჯვნა"),
+          tr("Defend an API against injection, XSS, CSRF and leaked secrets", "Защищать API от инъекций, XSS, CSRF и утечки секретов", "API-ის დაცვა ინექციებისგან, XSS-ისგან, CSRF-ისგან და საიდუმლოებების გაჟონვისგან"),
         ],
-        items: ["auth", "testing", "design-principles", "backend-architecture", "project:auth-system"],
+        items: ["auth", "web-security", "testing", "design-principles", "backend-architecture", "project:auth-system"],
       },
       {
         id: "ship",
@@ -306,8 +308,9 @@ const ALL: LearningPath[] = [
         intro: tr("Package the service, deploy it and build progressively larger systems.", "Упакуйте сервис, разверните его и стройте всё более крупные системы.", "სერვისის შეფუთვა, განთავსება და სულ უფრო დიდი სისტემების აგება."),
         goals: [
           tr("Containerise and deploy a service with its database", "Упаковать в контейнер и развернуть сервис с базой данных", "სერვისის მონაცემთა ბაზასთან ერთად კონტეინერში შეფუთვა და განთავსება"),
+          tr("Cache expensive results and move slow work into background jobs", "Кэшировать дорогие результаты и выносить медленную работу в фоновые задачи", "ძვირი შედეგების დაქეშვა და ნელი სამუშაოს ფონურ ამოცანებში გატანა"),
         ],
-        items: ["docker", "git", "project:url-shortener", "project:db-app", "project:fastapi-api"],
+        items: ["caching", "background-jobs", "docker", "git", "project:url-shortener", "project:db-app", "project:fastapi-api"],
         optional: ["os", "project:social-network"],
       },
     ],

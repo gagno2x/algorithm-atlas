@@ -9,6 +9,9 @@ import { TECHNIQUES } from "./techniques";
 import { ENGINEERING } from "./engineering";
 import { TECH } from "./tech";
 import { FRONTEND, FRONTEND_EXTRA } from "./frontend";
+import { PYTHON_LESSONS } from "./python";
+import { CS_LESSONS } from "./cs";
+import { BACKEND_LESSONS } from "./backend";
 import { PATHS } from "./paths";
 import { PROJECTS } from "./projects";
 
@@ -24,7 +27,23 @@ const TECH_FULL: Topic[] = TECH.flatMap((t) => {
   return [merged];
 });
 
-export const TOPICS: Topic[] = [...FUNDAMENTALS, ...OOP, ...DS, ...SORTING, ...GRAPH_ALGOS, ...TECHNIQUES, ...ENGINEERING, ...TECH_FULL];
+const csNew = (id: string) => CS_LESSONS.find((t) => t.id === id)!;
+
+export const TOPICS: Topic[] = [
+  ...FUNDAMENTALS,
+  ...PYTHON_LESSONS,
+  ...OOP,
+  ...DS,
+  csNew("divide-conquer"),
+  csNew("two-pointers"),
+  ...SORTING,
+  ...GRAPH_ALGOS,
+  ...TECHNIQUES,
+  ...ENGINEERING,
+  csNew("data-representation"),
+  ...BACKEND_LESSONS,
+  ...TECH_FULL,
+];
 
 export const TOPIC_BY_ID: Record<string, Topic> = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
 export const PROJECT_BY_ID: Record<string, Project> = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));
