@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useI18n } from "../i18n/I18n";
 import { SITE } from "../i18n/site";
 import { CHAPTERS, chapterDomId } from "../chapters/registry";
@@ -7,9 +7,10 @@ import { ProgressChain } from "../layout/ProgressChain";
 import { RevealHeading } from "../layout/Reveal";
 import { jumpToId } from "../motion/SmoothScroll";
 import type { ChapterId } from "../i18n/strings";
-import { ClassicPage } from "../classics/ClassicPage";
 import { ClassicsGallery } from "../classics/ClassicsGallery";
 import { CLASSICS_UI, classicById } from "../classics/content";
+
+const ClassicPage = lazy(() => import("../classics/ClassicPage"));
 
 /** Tracks which chapter is around the middle of the screen. */
 function useCurrentChapter() {
@@ -72,7 +73,12 @@ export function AlgorithmsPage({ item, onChapter }: { item?: string; onChapter?:
   }, [item]);
 
   const classic = item ? classicById(item) : undefined;
-  if (classic) return <ClassicPage c={classic} />;
+  if (classic)
+    return (
+      <Suspense fallback={<div className="min-h-screen" />}>
+        <ClassicPage c={classic} />
+      </Suspense>
+    );
 
   return (
     <>

@@ -19,6 +19,7 @@ import {
   SieveDemo,
 } from "./demos";
 import { Glyph } from "./Glyph";
+import { BacktrackViz, GraphViz, GreedyViz, SearchViz, SortViz } from "../learn/viz/AlgoWidgets";
 
 const DEMOS: Record<ClassicId, () => ReactElement> = {
   euclid: EuclidDemo,
@@ -31,10 +32,24 @@ const DEMOS: Record<ClassicId, () => ReactElement> = {
   kmp: KmpDemo,
   kadane: KadaneDemo,
   majority: MajorityDemo,
+  // The later classics reuse the lesson players, which already run real Python step by step.
+  queens: () => <BacktrackViz algo="queens" />,
+  "merge-sort": () => <SortViz algo="merge" />,
+  "binary-search": () => <SearchViz algo="binary" />,
+  huffman: () => <GreedyViz algo="huffman" />,
+  "bellman-ford": () => <GraphViz algo="bellman" />,
+  dijkstra: () => <GraphViz algo="dijkstra" />,
+  kruskal: () => <GraphViz algo="kruskal" />,
+  prim: () => <GraphViz algo="prim" />,
+  bfs: () => <GraphViz algo="bfs" />,
+  quicksort: () => <SortViz algo="quick" />,
+  "floyd-warshall": () => <GraphViz algo="floyd" />,
+  "topo-sort": () => <GraphViz algo="topo" />,
+  heapsort: () => <SortViz algo="heap" />,
 };
 
 /** One famous algorithm: who and when, the story, the idea, a live run of the Python code, and a problem. */
-export function ClassicPage({ c }: { c: Classic }) {
+export default function ClassicPage({ c }: { c: Classic }) {
   const { lang } = useI18n();
   const u = CLASSICS_UI;
   const i = CLASSICS.findIndex((x) => x.id === c.id);

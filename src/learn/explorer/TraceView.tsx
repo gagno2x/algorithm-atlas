@@ -7,6 +7,8 @@ import type { TraceResult, TraceStep } from "../../tracks/python/tracer";
 import { tr, type Frame } from "../viz/core";
 import { Player } from "../viz/Player";
 import { UI } from "../ui";
+import { MemoryView, StackView } from "./MemoryView";
+import { keysForSteps, type CellKeys } from "./memoryKeys";
 import type { L } from "../types";
 
 function describe(step: TraceStep, prev: TraceStep | undefined, src: string[]): L {
@@ -31,9 +33,14 @@ export function TracePlayer({ code, result, autoPlay = false }: { code: string; 
   const { lang } = useI18n();
   const u = UI[lang];
   const src = useMemo(() => code.split("\n"), [code]);
-  const frames = useMemo<Frame<{ step: TraceStep; prev?: TraceStep }>[]>(() => {
-    const fs: Frame<{ step: TraceStep; prev?: TraceStep }>[] = result.steps.map((st, i) => ({ state: { step: st, prev: result.steps[i - 1] as TraceStep | undefined }, say: describe(st, result.steps[i - 1], src), line: st.line }));
-    if (result.error && fs.length) fs.push({ state: { step: fs[fs.length - 1].state.step, prev: undefined }, say: tr(`The program stopped: ${result.error}`, `Программа остановилась: ${result.error}`, `პროგრამა გაჩერდა: ${result.error}`), line: fs[fs.length - 1].line });
+  type S = { step: TraceStep; prev?: TraceStep; keys: CellKeys };
+  const frames = useMemo<Frame<S>[]>(() => {
+    const keys = keysForSteps(result.steps);
+    const fs: Frame<S>[] = result.steps.map((st, i) => ({ state: { step: st, prev: result.steps[i - 1] as TraceStep | undefined, keys: keys[i] }, say: describe(st, result.steps[i - 1], src), line: st.line }));
+    if (result.error && fs.length) {
+      const last = fs[fs.length - 1].state;
+      fs.push({ state: { step: last.step, prev: undefined, keys: last.keys }, say: tr(`The program stopped: ${result.error}`, `Программа остановилась: ${result.error}`, `პროგრამა გაჩერდა: ${result.error}`), line: fs[fs.length - 1].line });
+    }
     return fs;
   }, [result, src]);
   if (frames.length === 0) return <p className="t-small text-pom">{result.error ?? u.explorerEmpty}</p>;
@@ -44,34 +51,16 @@ export function TracePlayer({ code, result, autoPlay = false }: { code: string; 
       code={code}
       baseMs={700}
       autoPlay={autoPlay}
-      render={({ step, prev }) => (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="flex flex-col gap-2">
+      render={({ step, prev, keys }) => (
+        <div className="grid gap-5 sm:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+          <div className="flex min-w-0 flex-col gap-2">
             <p className="t-small text-mist">{u.explorerVars}</p>
-            <div className="flex flex-col gap-1">
-              {Object.entries(step.vars).length === 0 && <span className="t-small text-mist/60">—</span>}
-              {Object.entries(step.vars).map(([k, v]) => {
-                const changed = prev && prev.func === step.func && prev.vars[k] !== v;
-                return (
-                  <div key={k} className="code-font flex gap-2 rounded-[9px] border px-2.5 py-1.5 text-[0.82rem] transition-colors duration-200" style={{ borderColor: changed ? "#F2C14E" : "rgb(238 243 255 / .1)", background: changed ? "rgb(242 193 78 / .1)" : "rgb(238 243 255 / .03)" }}>
-                    <span className="text-[#C3A6FF]">{k}</span>
-                    <span className="text-mist">=</span>
-                    <span className="break-all text-glacier">{v}</span>
-                  </div>
-                );
-              })}
-            </div>
+            <MemoryView step={step} prev={prev} keys={keys} />
           </div>
-          <div className="flex flex-col gap-3">
+          <div className="flex min-w-0 flex-col gap-3">
             <div>
               <p className="t-small mb-1.5 text-mist">{lang === "ru" ? "Стек вызовов" : lang === "ka" ? "გამოძახებების სტეკი" : "Call stack"}</p>
-              <div className="flex flex-col-reverse gap-1">
-                {step.stack.map((f, i) => (
-                  <span key={i} className="code-font rounded-[8px] border border-[#4F9DFF]/35 bg-[#4F9DFF]/10 px-2 py-1 text-[0.78rem] text-glacier" style={{ marginLeft: i * 10 }}>
-                    {f}
-                  </span>
-                ))}
-              </div>
+              <StackView stack={step.stack} />
             </div>
             <div>
               <p className="t-small mb-1.5 text-mist">{u.explorerOutput}</p>

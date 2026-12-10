@@ -111,6 +111,107 @@ export function Glyph({ id }: { id: ClassicId }) {
         </>
       );
       break;
+    case "queens":
+      body = (
+        <>
+          {Array.from({ length: 16 }, (_, k) => (
+            <rect key={k} x={8 + (k % 4) * 12} y={4 + Math.floor(k / 4) * 12} width={12} height={12} {...f} opacity={(k + Math.floor(k / 4)) % 2 ? 0.12 : 0.04} />
+          ))}
+          {[1, 3, 0, 2].map((c, r) => (
+            <circle key={r} cx={14 + c * 12} cy={10 + r * 12} r={3.6} {...f} />
+          ))}
+        </>
+      );
+      break;
+    case "merge-sort":
+    case "quicksort":
+    case "heapsort": {
+      const h = id === "merge-sort" ? [3, 6, 9, 12, 2, 5, 8, 11] : id === "quicksort" ? [4, 2, 6, 3, 8, 12, 10, 11] : [12, 9, 11, 5, 7, 8, 3, 2];
+      body = (
+        <>
+          {h.map((v, k) => (
+            <rect key={k} x={4 + k * 7.2} y={50 - v * 3.6} width={5} height={v * 3.6} rx={1.5} {...f} opacity={id === "quicksort" && k === 4 ? 1 : 0.4 + (v / 12) * 0.6} />
+          ))}
+          {id === "merge-sort" && <path d="M32 4V52" {...s} opacity={0.5} />}
+        </>
+      );
+      break;
+    }
+    case "binary-search":
+      body = (
+        <>
+          <path d="M4 40H60" {...s} opacity={0.4} />
+          {[4, 18, 32, 46].map((x, k) => (
+            <path key={x} d={`M${x} 34V46`} {...s} opacity={k === 2 ? 1 : 0.4} />
+          ))}
+          <path d="M8 26H56M18 18H46M26 10H38" {...s} />
+        </>
+      );
+      break;
+    case "huffman":
+      body = (
+        <>
+          <path d="M32 6L16 24M32 6L48 24M16 24L8 44M16 24L24 44" {...s} />
+          <circle cx={32} cy={6} r={3} {...f} />
+          <circle cx={16} cy={24} r={3} {...f} />
+          <rect x={44} y={22} width={8} height={8} rx={2} {...f} />
+          <rect x={4} y={42} width={8} height={8} rx={2} {...f} opacity={0.6} />
+          <rect x={20} y={42} width={8} height={8} rx={2} {...f} opacity={0.6} />
+        </>
+      );
+      break;
+    case "bellman-ford":
+    case "dijkstra":
+    case "bfs":
+    case "floyd-warshall": {
+      const pts: [number, number][] = [
+        [8, 28],
+        [26, 10],
+        [26, 46],
+        [44, 20],
+        [56, 42],
+      ];
+      const lit = id === "dijkstra" ? [0, 1, 3, 4] : id === "bfs" ? [0, 1, 2] : id === "bellman-ford" ? [0, 2, 4] : [0, 1, 2, 3, 4];
+      body = (
+        <>
+          <path d="M8 28L26 10L44 20L56 42L26 46L8 28M26 10L26 46M44 20L26 46" {...s} opacity={0.35} />
+          {id === "dijkstra" && <path d="M8 28L26 10L44 20L56 42" {...s} />}
+          {id === "bellman-ford" && <path d="M8 28L26 46L56 42" {...s} />}
+          {pts.map(([x, y], k) => (
+            <circle key={k} cx={x} cy={y} r={4} {...f} opacity={lit.includes(k) ? 1 : 0.35} />
+          ))}
+        </>
+      );
+      break;
+    }
+    case "kruskal":
+    case "prim":
+      body = (
+        <>
+          <path d="M8 40L22 14L40 30L56 10M40 30L54 48M22 14L8 40" {...s} opacity={0.3} />
+          <path d={id === "kruskal" ? "M8 40L22 14M40 30L54 48M40 30L56 10" : "M8 40L22 14L40 30L56 10"} {...s} />
+          {[
+            [8, 40],
+            [22, 14],
+            [40, 30],
+            [56, 10],
+            [54, 48],
+          ].map(([x, y], k) => (
+            <circle key={k} cx={x} cy={y} r={3.4} {...f} />
+          ))}
+        </>
+      );
+      break;
+    case "topo-sort":
+      body = (
+        <>
+          {[6, 22, 38, 54].map((x, k) => (
+            <rect key={x} x={x - 4} y={22} width={10} height={10} rx={2} {...f} opacity={0.5 + k * 0.15} />
+          ))}
+          <path d="M11 20C16 8 26 8 31 20M27 34C32 46 42 46 47 34" {...s} />
+        </>
+      );
+      break;
     case "majority":
       body = (
         <>

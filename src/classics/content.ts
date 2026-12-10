@@ -1,5 +1,6 @@
 import type { L } from "../learn/types";
 import { tr } from "../learn/viz/core";
+import { MORE_CLASSICS } from "./contentMore";
 
 export type ClassicId =
   | "euclid"
@@ -11,10 +12,25 @@ export type ClassicId =
   | "floyd"
   | "kmp"
   | "kadane"
-  | "majority";
+  | "majority"
+  | "queens"
+  | "merge-sort"
+  | "binary-search"
+  | "huffman"
+  | "bellman-ford"
+  | "dijkstra"
+  | "kruskal"
+  | "prim"
+  | "bfs"
+  | "quicksort"
+  | "floyd-warshall"
+  | "topo-sort"
+  | "heapsort";
 
 export interface Classic {
   id: ClassicId;
+  /** For ordering the shelf; negative is BC. */
+  year: number;
   accent: string;
   /** Python problem that practises this algorithm. */
   problem: string;
@@ -29,9 +45,10 @@ export interface Classic {
   source: { label: string; href: string };
 }
 
-export const CLASSICS: Classic[] = [
+const FIRST: Classic[] = [
   {
     id: "euclid",
+    year: -300,
     accent: "#7C6CFF",
     problem: "simplify-fraction",
     name: tr("Euclid's algorithm", "Алгоритм Евклида", "ევკლიდეს ალგორითმი"),
@@ -84,6 +101,7 @@ export const CLASSICS: Classic[] = [
   },
   {
     id: "sieve",
+    year: -240,
     accent: "#5EE6C1",
     problem: "primes-up-to",
     name: tr("Sieve of Eratosthenes", "Решето Эратосфена", "ერატოსთენეს საცერი"),
@@ -132,6 +150,7 @@ export const CLASSICS: Classic[] = [
   },
   {
     id: "heron",
+    year: 60,
     accent: "#FFB23F",
     problem: "integer-sqrt",
     name: tr("Heron's method (Newton's method)", "Метод Герона (метод Ньютона)", "ჰერონის მეთოდი (ნიუტონის მეთოდი)"),
@@ -180,6 +199,7 @@ export const CLASSICS: Classic[] = [
   },
   {
     id: "hanoi",
+    year: 1883,
     accent: "#FF8FB1",
     problem: "hanoi-moves",
     name: tr("Tower of Hanoi", "Ханойская башня", "ჰანოის კოშკი"),
@@ -224,6 +244,7 @@ export const CLASSICS: Classic[] = [
   },
   {
     id: "fisher-yates",
+    year: 1938,
     accent: "#4F9DFF",
     problem: "shuffle-with",
     name: tr("Fisher–Yates shuffle", "Перемешивание Фишера–Йетса", "ფიშერ–იეიტსის არევა"),
@@ -268,6 +289,7 @@ export const CLASSICS: Classic[] = [
   },
   {
     id: "bresenham",
+    year: 1962,
     accent: "#C3A6FF",
     problem: "line-points",
     name: tr("Bresenham's line algorithm", "Алгоритм Брезенхэма", "ბრეზენჰემის ალგორითმი"),
@@ -316,6 +338,7 @@ export const CLASSICS: Classic[] = [
   },
   {
     id: "floyd",
+    year: 1967,
     accent: "#5EE6C1",
     problem: "cycle-start",
     name: tr("Floyd's tortoise and hare", "Черепаха и заяц Флойда", "ფლოიდის კუ და კურდღელი"),
@@ -364,6 +387,7 @@ export const CLASSICS: Classic[] = [
   },
   {
     id: "kmp",
+    year: 1970,
     accent: "#7C6CFF",
     problem: "find-all",
     name: tr("Knuth–Morris–Pratt", "Кнут–Моррис–Пратт", "კნუტ–მორის–პრატი"),
@@ -412,6 +436,7 @@ export const CLASSICS: Classic[] = [
   },
   {
     id: "kadane",
+    year: 1977,
     accent: "#FFB23F",
     problem: "max-subarray",
     name: tr("Kadane's algorithm", "Алгоритм Кадана", "კადანის ალგორითმი"),
@@ -456,6 +481,7 @@ export const CLASSICS: Classic[] = [
   },
   {
     id: "majority",
+    year: 1981,
     accent: "#FF8FB1",
     problem: "majority-vote",
     name: tr("Boyer–Moore majority vote", "Голосование Бойера–Мура", "ბოიერ–მურის ხმის მიცემა"),
@@ -500,15 +526,18 @@ export const CLASSICS: Classic[] = [
   },
 ];
 
+/** Oldest first. The sort is stable, so equal years keep their written order. */
+export const CLASSICS: Classic[] = [...FIRST, ...MORE_CLASSICS].sort((a, b) => a.year - b.year);
+
 export const classicById = (id: string) => CLASSICS.find((c) => c.id === id);
 
 export const CLASSICS_UI = {
   kicker: tr("Famous algorithms", "Знаменитые алгоритмы", "ცნობილი ალგორითმები"),
   title: tr("Classics with a name on them", "Классика с именем автора", "კლასიკა ავტორის სახელით"),
   body: tr(
-    "Ten algorithms that every programmer meets sooner or later, from Euclid to the 1980s: who found them and how, why they work, an animation of the real run, and a Python problem to write it yourself.",
-    "Десять алгоритмов, которые рано или поздно встречает каждый программист, от Евклида до 1980-х: кто и как их нашёл, почему они работают, анимация настоящего запуска и задача на Python, чтобы написать его самому.",
-    "ათი ალგორითმი, რომელსაც ადრე თუ გვიან ყველა პროგრამისტი ხვდება, ევკლიდედან 1980-იანებამდე: ვინ და როგორ იპოვა, რატომ მუშაობს, ნამდვილი გაშვების ანიმაცია და Python-ის ამოცანა, რომ თავად დაწეროთ.",
+    "Algorithms that every programmer meets sooner or later, from Euclid to the 1980s, in the order they appeared: who found them and how, why they work, an animation of the real run, and a Python problem to write it yourself.",
+    "Алгоритмы, которые рано или поздно встречает каждый программист, от Евклида до 1980-х, в порядке появления: кто и как их нашёл, почему они работают, анимация настоящего запуска и задача на Python, чтобы написать его самому.",
+    "ალგორითმები, რომლებსაც ადრე თუ გვიან ყველა პროგრამისტი ხვდება, ევკლიდედან 1980-იანებამდე, გაჩენის რიგით: ვინ და როგორ იპოვა, რატომ მუშაობს, ნამდვილი გაშვების ანიმაცია და Python-ის ამოცანა, რომ თავად დაწეროთ.",
   ),
   jump: tr("Famous algorithms ↓", "Знаменитые алгоритмы ↓", "ცნობილი ალგორითმები ↓"),
   open: tr("Open", "Открыть", "გახსნა"),

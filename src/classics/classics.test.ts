@@ -30,9 +30,10 @@ const CYRILLIC = /[Ѐ-ӿ]/;
 const last = <T>(a: T[]) => a[a.length - 1];
 
 describe("famous algorithms: content", () => {
-  it("has ten classics with unique ids, written in three languages", () => {
-    expect(CLASSICS).toHaveLength(10);
-    expect(new Set(CLASSICS.map((c) => c.id)).size).toBe(10);
+  it("has twenty-plus classics with unique ids, oldest first, written in three languages", () => {
+    expect(CLASSICS.length).toBeGreaterThanOrEqual(20);
+    expect(new Set(CLASSICS.map((c) => c.id)).size).toBe(CLASSICS.length);
+    for (let i = 1; i < CLASSICS.length; i++) expect(CLASSICS[i].year).toBeGreaterThanOrEqual(CLASSICS[i - 1].year);
     for (const c of CLASSICS) {
       const texts = [c.name, c.who, c.when, c.tagline, ...c.history, ...c.how, c.insight, ...c.facts.map((f) => f.label)];
       for (const t of texts) for (const l of ["en", "ru", "ka"] as const) expect(t[l].trim().length, `${c.id} ${l}`).toBeGreaterThan(0);
