@@ -1,0 +1,20 @@
+/* Moving doses: round-capped dots marching along each pipe. Density = flow, set per path. */
+@keyframes vx-flow {
+  to {
+    stroke-dashoffset: var(--vx-to);
+  }
+}
+.vx-flow {
+  animation: vx-flow linear infinite;
+}
+.vx-paused .vx-flow {
+  animation-play-state: paused;
+}
+.vx-fill {
+  transition: stroke-width var(--slow) var(--ease-out), stroke-opacity var(--base) var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx-flow {
+    animation: none;
+  }
+}

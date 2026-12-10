@@ -1,0 +1,27 @@
+/* Earthquake lab: local motion and focus helpers. */
+.qk-dot {
+  transition:
+    fill var(--base) var(--ease-out),
+    opacity var(--base) var(--ease-out);
+}
+.qk-fade {
+  transition: opacity var(--slow) var(--ease-out);
+}
+.qk-pin {
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+}
+.qk-pin:active {
+  cursor: grabbing;
+}
+.qk-pin .qk-focus {
+  opacity: 0;
+  transition: opacity var(--quick) var(--ease-out);
+}
+.qk-pin:focus-visible .qk-focus {
+  opacity: 1;
+}
+.qk-pin:hover .qk-head {
+  filter: brightness(1.08);
+}

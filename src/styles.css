@@ -1,0 +1,1130 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (see DESIGN.md) ---------- */
+@theme {
+  --color-ink: #0f1730;
+  --color-plum: #2b1e4f;
+  --color-glacier: #eef3ff;
+  --color-mist: #a7b3d1;
+  --color-pom: #f24e6e;
+  --color-nebula: #6a5cff;
+
+  --color-kidney: #ff8fb1;
+  --color-ambulance: #ffb23f;
+  --color-cargo: #4f9dff;
+  --color-vaccine: #48e5d9;
+  --color-quake: #ff7a45;
+  --color-school: #c3a6ff;
+
+  --font-display: "Unbounded Variable", "Noto Sans Georgian Variable", sans-serif;
+  --font-body: "Manrope Variable", "Noto Sans Georgian Variable", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-settle: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+:root {
+  --instant: 90ms;
+  --quick: 160ms;
+  --base: 260ms;
+  --slow: 420ms;
+  --cinematic: 900ms;
+  --accent: var(--color-pom);
+  --page-x: clamp(16px, 4vw, 56px);
+  --nav-h: 64px;
+  color-scheme: dark;
+}
+:lang(ka) {
+  --font-display: "Noto Sans Georgian Variable", sans-serif;
+  --font-body: "Noto Sans Georgian Variable", sans-serif;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-glacier);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  /* Entrances and wide lab art must never widen the page: on phones that zooms the whole layout out.
+     clip (not hidden) keeps the sticky lab panels working. */
+  main {
+    overflow-x: clip;
+  }
+  body {
+    min-height: 100svh;
+    background:
+      radial-gradient(120% 80% at 70% 10%, var(--color-plum) 0%, var(--color-ink) 55%) fixed,
+      var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-weight: 450;
+    overflow-x: hidden;
+  }
+  /* 2% grain, so glass has something to refract */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-glacier);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgb(106 92 255 / 0.45);
+    border-radius: 10px;
+  }
+  ::selection {
+    background: rgb(106 92 255 / 0.55);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ---------- Typography ---------- */
+@layer components {
+  .t-display {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, calc(4.2vw + 0.6rem), 3.9rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+  }
+  .t-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 3.1rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .t-h3 {
+    font-family: var(--font-body);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .t-body-l {
+    font-size: clamp(1.02rem, 0.9rem + 0.4vw, 1.1875rem);
+    line-height: 1.55;
+  }
+  .t-small {
+    font-size: 0.875rem;
+    font-weight: 550;
+    letter-spacing: 0.01em;
+    line-height: 1.45;
+  }
+  .t-data {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  :lang(ru) .t-display {
+    font-size: clamp(1.7rem, calc(3.8vw + 0.5rem), 3.5rem);
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+  :lang(ru) .t-h1 {
+    font-size: clamp(1.8rem, 3.1vw, 2.8rem);
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+  }
+  :lang(ka) .t-display {
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.28;
+    font-size: clamp(1.6rem, calc(3.4vw + 0.5rem), 3.2rem);
+  }
+  :lang(ka) .t-h1 {
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.3;
+    font-size: clamp(1.75rem, 3vw, 2.7rem);
+  }
+  :lang(ka) .t-h2,
+  :lang(ka) .t-h3 {
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  :lang(ka) body,
+  :lang(ka) p {
+    line-height: 1.8;
+    letter-spacing: 0.005em;
+  }
+  .measure {
+    max-width: 62ch;
+  }
+  :lang(ka) .measure {
+    max-width: 58ch;
+  }
+}
+
+/* ---------- Glass system: five tiers ---------- */
+@layer components {
+  .glass-sheen {
+    position: relative;
+    isolation: isolate;
+  }
+  .glass-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      rgb(255 255 255 / 0.2) 0%,
+      rgb(255 255 255 / 0) 38% 72%,
+      rgb(255 255 255 / 0.07) 100%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+  }
+
+  /* T1 Veil: navigation */
+  .glass-veil {
+    background: rgb(15 23 48 / 0.68);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid rgb(238 243 255 / 0.1);
+    box-shadow:
+      inset 0 -1px 0 rgb(255 255 255 / 0.04),
+      0 12px 32px -20px rgb(6 10 24 / 0.8);
+  }
+  /* T2 Lens panel: hero copy */
+  .glass-lens {
+    border-radius: 40px 40px 40px 12px;
+    background: linear-gradient(160deg, rgb(43 30 79 / 0.42), rgb(15 23 48 / 0.58));
+    backdrop-filter: blur(28px) saturate(140%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    border: 1px solid rgb(238 243 255 / 0.14);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      inset 0 0 0 1px rgb(255 255 255 / 0.03),
+      0 40px 80px -40px rgb(242 78 110 / 0.28);
+  }
+  /* T3 Note: floating info cards, callouts, tooltips */
+  .glass-note {
+    border-radius: 20px 20px 20px 6px;
+    /* The accent gathers in the sharp 6px corner that points at what the note annotates. */
+    background:
+      radial-gradient(130% 150% at 0% 100%, color-mix(in oklab, var(--accent) 15%, transparent), transparent 55%),
+      rgb(15 23 48 / 0.74);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgb(238 243 255 / 0.12);
+    border-bottom-color: color-mix(in oklab, var(--accent) 35%, rgb(238 243 255 / 0.12));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 18px 40px -24px color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+  /* T4 Bench: transparent simulation controls, glass buttons */
+  .glass-bench {
+    border-radius: 999px;
+    background: rgb(238 243 255 / 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgb(238 243 255 / 0.16);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      inset 0 -8px 16px -12px rgb(15 23 48 / 0.6);
+  }
+  /* T5 Stack: result panels */
+  .glass-stack {
+    border-radius: 14px;
+    background: rgb(15 23 48 / 0.8);
+    backdrop-filter: blur(24px) saturate(130%);
+    -webkit-backdrop-filter: blur(24px) saturate(130%);
+    border: 1px solid rgb(238 243 255 / 0.14);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 30px 60px -30px rgb(6 10 24 / 0.9);
+  }
+  /* Lab "bench top": sits on the page, no blur */
+  .lab-top {
+    border-radius: 28px;
+    background:
+      radial-gradient(90% 70% at 85% 0%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 60%),
+      linear-gradient(180deg, rgb(43 30 79 / 0.34), rgb(15 23 48 / 0.12));
+    border: 1px solid rgb(238 243 255 / 0.09);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-veil,
+    .glass-note,
+    .glass-stack,
+    .glass-lens {
+      background: rgb(15 23 48 / 0.92);
+    }
+  }
+  @media (max-width: 767px) {
+    .glass-lens {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .glass-stack,
+    .glass-note {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  }
+}
+
+/* ---------- Buttons ---------- */
+@layer components {
+  .btn {
+    --mx: 50%;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform var(--quick) var(--ease-out),
+      box-shadow var(--base) var(--ease-out),
+      background-color var(--base) var(--ease-out),
+      border-color var(--base) var(--ease-out),
+      color var(--quick) var(--ease-out);
+  }
+  .btn:active:not(:disabled) {
+    transition-duration: var(--instant);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Primary "Seed": see "Buttons by role" below. Loading ring: */
+  .btn-seed[aria-busy="true"]::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(from var(--spin, 0deg), transparent 0 70%, var(--color-glacier) 90%, transparent);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    animation: spin-border 1.2s linear infinite;
+  }
+
+  /* Secondary "Bead" */
+  .btn-bead {
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 16px;
+    overflow: hidden;
+    color: var(--color-glacier);
+    font-weight: 600;
+    background: rgb(238 243 255 / 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgb(238 243 255 / 0.22);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+  .btn-bead::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.16) 50%, transparent 70%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+  .btn-bead:hover:not(:disabled) {
+    border-color: rgb(238 243 255 / 0.36);
+  }
+  .btn-bead:hover:not(:disabled)::after {
+    transform: translateX(120%);
+    transition: transform var(--slow) var(--ease-out);
+  }
+  .btn-bead:active:not(:disabled) {
+    background: rgb(238 243 255 / 0.16);
+    transform: scale(0.98);
+  }
+  .btn-bead:disabled {
+    opacity: 0.45;
+    backdrop-filter: none;
+  }
+  .btn-bead[aria-busy="true"] {
+    color: var(--color-mist);
+  }
+  .btn-bead[aria-busy="true"]::after {
+    animation: sheen 1.2s var(--ease-in-out) infinite;
+  }
+  .btn-bead[data-active="true"] {
+    border-color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 16%, transparent);
+  }
+
+  /* Ghost "Ink line" */
+  .btn-ghost {
+    height: 40px;
+    padding: 0 2px;
+    color: var(--color-glacier);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-mist);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+  .btn-ghost:hover {
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+  .btn-ghost:active {
+    color: var(--color-mist);
+  }
+
+  /* Round icon buttons in the step bar */
+  .btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    color: var(--color-glacier);
+  }
+  .btn-icon:hover:not(:disabled) {
+    background: rgb(238 243 255 / 0.1);
+  }
+  .btn-icon:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+  .btn-icon:disabled {
+    opacity: 0.35;
+  }
+  .btn-play {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    color: var(--color-ink);
+    background: var(--accent);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      0 8px 22px -8px color-mix(in oklab, var(--accent) 80%, transparent);
+  }
+  .btn-play:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+  .btn-play:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+}
+
+/* ---------- Buttons by role ---------- */
+@layer components {
+  /* Seed takes the view's accent: chapter colour, Python mint, SAT gold. */
+  .btn-seed,
+  .btn-run {
+    --seed: var(--accent, var(--color-pom));
+    height: 52px;
+    padding: 0 28px;
+    border-radius: 999px;
+    color: var(--color-ink);
+    background-color: var(--seed);
+    background-image: radial-gradient(120px 60px at var(--mx) 0%, rgb(255 255 255 / 0.38), transparent 70%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      inset 0 -2px 0 rgb(15 23 48 / 0.14),
+      0 10px 28px -10px color-mix(in oklab, var(--seed) 70%, transparent);
+  }
+  .btn-seed:hover:not(:disabled),
+  .btn-run:hover:not(:disabled) {
+    filter: brightness(1.07) saturate(1.05);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 -2px 0 rgb(15 23 48 / 0.14),
+      0 16px 36px -12px color-mix(in oklab, var(--seed) 85%, transparent);
+  }
+  .btn-seed:active:not(:disabled),
+  .btn-run:active:not(:disabled) {
+    transform: scale(0.97);
+    filter: none;
+    box-shadow: inset 0 2px 6px rgb(15 23 48 / 0.35);
+  }
+  .btn-seed:disabled,
+  .btn-run:disabled:not([aria-busy="true"]) {
+    background-color: color-mix(in oklab, var(--seed) 24%, var(--color-ink));
+    background-image: none;
+    color: color-mix(in oklab, var(--seed) 45%, var(--color-mist));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--seed) 30%, transparent);
+  }
+
+  /* Hero: a glass ring around a lens that focuses on hover. */
+  .btn-lens {
+    height: 60px;
+    padding: 0 30px 0 12px;
+    gap: 14px;
+    border-radius: 999px;
+    color: var(--color-glacier);
+    font-size: 1.05rem;
+    background:
+      radial-gradient(140px 70px at var(--mx) 0%, rgb(255 255 255 / 0.14), transparent 70%),
+      rgb(15 23 48 / 0.55);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 18px 40px -18px rgb(106 92 255 / 0.65);
+  }
+  .btn-lens::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--spin, 0deg), #f24e6e, #6a5cff, #48e5d9, #f2c14e, #f24e6e);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0.75;
+    transition: opacity var(--base) var(--ease-out);
+    pointer-events: none;
+  }
+  .btn-lens:hover::before,
+  .btn-lens:focus-visible::before {
+    opacity: 1;
+    animation: spin-border 3.2s linear infinite;
+  }
+  .btn-lens:hover {
+    transform: translateY(-1px);
+  }
+  .btn-lens:active {
+    transform: scale(0.98);
+  }
+  .lens-eye {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.55), transparent 40%),
+      radial-gradient(circle, rgb(106 92 255 / 0.5), rgb(15 23 48 / 0.9) 75%);
+    box-shadow:
+      inset 0 0 0 1px rgb(238 243 255 / 0.35),
+      inset 0 -6px 10px rgb(15 23 48 / 0.6);
+    transition: transform var(--slow) var(--ease-out);
+  }
+  .lens-core {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: #f24e6e;
+    box-shadow: 0 0 12px 2px rgb(242 78 110 / 0.7);
+    transition:
+      transform var(--slow) var(--ease-out),
+      box-shadow var(--slow) var(--ease-out);
+  }
+  .btn-lens:hover .lens-eye {
+    transform: scale(1.08);
+  }
+  .btn-lens:hover .lens-core {
+    transform: scale(1.7);
+    box-shadow: 0 0 18px 4px rgb(242 78 110 / 0.8);
+  }
+
+  /* Run: seed body, a dark well holding the play mark, the shortcut on the right. */
+  .btn-run {
+    padding: 0 10px 0 8px;
+    gap: 12px;
+  }
+  .run-well {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    color: var(--seed);
+    background: var(--color-ink);
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
+    transition: transform var(--base) var(--ease-out);
+  }
+  .run-well svg {
+    margin-left: 2px;
+  }
+  .btn-run:hover:not(:disabled) .run-well {
+    transform: scale(1.06);
+  }
+  .btn-run[aria-busy="true"] {
+    cursor: progress;
+  }
+  .btn-run[aria-busy="true"] .run-well {
+    background:
+      conic-gradient(from var(--spin, 0deg), var(--seed) 0 25%, transparent 25%) border-box,
+      var(--color-ink);
+    animation: spin-border 0.9s linear infinite;
+  }
+  .btn-run[aria-busy="true"] .run-well svg {
+    opacity: 0.35;
+  }
+  .btn-kbd {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font: 650 0.72rem/1 var(--font-sans);
+    letter-spacing: 0.02em;
+    color: rgb(15 23 48 / 0.72);
+    background: rgb(15 23 48 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(15 23 48 / 0.2);
+  }
+
+  @media (hover: none) {
+    .btn-kbd {
+      display: none;
+    }
+  }
+
+  /* Stamp: squared, pressed in like a stamp; hollow and dashed until there is an answer. */
+  .btn-stamp {
+    --seed: var(--accent, var(--color-pom));
+    height: 52px;
+    padding: 0 24px;
+    gap: 0;
+    border-radius: 14px;
+    color: var(--color-ink);
+    background-color: var(--seed);
+    background-image: radial-gradient(120px 60px at var(--mx) 0%, rgb(255 255 255 / 0.35), transparent 70%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      0 4px 0 color-mix(in oklab, var(--seed) 45%, var(--color-ink)),
+      0 14px 26px -14px color-mix(in oklab, var(--seed) 80%, transparent);
+  }
+  /* The tick opens its own room, then draws in. */
+  .stamp-tick {
+    width: 0;
+    margin-right: 0;
+    flex: none;
+    transition:
+      width var(--base) var(--ease-out),
+      margin-right var(--base) var(--ease-out);
+  }
+  .btn-stamp:hover:not(:disabled) .stamp-tick,
+  .btn-stamp:focus-visible .stamp-tick {
+    width: 20px;
+    margin-right: 8px;
+  }
+  .stamp-tick path {
+    stroke-dasharray: 22;
+    stroke-dashoffset: 22;
+    transition: stroke-dashoffset var(--slow) var(--ease-out) 80ms;
+  }
+  .btn-stamp:hover:not(:disabled) .stamp-tick path,
+  .btn-stamp:focus-visible .stamp-tick path {
+    stroke-dashoffset: 0;
+  }
+  .btn-stamp:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+  .btn-stamp:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 2px 5px rgb(15 23 48 / 0.3),
+      0 0 0 color-mix(in oklab, var(--seed) 45%, var(--color-ink));
+  }
+  .btn-stamp:disabled {
+    color: color-mix(in oklab, var(--seed) 70%, var(--color-mist));
+    background: transparent;
+    box-shadow: none;
+    outline: 1.5px dashed color-mix(in oklab, var(--seed) 55%, transparent);
+    outline-offset: -1.5px;
+  }
+  .btn-stamp:disabled:focus-visible {
+    outline: 2px solid #eef3ff;
+    outline-offset: 3px;
+  }
+
+  /* Versus: compare with the algorithm. */
+  .btn-versus {
+    height: 48px;
+    padding: 0 20px 0 14px;
+    gap: 10px;
+    border-radius: 16px;
+    color: var(--color-glacier);
+    font-weight: 600;
+    background: color-mix(in oklab, var(--accent) 12%, rgb(15 23 48 / 0.55));
+    border: 1px solid color-mix(in oklab, var(--accent) 50%, transparent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+  }
+  .vs-you,
+  .vs-algo {
+    transition: transform var(--slow) var(--ease-out);
+  }
+  .btn-versus:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--accent) 20%, rgb(15 23 48 / 0.55));
+    border-color: var(--accent);
+  }
+  .btn-versus:hover:not(:disabled) .vs-you {
+    transform: translateX(5px);
+  }
+  .btn-versus:hover:not(:disabled) .vs-algo {
+    transform: translateX(-5px);
+  }
+  .btn-versus:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-versus:disabled {
+    opacity: 0.45;
+  }
+
+  /* Shuffle: compact glass pill; the icon turns. */
+  .btn-shuffle {
+    height: 40px;
+    padding: 0 16px 0 12px;
+    gap: 8px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-glacier);
+    background: rgb(238 243 255 / 0.07);
+    border: 1px solid rgb(238 243 255 / 0.16);
+  }
+  .btn-shuffle svg {
+    color: var(--accent);
+    transition: transform var(--slow) cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .btn-shuffle:hover:not(:disabled) {
+    background: rgb(238 243 255 / 0.12);
+    border-color: rgb(238 243 255 / 0.3);
+  }
+  .btn-shuffle:hover:not(:disabled) svg {
+    transform: rotate(180deg);
+  }
+  .btn-shuffle:active:not(:disabled) svg {
+    transform: rotate(360deg);
+  }
+
+  /* Erase: quiet text with an icon that winds back; a soft plate appears on hover. */
+  .btn-erase {
+    height: 44px;
+    padding: 0 12px;
+    gap: 8px;
+    border-radius: 12px;
+    color: var(--color-mist);
+    font-weight: 600;
+  }
+  .btn-erase svg {
+    transition: transform var(--slow) var(--ease-out);
+  }
+  .btn-erase:hover:not(:disabled) {
+    color: var(--color-glacier);
+    background: rgb(238 243 255 / 0.07);
+  }
+  .btn-erase:hover:not(:disabled) svg {
+    transform: rotate(-120deg);
+  }
+  .btn-erase:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn-erase:disabled {
+    opacity: 0.38;
+  }
+
+  /* Toggle: glass when off, accent-filled when pressed. */
+  .btn-toggle {
+    height: 48px;
+    padding: 0 18px 0 14px;
+    gap: 8px;
+    border-radius: 16px;
+    color: var(--color-glacier);
+    font-weight: 600;
+    background: rgb(238 243 255 / 0.06);
+    border: 1px solid rgb(238 243 255 / 0.18);
+  }
+  .btn-toggle:hover:not(:disabled) {
+    border-color: rgb(238 243 255 / 0.34);
+  }
+  .btn-toggle[aria-pressed="true"] {
+    color: var(--color-glacier);
+    background: color-mix(in oklab, var(--accent) 18%, transparent);
+    border-color: var(--accent);
+  }
+  .btn-toggle[aria-pressed="true"] svg {
+    color: var(--accent);
+    animation: toggle-pop var(--slow) var(--ease-out);
+  }
+
+  /* Hint: the bulb lights up. */
+  .btn-hint {
+    height: 46px;
+    padding: 0 18px 0 12px;
+    gap: 10px;
+    border-radius: 999px 999px 999px 8px;
+    color: var(--color-glacier);
+    font-weight: 600;
+    background: rgb(255 178 63 / 0.06);
+    border: 1px solid rgb(255 178 63 / 0.28);
+  }
+  .btn-hint svg {
+    color: #ffb23f;
+    transition: filter var(--base) var(--ease-out), transform var(--base) var(--ease-out);
+  }
+  .btn-hint:hover:not(:disabled) {
+    background: rgb(255 178 63 / 0.12);
+    border-color: rgb(255 178 63 / 0.55);
+  }
+  .btn-hint:hover:not(:disabled) svg {
+    filter: drop-shadow(0 0 6px rgb(255 178 63 / 0.9));
+    transform: translateY(-1px);
+  }
+  .btn-hint .hint-count {
+    margin-left: 2px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    color: #ffcf85;
+    background: rgb(255 178 63 / 0.14);
+  }
+
+  /* Warn: a deliberate step past a warning. */
+  .btn-warn {
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 12px;
+    color: #ffd5de;
+    font-weight: 650;
+    background: rgb(242 78 110 / 0.14);
+    border: 1px solid rgb(242 78 110 / 0.55);
+  }
+  .btn-warn:hover {
+    background: rgb(242 78 110 / 0.22);
+    border-color: #f24e6e;
+  }
+  .btn-warn:active {
+    transform: scale(0.98);
+  }
+
+  /* Danger: two taps. Armed, it fills and a fuse line burns down for 4 s. */
+  .btn-danger {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    color: var(--color-mist);
+    font-weight: 600;
+    white-space: normal;
+    text-align: left;
+    border: 1px solid rgb(238 243 255 / 0.14);
+    overflow: hidden;
+  }
+  .btn-danger:hover {
+    color: #ffd5de;
+    border-color: rgb(242 78 110 / 0.5);
+  }
+  .btn-danger[data-armed="true"] {
+    color: #fff;
+    background: rgb(242 78 110 / 0.2);
+    border-color: #f24e6e;
+  }
+  .btn-danger[data-armed="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: #f24e6e;
+    transform-origin: left;
+    animation: fuse 4s linear forwards;
+  }
+
+  /* Previous / next: one pill, two halves. */
+  .pair-nav {
+    display: inline-flex;
+    align-items: stretch;
+    height: 44px;
+    border-radius: 999px;
+    background: rgb(238 243 255 / 0.07);
+    border: 1px solid rgb(238 243 255 / 0.18);
+    overflow: hidden;
+  }
+  .pair-btn {
+    padding: 0 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-glacier);
+    cursor: pointer;
+    transition:
+      background-color var(--base) var(--ease-out),
+      color var(--quick) var(--ease-out);
+  }
+  .pair-btn:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--accent) 16%, transparent);
+  }
+  .pair-btn:active:not(:disabled) {
+    background: color-mix(in oklab, var(--accent) 26%, transparent);
+  }
+  .pair-btn:disabled {
+    color: rgb(167 179 209 / 0.45);
+    cursor: not-allowed;
+  }
+  .pair-btn:focus-visible {
+    outline-offset: -3px;
+  }
+  .pair-sep {
+    width: 1px;
+    margin: 10px 0;
+    background: rgb(238 243 255 / 0.18);
+  }
+
+  /* Code disclosure: a tab that joins the code panel when open. */
+  .btn-code {
+    height: 44px;
+    padding: 0 14px 0 12px;
+    gap: 10px;
+    border-radius: 12px;
+    color: var(--color-glacier);
+    font-weight: 600;
+    background: rgb(15 23 48 / 0.6);
+    border: 1px solid rgb(238 243 255 / 0.14);
+  }
+  .btn-code .code-glyph {
+    color: var(--accent);
+  }
+  .btn-code .code-chev {
+    color: var(--color-mist);
+    transition: transform var(--base) var(--ease-out);
+  }
+  .btn-code:hover {
+    border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+  }
+  .btn-code[aria-expanded="true"] {
+    border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+    background: color-mix(in oklab, var(--accent) 10%, rgb(15 23 48 / 0.7));
+  }
+  .btn-code[aria-expanded="true"] .code-chev {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-lens:hover::before,
+    .btn-run[aria-busy="true"] .run-well,
+    .btn-danger[data-armed="true"]::after,
+    .btn-toggle[aria-pressed="true"] svg {
+      animation: none;
+    }
+    .btn-shuffle svg,
+    .btn-erase svg,
+    .vs-you,
+    .vs-algo,
+    .stamp-tick path {
+      transition: none;
+    }
+    .stamp-tick path {
+      stroke-dashoffset: 0;
+    }
+    .stamp-tick {
+      transition: none;
+    }
+  }
+}
+
+@keyframes toggle-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.3) rotate(-8deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes fuse {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes spin-border {
+  to {
+    --spin: 360deg;
+  }
+}
+@keyframes sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* Line-mask reveal used by headings */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.line-mask > span {
+  display: inline-block;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tooltip-anim[data-state='delayed-open'] { animation: tip-in var(--quick) var(--ease-out); }
+@keyframes tip-in { from { opacity: 0; transform: scale(.96); } }
+
+
+/* ---------- Home: track "doors" ---------- */
+.door {
+  background:
+    radial-gradient(80% 90% at 100% 0%, color-mix(in oklab, var(--accent) 13%, transparent), transparent 62%),
+    linear-gradient(180deg, rgb(43 30 79 / 0.36), rgb(15 23 48 / 0.14));
+  border: 1px solid rgb(238 243 255 / 0.09);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  transition:
+    border-color var(--slow) var(--ease-out),
+    transform var(--slow) var(--ease-out),
+    box-shadow var(--slow) var(--ease-out);
+}
+.door::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(60% 80% at 80% 20%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%);
+  transition: opacity var(--slow) var(--ease-out);
+}
+.door:hover {
+  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 30px 60px -36px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.door:hover::after {
+  opacity: 1;
+}
+.door:active {
+  transform: translateY(0) scale(0.995);
+}
+.door-edge {
+  transition: stroke-width var(--base) var(--ease-out);
+}
+.door:hover .door-edge {
+  stroke-width: 2.6;
+}
+.door-curve {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.2s var(--ease-out);
+}
+@keyframes door-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door-edge {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .door:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Code (static highlighting via @lezer/highlight classHighlighter) ---------- */
+.code-font {
+  font-family: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-ligatures: none;
+  tab-size: 4;
+}
+.code-block .tok-keyword,
+.code-block .tok-bool,
+.code-block .tok-null {
+  color: #c3a6ff;
+}
+.code-block .tok-definition,
+.code-block .tok-function {
+  color: #5ee6c1;
+}
+.code-block .tok-string,
+.code-block .tok-string2 {
+  color: #ffb79c;
+}
+.code-block .tok-number {
+  color: #ffb23f;
+}
+.code-block .tok-comment {
+  color: rgb(167 179 209 / 0.72);
+  font-style: italic;
+}
+.code-block .tok-operator,
+.code-block .tok-punctuation {
+  color: rgb(238 243 255 / 0.7);
+}
+.code-block .tok-variableName.tok-definition {
+  color: #5ee6c1;
+}
+.code-block .tok-propertyName {
+  color: #8fd3ff;
+}

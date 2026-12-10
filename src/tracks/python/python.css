@@ -1,0 +1,150 @@
+/* Python track. Everything is scoped under .py-root. */
+
+.py-root {
+  --py-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* Code is the one place a fixed-width face is allowed: indentation is Python syntax. */
+.py-root code,
+.py-root .py-code {
+  font-family: var(--py-mono);
+  font-size: 0.9em;
+  font-variant-ligatures: none;
+}
+.py-root :not(pre) > code {
+  padding: 0.08em 0.38em;
+  border-radius: 6px;
+  background: rgb(238 243 255 / 0.07);
+  color: var(--color-glacier);
+  white-space: break-spaces;
+}
+
+/* Syntax colours (classHighlighter tokens), shared by the editor and the read-only solution. */
+.py-root .tok-keyword { color: var(--accent); font-weight: 600; }
+.py-root .tok-string,
+.py-root .tok-string2 { color: #d2bcff; }
+.py-root .tok-number,
+.py-root .tok-bool,
+.py-root .tok-atom { color: #ffc56b; }
+.py-root .tok-comment { color: var(--color-mist); font-style: italic; }
+.py-root .tok-definition,
+.py-root .tok-className { color: #8fc2ff; font-weight: 600; }
+.py-root .tok-propertyName { color: #cfe0ff; }
+.py-root .tok-operator,
+.py-root .tok-punctuation { color: #b9c4e0; }
+.py-root .tok-variableName2 { color: #eef3ff; }
+.py-root .tok-invalid { color: var(--color-pom); }
+
+/* Editor shell */
+.py-editor {
+  border-radius: 20px;
+  border: 1px solid rgb(238 243 255 / 0.1);
+  background: #0f1730;
+  overflow: hidden;
+  transition: border-color var(--base) var(--ease-out), box-shadow var(--base) var(--ease-out);
+}
+.py-editor:has(.cm-focused) {
+  border-color: rgb(238 243 255 / 0.28);
+  box-shadow: 0 0 0 4px rgb(106 92 255 / 0.35);
+}
+.py-editor .cm-editor { height: 100%; }
+.py-editor .cm-scroller { overscroll-behavior: contain; }
+
+/* Topic chips */
+.py-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(238 243 255 / 0.12);
+  color: var(--color-mist);
+  font-weight: 600;
+  transition: color var(--quick) var(--ease-out), border-color var(--quick) var(--ease-out), background-color var(--quick) var(--ease-out);
+}
+.py-chip:hover { color: var(--color-glacier); border-color: rgb(238 243 255 / 0.26); }
+.py-chip[aria-pressed="true"] {
+  color: var(--color-glacier);
+  background: rgb(238 243 255 / 0.08);
+  border-color: color-mix(in oklab, var(--chip, var(--accent)) 70%, transparent);
+}
+.py-chip-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--chip, var(--accent)); flex: none; }
+
+/* Problem rows */
+.py-row {
+  position: relative;
+  transition: background-color var(--quick) var(--ease-out);
+}
+.py-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--topic);
+  opacity: 0.55;
+  transform-origin: center;
+  transition: transform var(--base) var(--ease-out), opacity var(--base) var(--ease-out);
+}
+.py-row:hover,
+.py-row:focus-visible { background: rgb(238 243 255 / 0.035); }
+.py-row:hover::before,
+.py-row:focus-visible::before { opacity: 1; transform: scaleY(1.5); }
+.py-row:focus-visible { outline-offset: -3px; }
+
+/* Indeterminate loading line */
+.py-loading-line {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(238 243 255 / 0.1);
+}
+.py-loading-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: py-slide 1.4s var(--ease-in-out) infinite;
+}
+@keyframes py-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .py-loading-line::after { animation: none; width: 100%; opacity: 0.5; }
+}
+
+/* The one success moment: an accent ring pulse. */
+.py-pulse {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--accent), 0 0 32px -4px color-mix(in oklab, var(--accent) 60%, transparent);
+  animation: py-pulse var(--slow) var(--ease-out) both, py-fade 1.6s var(--ease-out) 0.42s both;
+}
+@keyframes py-pulse {
+  0% { transform: scale(1); opacity: 0; }
+  50% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes py-fade {
+  to { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .py-pulse { animation: none; opacity: 0.6; }
+}
+
+.py-console {
+  font-family: var(--py-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
