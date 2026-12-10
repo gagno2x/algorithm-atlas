@@ -36,16 +36,16 @@ describe("vaccine lab", { timeout: 30000 }, () => {
 
   it("walks the augmenting paths with captions", async () => {
     setup();
-    expect(screen.getByRole("img", { name: /Vaccine network/ })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Flow network from s to t/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Step +1" }));
     fireEvent.click(screen.getByRole("button", { name: "Step +1" }));
-    expect(await screen.findByText(/Route Factory → Airport A → Cold store N → Region 1 carries 30k more doses\. Total: 30k\./)).toBeInTheDocument();
+    expect(await screen.findByText(/Push 30 along s → a → c → v₁ → t\. \|f\| = 30\./)).toBeInTheDocument();
   });
 
   it("compares even split, yours and max flow", () => {
     setup();
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Compare" }), { button: 0 });
-    expect(screen.getAllByText("135k").length).toBeGreaterThan(0);
-    expect(screen.getByText("103k")).toBeInTheDocument();
+    expect(screen.getAllByText("135").length).toBeGreaterThan(0);
+    expect(screen.getByText("103")).toBeInTheDocument();
   });
 });

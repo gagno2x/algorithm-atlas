@@ -21,7 +21,7 @@ function renderLab(storyStep = 4) {
   );
 }
 
-const pairButton = (id: number) => screen.getByRole("button", { name: new RegExp(`^Pair ${id + 1}:`) });
+const pairButton = (id: number) => screen.getByRole("button", { name: new RegExp(`^Vertex v${id + 1}(,|$)`) });
 const score = () => screen.getByText(tx.score).previousSibling as HTMLElement;
 
 describe("kidney lab", { timeout: 30000 }, () => {

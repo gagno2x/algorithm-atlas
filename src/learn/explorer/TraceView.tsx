@@ -27,7 +27,7 @@ function describe(step: TraceStep, prev: TraceStep | undefined, src: string[]): 
 }
 
 /** Plays a recorded trace: code with the current line, variables (changed ones lit), call stack and output. */
-export function TracePlayer({ code, result }: { code: string; result: TraceResult }) {
+export function TracePlayer({ code, result, autoPlay = false }: { code: string; result: TraceResult; autoPlay?: boolean }) {
   const { lang } = useI18n();
   const u = UI[lang];
   const src = useMemo(() => code.split("\n"), [code]);
@@ -43,6 +43,7 @@ export function TracePlayer({ code, result }: { code: string; result: TraceResul
       frames={frames}
       code={code}
       baseMs={700}
+      autoPlay={autoPlay}
       render={({ step, prev }) => (
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-2">

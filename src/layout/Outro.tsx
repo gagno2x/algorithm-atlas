@@ -2,12 +2,13 @@ import { useI18n } from "../i18n/I18n";
 import { RevealHeading } from "./Reveal";
 
 const SOURCES = [
-  ["Roth, Sönmez, Ünver — Kidney Exchange (QJE, 2004)", "https://doi.org/10.1162/0033553041382157"],
-  ["The Nobel Prize in Economic Sciences 2012", "https://www.nobelprize.org/prizes/economic-sciences/2012/summary/"],
-  ["OPTN / UNOS — US transplant waiting list data", "https://optn.transplant.hrsa.gov/data/"],
-  ["American Heart Association — CPR and survival", "https://cpr.heart.org/"],
-  ["Gavi — COVAX facility", "https://www.gavi.org/covax-facility"],
+  ["Dijkstra — A note on two problems in connexion with graphs (1959)", "https://doi.org/10.1007/BF01386390"],
+  ["Dantzig — Discrete-variable extremum problems (1957)", "https://doi.org/10.1287/opre.5.2.266"],
+  ["Ford & Fulkerson — Maximal flow through a network (1956)", "https://doi.org/10.4153/CJM-1956-045-5"],
+  ["Edmonds & Karp — Theoretical improvements in algorithmic efficiency for network flow problems (1972)", "https://doi.org/10.1145/321694.321699"],
+  ["Lloyd — Least squares quantization in PCM (1982)", "https://doi.org/10.1109/TIT.1982.1056489"],
   ["Gale & Shapley — College Admissions and the Stability of Marriage (1962)", "https://doi.org/10.2307/2312726"],
+  ["Abraham, Blum & Sandholm — Clearing algorithms for barter exchange markets (2007)", "https://doi.org/10.1145/1250910.1250954"],
 ];
 
 export function Outro() {

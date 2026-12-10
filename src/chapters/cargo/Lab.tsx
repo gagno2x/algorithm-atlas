@@ -76,7 +76,7 @@ export default function Lab({ storyStep, active }: LabProps) {
   const over = mineTot.weight > cap;
   const matched = mine.length > 0 && !over && mineTot.value === ks.best;
 
-  const kg = useCallback((units: number) => T.kg(fmt(lang, units * 100)), [T, lang]);
+  const kg = useCallback((units: number) => T.kg(fmt(lang, units)), [T, lang]);
   const ppl = useCallback((n: number) => T.people(fmt(lang, n)), [T, lang]);
 
   const setMode = (m: Mode) => {
@@ -158,20 +158,20 @@ export default function Lab({ storyStep, active }: LabProps) {
 
   /* ---------- Captions ---------- */
   const caption = useMemo(() => {
-    if (ws.phase === "intro") return T.intro(kg(cap));
+    if (ws.phase === "intro") return T.intro(fmt(lang, cap));
     if (ws.phase === "table") {
       const it = ITEMS[ws.activeRow - 1];
       const from = firstBetter(ks.table, ws.activeRow, cap);
       return from >= 0
-        ? T.rowTake(names[it.id], kg(it.weight), ppl(it.value), kg(from))
+        ? T.rowTake(names[it.id], kg(it.weight), ppl(it.value), fmt(lang, from))
         : T.rowNever(names[it.id], kg(it.weight), ppl(it.value));
     }
     if (ws.phase === "trace") {
       const c = ws.trace[ws.trace.length - 1];
       const it = ITEMS[c.i - 1];
-      return c.take ? T.traceTake(names[it.id], kg(c.w - it.weight)) : T.traceSkip(names[it.id]);
+      return c.take ? T.traceTake(names[it.id], fmt(lang, c.w - it.weight)) : T.traceSkip(names[it.id]);
     }
-    return T.done(ppl(ks.best), kg(optTot.weight), kg(cap));
+    return T.done(fmt(lang, ks.best), fmt(lang, optTot.weight), fmt(lang, cap));
   }, [ws, ks, cap, T, names, kg, ppl, optTot.weight]);
 
   const captionNode = (
@@ -211,7 +211,7 @@ export default function Lab({ storyStep, active }: LabProps) {
             min={CAP_MIN}
             max={CAP_MAX}
             onChange={setCap}
-            format={(v) => kg(v)}
+            format={(v) => fmt(lang, v)}
           />
         </div>
       </div>
@@ -222,7 +222,7 @@ export default function Lab({ storyStep, active }: LabProps) {
         className={cn("relative w-full shrink-0 overflow-hidden rounded-[20px]", fixed && "min-h-0 flex-1 shrink")}
         style={fixed ? undefined : { height: autoH }}
         role="img"
-        aria-label={T.holdAria(inHold, kg(shownWeight), kg(cap))}
+        aria-label={T.holdAria(inHold, fmt(lang, shownWeight), fmt(lang, cap))}
       >
         {use3D ? (
           <Suspense
@@ -241,7 +241,7 @@ export default function Lab({ storyStep, active }: LabProps) {
           <HoldSvg crates={crates} cap={cap} view={view} reduced={reduced} onPick={mode === "try" ? toggle : undefined} />
         )}
         <CrateLabels crates={crates} view={view} lang={lang} compact={compactLabels} reduced={reduced} />
-        <WeightLineTag view={view} cap={cap} text={T.maxLine(kg(cap))} reduced={reduced} />
+        <WeightLineTag view={view} cap={cap} text={T.maxLine(fmt(lang, cap))} reduced={reduced} />
 
         {mode === "watch" && fixed && (
           <div className="absolute top-3 right-3 w-[min(24rem,42%)]">{captionNode}</div>
@@ -379,7 +379,7 @@ function TryPanel({
           <div className="flex items-baseline justify-between gap-4">
             <span className="t-small text-mist">{t.labels.weight}</span>
             <span className={cn("t-data", warn ? "text-pom" : "text-glacier")}>
-              {T.kg(fmt(lang, tot.weight * 100))} / {T.kg(fmt(lang, cap * 100))}
+              {fmt(lang, tot.weight)} / {fmt(lang, cap)}
             </span>
           </div>
           {/* Weight bar: one segment per crate, the capacity as a bright line */}
@@ -442,7 +442,7 @@ function TryPanel({
                 <button
                   type="button"
                   aria-pressed={on}
-                  aria-label={`${on ? T.unload(names[it.id]) : T.load(names[it.id])}, ${T.kg(fmt(lang, it.weight * 100))}, ${T.people(fmt(lang, it.value))}`}
+                  aria-label={`${on ? T.unload(names[it.id]) : T.load(names[it.id])}, ${T.kg(fmt(lang, it.weight))}, ${T.people(fmt(lang, it.value))}`}
                   onClick={() => onToggle(it.id)}
                   className={cn(
                     "flex min-h-11 items-center gap-2 rounded-xl border px-3 py-1.5 text-left transition-[background-color,border-color,opacity] duration-[var(--base)]",
@@ -458,7 +458,7 @@ function TryPanel({
                     style={{ width: 6 + it.weight * 4 }}
                   />
                   <span className="t-small">{names[it.id]}</span>
-                  <span className="t-data text-[0.8rem] text-mist">{fmt(lang, it.weight * 100)}</span>
+                  <span className="t-data text-[0.8rem] text-mist">{fmt(lang, it.weight)}</span>
                 </button>
               </li>
             );

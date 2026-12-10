@@ -317,7 +317,6 @@ export function Network({
           const kind = KIND[id];
           const r = L.r;
           const st = stuck?.get(id) ?? 0;
-          const labelBelow = h || kind === "source";
           return (
             <g key={id}>
               {st > 0 && (
@@ -331,77 +330,29 @@ export function Network({
                   strokeOpacity={0.6}
                 />
               )}
-              {kind === "source" && (
-                <>
-                  <rect
-                    x={p.x - r - 2}
-                    y={p.y - r - 2}
-                    width={2 * r + 4}
-                    height={2 * r + 4}
-                    rx={7}
-                    fill="#13203D"
-                    stroke={ACCENT}
-                    strokeWidth={1.5}
-                  />
-                  {[-1, 0, 1].map((i) => (
-                    <rect
-                      key={i}
-                      x={p.x + i * r * 0.55 - 2}
-                      y={p.y - r * 0.5}
-                      width={4}
-                      height={r}
-                      rx={2}
-                      fill={ACCENT}
-                    />
-                  ))}
-                </>
-              )}
-              {kind === "hub" && (
+              {kind !== "region" && (
                 <>
                   <circle
                     cx={p.x}
                     cy={p.y}
                     r={r}
                     fill={INK}
-                    stroke={GLACIER}
-                    strokeOpacity={0.6}
+                    stroke={kind === "hub" ? GLACIER : ACCENT}
+                    strokeOpacity={kind === "source" ? 1 : 0.7}
                     strokeWidth={1.5}
                   />
-                  <path
-                    d={`M${p.x} ${p.y - r * 0.45} L${p.x + r * 0.45} ${p.y} L${p.x} ${p.y + r * 0.45} L${p.x - r * 0.45} ${p.y} Z`}
+                  <text
+                    x={p.x}
+                    y={p.y}
+                    dy="0.35em"
+                    textAnchor="middle"
+                    fontSize={r * 0.95}
+                    fontWeight={700}
+                    fontStyle="italic"
                     fill={GLACIER}
-                    fillOpacity={0.8}
-                  />
-                </>
-              )}
-              {kind === "store" && (
-                <>
-                  <circle
-                    cx={p.x}
-                    cy={p.y}
-                    r={r}
-                    fill={INK}
-                    stroke={ACCENT}
-                    strokeOpacity={0.75}
-                    strokeWidth={1.5}
-                  />
-                  {[0, 60, 120].map((a) => {
-                    const rad = (a * Math.PI) / 180;
-                    const dx = Math.cos(rad) * r * 0.55;
-                    const dy = Math.sin(rad) * r * 0.55;
-                    return (
-                      <line
-                        key={a}
-                        x1={p.x - dx}
-                        y1={p.y - dy}
-                        x2={p.x + dx}
-                        y2={p.y + dy}
-                        stroke={ACCENT}
-                        strokeWidth={1.6}
-                        strokeLinecap="round"
-                      />
-                    );
-                  })}
+                  >
+                    {names[id]}
+                  </text>
                 </>
               )}
               {kind === "region" && (
@@ -416,20 +367,6 @@ export function Network({
                 />
               )}
 
-              {/* Labels */}
-              {kind !== "region" && (
-                <text
-                  x={labelBelow ? p.x : p.x + r + 6}
-                  y={labelBelow ? p.y + r + 16 : p.y - r - 4}
-                  textAnchor={labelBelow ? "middle" : "start"}
-                  fontSize={12}
-                  fontWeight={600}
-                  fill={GLACIER}
-                  fillOpacity={0.88}
-                >
-                  {names[id]}
-                </text>
-              )}
               {kind === "region" && h && (
                 <>
                   <text

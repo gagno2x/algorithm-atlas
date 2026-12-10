@@ -7,6 +7,7 @@ import { Button, RunWell, StampTick } from "../ui/Button";
 import { cn } from "../ui/cn";
 import { parseTraceback } from "../tracks/python/harness";
 import { useRunner, useRunnerPhase, type RunOutcome } from "../tracks/python/runner";
+import { useWatchRun } from "../tracks/python/useWatchRun";
 import { pointsFor, recordHint, recordPeek, recordSolve, useLearnProgress } from "./progress";
 import { Rich } from "./Rich";
 import { UI } from "./ui";
@@ -461,6 +462,7 @@ function CodeBody({ ex, onCorrect, onWrong }: Omit<BodyProps<CodeExercise>, "don
   const [code, setCode] = useState(ex.starter);
   const [res, setRes] = useState<RunOutcome | null>(null);
   const busy = phase === "download" || phase === "boot" || phase === "running";
+  const watch = useWatchRun({ runner, code, fn: ex.fn, args: ex.tests[0]?.args, lang });
   const run = async () => {
     const r = await runner.run({ code, fn: ex.fn, tests: ex.tests, forbid: ex.forbid });
     setRes(r);
@@ -497,6 +499,7 @@ function CodeBody({ ex, onCorrect, onWrong }: Omit<BodyProps<CodeExercise>, "don
           <RotateCcw size={16} strokeWidth={2} className="erase-icon" />
           {u.resetCode}
         </Button>
+        {watch.button}
         {busy && <span className="t-small text-mist">{phase === "running" ? u.running : u.loadingPython}</span>}
         {res?.kind === "done" && !res.error && (
           <span className="t-small flex gap-1" aria-label={u.testsPassed(res.tests.filter((t) => t.pass).length, res.tests.length)}>
@@ -506,6 +509,7 @@ function CodeBody({ ex, onCorrect, onWrong }: Omit<BodyProps<CodeExercise>, "don
           </span>
         )}
       </div>
+      {watch.panel}
     </div>
   );
 }

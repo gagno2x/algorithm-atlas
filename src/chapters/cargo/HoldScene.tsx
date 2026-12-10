@@ -147,8 +147,6 @@ function Hold({ cap, reduced }: { cap: number; reduced: boolean }) {
     return { inside: mk(inside), outside: mk(outside) };
   }, [cap]);
 
-  // Rib positions are fixed (every metre of fuselage); ribs beyond the weight line fade.
-  const ribs = useMemo(() => Array.from({ length: Math.floor((CAP_MAX * UNIT) / 1.5) + 1 }, (_, i) => i * 1.5), []);
 
   return (
     <group>
@@ -176,8 +174,8 @@ function Hold({ cap, reduced }: { cap: number; reduced: boolean }) {
         <lineBasicMaterial color={COLORS.mist} transparent opacity={0.12} />
       </lineSegments>
 
-      {/* Glass fuselage skin: the back half of a cylinder along x (cut away at the front) */}
-      <mesh ref={skin} position-y={FUSE_Y} rotation={[0, 0, Math.PI / 2]} renderOrder={2}>
+      {/* Hidden: kept only so the shared geometry refs stay valid. The knapsack is drawn as a plain ruler. */}
+      <mesh ref={skin} visible={false} position-y={FUSE_Y} rotation={[0, 0, Math.PI / 2]} renderOrder={2}>
         <cylinderGeometry args={[FUSE_R, FUSE_R, 1, 48, 1, true, Math.PI / 2, Math.PI * 0.62]} />
         <meshPhysicalMaterial
           color="#CFE0FF"
@@ -190,20 +188,6 @@ function Hold({ cap, reduced }: { cap: number; reduced: boolean }) {
           depthWrite={false}
         />
       </mesh>
-      {/* Ribs */}
-      {ribs.map((x) => (
-        <mesh key={x} position={[x, FUSE_Y, 0]} rotation={[0, Math.PI / 2, -0.32]}>
-          <torusGeometry args={[FUSE_R + 0.01, 0.022, 6, 32, Math.PI / 2 + 0.32]} />
-          <meshStandardMaterial
-            color="#8A97B8"
-            metalness={0.9}
-            roughness={0.3}
-            transparent
-            opacity={x <= cap * UNIT + 0.01 ? 0.85 : 0.18}
-          />
-        </mesh>
-      ))}
-
       {/* The weight line: a glowing gate at the capacity */}
       <group ref={gate}>
         <mesh position={[0, 0.012, 0]}>

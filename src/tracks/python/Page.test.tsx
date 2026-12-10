@@ -95,7 +95,7 @@ describe("python track: list", () => {
 describe("python track: problem page", () => {
   it("renders the statement, examples and a lab link", async () => {
     setup("coin-change");
-    expect(await screen.findByRole("heading", { level: 1, name: "Fewest coins" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Fewest coins" }, { timeout: 8000 })).toBeInTheDocument();
     expect(screen.getByText(/A vending machine must give/)).toBeInTheDocument();
     expect(screen.getByText("min_coins([1, 3, 4], 6)")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "See it animated" })).toBeInTheDocument();

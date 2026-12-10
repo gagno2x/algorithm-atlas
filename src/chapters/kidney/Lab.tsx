@@ -21,8 +21,6 @@ const ACCENT = "#FF8FB1";
 const GLACIER = "#EEF3FF";
 const MIST = "#A7B3D1";
 const POM = "#F24E6E";
-/** Donor half: the accent mixed a quarter into Ink, so the letter on it stays legible. */
-const DONOR_FILL = "#49344F";
 const PATIENT_FILL = "#121B36";
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -490,20 +488,6 @@ export default function Lab({ storyStep, active }: LabProps) {
           </g>
         </svg>
 
-        {/* Legend: which half is which */}
-        <div className="t-small pointer-events-none absolute top-0 left-0 flex items-center gap-2 text-mist">
-          <span>{t.labels.patient}</span>
-          <svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden>
-            <path d="M0 -10A10 10 0 0 0 0 10Z" fill={PATIENT_FILL} stroke={GLACIER} strokeOpacity={0.4} />
-            <path d="M0 -10A10 10 0 0 1 0 10Z" fill={DONOR_FILL} stroke={GLACIER} strokeOpacity={0.4} />
-          </svg>
-          <span className="text-kidney">{t.labels.donor}</span>
-          <svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden className="ml-2">
-            <path d="M0 -5L5 0L0 5L-5 0Z" fill="#F24E6E" />
-          </svg>
-          <span>{tx.antibodies}</span>
-        </div>
-
         {/* Keyboard and touch targets for Try it */}
         {mode === "try" &&
           sc.pairs.map((p) => {
@@ -511,7 +495,7 @@ export default function Lab({ storyStep, active }: LabProps) {
             const hit = Math.max(44, R * 2 + 6);
             const si = sel.indexOf(p.id);
             const label = [
-              tx.node(p.id + 1, p.patient, p.donor) + (p.antibodies?.length ? `, ${tx.antibodies}` : ""),
+              tx.node(p.id + 1),
               si >= 0 ? tx.selected(si + 1) : "",
               userNodes.has(p.id) ? tx.inLoop : "",
             ]
@@ -639,7 +623,7 @@ export default function Lab({ storyStep, active }: LabProps) {
   );
 }
 
-/** A pair drawn as a split disc: patient half (left, Ink) and donor half (right, rose tint). */
+/** A vertex: a disc with its label. */
 function PairNode({
   p,
   at,
@@ -662,7 +646,6 @@ function PairNode({
   const ringColor = look.ring === "accent" ? ACCENT : look.ring === "none" ? GLACIER : GLACIER;
   const ringOpacity = look.ring === "none" ? (look.hot ? 0.7 : 0.28) : 1;
   const ringWidth = look.ring === "none" ? 1 : look.ring === "dashed" ? 1.75 : 2;
-  const fs = (txt: string) => (txt.length > 1 ? r * 0.5 : r * 0.66);
   return (
     <motion.g
       initial={{ opacity: 0, scale: reduced ? 1 : 0.3, x: at.x, y: at.y }}
@@ -687,9 +670,7 @@ function PairNode({
           animate={{ opacity: look.glow ? 0.45 : 0 }}
           transition={{ duration: DUR.slow }}
         />
-        <path d={`M0 ${-r}A${r} ${r} 0 0 0 0 ${r}Z`} fill={PATIENT_FILL} />
-        <path d={`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}Z`} fill={DONOR_FILL} />
-        <line x1={0} y1={-r + 3} x2={0} y2={r - 3} stroke={GLACIER} strokeOpacity={0.16} />
+        <circle r={r} fill={PATIENT_FILL} />
         <circle
           r={r}
           fill="none"
@@ -699,49 +680,9 @@ function PairNode({
           strokeDasharray={look.ring === "dashed" ? "4 4" : undefined}
           style={{ transition: "stroke var(--base) var(--ease-out), stroke-opacity var(--base) var(--ease-out)" }}
         />
-        <text
-          x={-r * 0.45}
-          dy="0.36em"
-          textAnchor="middle"
-          fontSize={fs(p.patient)}
-          fontWeight={700}
-          fill={GLACIER}
-          aria-hidden
-        >
-          {p.patient}
+        <text dy="0.36em" textAnchor="middle" fontSize={r * 0.62} fontWeight={700} fill={GLACIER} style={{ fontVariantNumeric: "tabular-nums" }} aria-hidden>
+          v{p.id + 1}
         </text>
-        <text
-          x={r * 0.45}
-          dy="0.36em"
-          textAnchor="middle"
-          fontSize={fs(p.donor)}
-          fontWeight={700}
-          fill={ACCENT}
-          aria-hidden
-        >
-          {p.donor}
-        </text>
-        <text
-          y={r + 14}
-          textAnchor="middle"
-          fontSize={11}
-          fontWeight={650}
-          fill={MIST}
-          style={{ fontVariantNumeric: "tabular-nums" }}
-          aria-hidden
-        >
-          {p.id + 1}
-        </text>
-        {/* Sensitised patient: antibodies can reject some donors even when blood types fit. */}
-        {p.antibodies && p.antibodies.length > 0 && (
-          <path
-            transform={`translate(${-r * 0.78} ${r * 0.78})`}
-            d="M0 -5.5L5.5 0L0 5.5L-5.5 0Z"
-            fill="#F24E6E"
-            stroke="#0F1730"
-            strokeWidth={1.5}
-          />
-        )}
         {look.badge > 0 && (
           <g transform={`translate(${r * 0.78} ${-r * 0.78})`}>
             <circle r={8.5} fill={GLACIER} />

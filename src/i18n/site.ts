@@ -25,20 +25,20 @@ export interface SiteText {
 
 const en: SiteText = {
   brand: "Algorithm Atlas",
-  heroTitle: "Math and code, one real problem at a time.",
+  heroTitle: "Math and code, one algorithm at a time.",
   heroSub:
     "SAT math practice, Python problems that run right in your browser, and interactive algorithms you can watch, play and try to beat. Made by a high-school student in Tbilisi.",
   heroCta: "Choose a track",
   by: "A project by David Gagnidze, Tbilisi",
-  nav: { home: "Home", algorithms: "Labs", python: "Python", sat: "SAT Math", learn: "Learn", paths: "Paths", projects: "Projects", progress: "Progress", explore: "Code explorer", practice: "Practice" },
+  nav: { home: "Home", algorithms: "Algorithms", python: "Python", sat: "SAT Math", learn: "Learn", paths: "Paths", projects: "Projects", progress: "Progress", explore: "Code explorer", practice: "Practice" },
   tracksTitle: "Three ways in",
   tracksSub: "Each track stands on its own. Progress is saved in your browser, no account needed.",
   tracks: {
     algorithms: {
       title: "Algorithms",
-      body: "Six classic algorithms, each on a real problem: graphs, shortest paths, dynamic programming, flows, clustering and matching. Watch every step, then try to beat it.",
-      meta: "6 interactive labs with Python code",
-      cta: "Open the labs",
+      body: "Six classic algorithms, each stated precisely: graphs, shortest paths, dynamic programming, flows, clustering and matching. Watch every step, then try to beat it.",
+      meta: "6 algorithms with interactive models and Python code",
+      cta: "Open the algorithms",
     },
     python: {
       title: "Python",
@@ -55,7 +55,7 @@ const en: SiteText = {
   },
   algorithmsIntro: {
     title: "Algorithms you can touch",
-    body: "Every lab starts with a real problem, then lets you watch the algorithm, solve it by hand, and compare. The Python code is under each story.",
+    body: "Each algorithm starts with a precise problem statement, then lets you watch it step by step, solve the instance by hand, and compare. The Python code is under each one.",
   },
   pythonCode: "Python code",
   showCode: "Show the Python code",
@@ -70,20 +70,20 @@ const en: SiteText = {
 
 const ru: SiteText = {
   brand: "Algorithm Atlas",
-  heroTitle: "Математика и код: одна настоящая задача за раз.",
+  heroTitle: "Математика и код: один алгоритм за раз.",
   heroSub:
     "Тренажёр математики SAT, задачи на Python, которые запускаются прямо в браузере, и интерактивные алгоритмы, которые можно смотреть, трогать и пытаться обыграть. Сделал школьник из Тбилиси.",
   heroCta: "Выбрать раздел",
   by: "Проект Давида Гагнидзе, Тбилиси",
-  nav: { home: "Главная", algorithms: "Лаборатории", python: "Python", sat: "SAT Math", learn: "Учёба", paths: "Пути", projects: "Проекты", progress: "Прогресс", explore: "Разбор кода", practice: "Практика" },
+  nav: { home: "Главная", algorithms: "Алгоритмы", python: "Python", sat: "SAT Math", learn: "Учёба", paths: "Пути", projects: "Проекты", progress: "Прогресс", explore: "Разбор кода", practice: "Практика" },
   tracksTitle: "Три раздела",
   tracksSub: "Каждый раздел самостоятельный. Прогресс сохраняется в браузере, аккаунт не нужен.",
   tracks: {
     algorithms: {
       title: "Алгоритмы",
-      body: "Шесть классических алгоритмов, каждый на реальной задаче: графы, кратчайшие пути, динамическое программирование, потоки, кластеризация и паросочетания. Смотрите каждый шаг и пытайтесь обыграть.",
-      meta: "6 интерактивных лабораторий с кодом на Python",
-      cta: "Открыть лаборатории",
+      body: "Шесть классических алгоритмов с точной постановкой: графы, кратчайшие пути, динамическое программирование, потоки, кластеризация и паросочетания. Смотрите каждый шаг и пытайтесь обыграть.",
+      meta: "6 алгоритмов с интерактивными моделями и кодом на Python",
+      cta: "Открыть алгоритмы",
     },
     python: {
       title: "Python",
@@ -100,7 +100,7 @@ const ru: SiteText = {
   },
   algorithmsIntro: {
     title: "Алгоритмы, которые можно потрогать",
-    body: "Каждая лаборатория начинается с реальной задачи: смотрите, как работает алгоритм, решайте сами и сравнивайте. Код на Python — под каждой историей.",
+    body: "Каждый алгоритм начинается с точной постановки задачи: смотрите его по шагам, решайте пример сами и сравнивайте. Код на Python — под каждым.",
   },
   pythonCode: "Код на Python",
   showCode: "Показать код на Python",
@@ -115,20 +115,20 @@ const ru: SiteText = {
 
 const ka: SiteText = {
   brand: "Algorithm Atlas",
-  heroTitle: "მათემატიკა და კოდი, ერთი რეალური ამოცანით.",
+  heroTitle: "მათემატიკა და კოდი, ალგორითმი ალგორითმის მიყოლებით.",
   heroSub:
     "SAT-ის მათემატიკის სავარჯიშოები, Python-ის ამოცანები, რომლებიც პირდაპირ ბრაუზერში ეშვება, და ინტერაქტიული ალგორითმები, რომელთა ნახვა, შეხება და დამარცხების ცდაც შეგიძლიათ. შექმნა თბილისელმა მოსწავლემ.",
   heroCta: "აირჩიეთ განყოფილება",
   by: "დავით გაგნიძის პროექტი, თბილისი",
-  nav: { home: "მთავარი", algorithms: "ლაბორატორიები", python: "Python", sat: "SAT Math", learn: "სწავლა", paths: "გზები", projects: "პროექტები", progress: "პროგრესი", explore: "კოდის მიმომხილველი", practice: "პრაქტიკა" },
+  nav: { home: "მთავარი", algorithms: "ალგორითმები", python: "Python", sat: "SAT Math", learn: "სწავლა", paths: "გზები", projects: "პროექტები", progress: "პროგრესი", explore: "კოდის მიმომხილველი", practice: "პრაქტიკა" },
   tracksTitle: "სამი განყოფილება",
   tracksSub: "ყოველი განყოფილება დამოუკიდებელია. პროგრესი ბრაუზერში ინახება, ანგარიში საჭირო არ არის.",
   tracks: {
     algorithms: {
       title: "ალგორითმები",
-      body: "ექვსი კლასიკური ალგორითმი, თითოეული რეალურ ამოცანაზე: გრაფები, უმოკლესი გზები, დინამიური პროგრამირება, ნაკადები, კლასტერიზაცია და წყვილების შედგენა. უყურეთ ყოველ ნაბიჯს და სცადეთ აჯობოთ.",
-      meta: "6 ინტერაქტიული ლაბორატორია Python-ის კოდით",
-      cta: "ლაბორატორიების გახსნა",
+      body: "ექვსი კლასიკური ალგორითმი ზუსტი დასმით: გრაფები, უმოკლესი გზები, დინამიური პროგრამირება, ნაკადები, კლასტერიზაცია და წყვილების შედგენა. უყურეთ ყოველ ნაბიჯს და სცადეთ აჯობოთ.",
+      meta: "6 ალგორითმი ინტერაქტიული მოდელებით და Python-ის კოდით",
+      cta: "ალგორითმების გახსნა",
     },
     python: {
       title: "Python",
@@ -145,7 +145,7 @@ const ka: SiteText = {
   },
   algorithmsIntro: {
     title: "ალგორითმები, რომლებსაც შეეხებით",
-    body: "ყოველი ლაბორატორია რეალური ამოცანით იწყება: უყურეთ ალგორითმს, ამოხსენით თავად და შეადარეთ. Python-ის კოდი ყოველი ისტორიის ქვემოთაა.",
+    body: "ყოველი ალგორითმი ამოცანის ზუსტი დასმით იწყება: უყურეთ მას ნაბიჯ-ნაბიჯ, ამოხსენით მაგალითი თავად და შეადარეთ. Python-ის კოდი თითოეულის ქვემოთაა.",
   },
   pythonCode: "Python-ის კოდი",
   showCode: "Python-ის კოდის ჩვენება",

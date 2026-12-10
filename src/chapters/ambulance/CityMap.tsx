@@ -48,7 +48,7 @@ export interface CityMapProps {
   className?: string;
 }
 
-/** The night city: rounded blocks, a glowing river with bridges, isochrone bands and stations. */
+/** The weighted grid: cells, an impassable column with a few crossings, distance bands and centres. */
 export function CityMap({
   dist,
   rank,
@@ -171,11 +171,10 @@ export function CityMap({
             ))}
           </g>
 
-          {/* The river (Mtkvari echo): a wide blurred glow, a body and a thin highlight */}
+          {/* Impassable cells: a plain hatched band, crossable only where a crossing edge exists */}
           <g aria-hidden fill="none" strokeLinecap="round">
-            <path d={RIVER_D} stroke="#5C7CFA" strokeOpacity={0.45} strokeWidth={CS * 0.9} filter={`url(#${uid}-river)`} />
-            <path d={RIVER_D} stroke="#2C3F86" strokeOpacity={0.9} strokeWidth={CS * 0.62} />
-            <path d={RIVER_D} stroke="#9DB2FF" strokeOpacity={0.35} strokeWidth={1.5} strokeDasharray="14 10" />
+            <path d={RIVER_D} stroke="#1A2244" strokeOpacity={0.95} strokeWidth={CS * 0.62} />
+            <path d={RIVER_D} stroke="#A7B3D1" strokeOpacity={0.22} strokeWidth={CS * 0.5} strokeDasharray="2 6" />
           </g>
 
           {/* Blocks */}

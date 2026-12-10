@@ -15,6 +15,7 @@ import { markAttempted, markSolved, saveCode, statusOf, useProgress } from "./pr
 import { Console, ErrorNote, RuntimeStatus, TestStack } from "./Results";
 import { DEFAULT_TIMEOUT_MS, useRunner, useRunnerPhase, type RunOutcome } from "./runner";
 import { PY_TEXT, TOPIC_COLOR, type PyText } from "./text";
+import { useWatchRun } from "./useWatchRun";
 import type { Problem } from "./types";
 
 const CodeEditor = lazy(() => import("./CodeEditor"));
@@ -41,6 +42,7 @@ export default function ProblemView({ problem }: { problem: Problem }) {
   const codeRef = useRef(code);
   codeRef.current = code;
   const escId = useId();
+  const watch = useWatchRun({ runner, code, fn: problem.fn, args: problem.tests[problem.examples?.[0] ?? 0]?.args, lang });
 
   // Load Python as soon as a problem is open.
   useEffect(() => {
@@ -211,6 +213,7 @@ export default function ProblemView({ problem }: { problem: Problem }) {
                 <RotateCcw size={18} strokeWidth={1.75} aria-hidden />
                 {tx.reset}
               </Button>
+              {watch.button}
               <div className="flex min-w-0 flex-col">
                 <span id={escId} className="t-small text-mist/80">
                   {tx.escHint}
@@ -219,6 +222,7 @@ export default function ProblemView({ problem }: { problem: Problem }) {
             </div>
           </div>
 
+          {watch.panel}
           <div aria-live="polite" aria-atomic="false" className="flex flex-col gap-4">
             <ResultArea outcome={outcome} phase={phase} busy={busy} problem={problem} tx={tx} allPass={allPass} onRetry={() => runner.warm()} />
             <AnimatePresence>

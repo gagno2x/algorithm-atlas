@@ -4,7 +4,7 @@ import { joinList } from "./kit";
 /** Extra words for the kidney lab, written natively in each language. */
 export interface KidneyText {
   pair: (n: number) => string;
-  node: (n: number, patient: string, donor: string) => string;
+  node: (n: number) => string;
   selected: (order: number) => string;
   inLoop: string;
   intro: (pairs: number) => string;
@@ -30,91 +30,85 @@ const ruPlural = (n: number, one: string, few: string, many: string) => {
   return many;
 };
 
-/** Georgian ordinal: 1-ლი, მე-2, მე-3 ... */
-const kaOrd = (n: number) => (n === 1 ? "1-ლი" : `მე-${n}`);
 
 export const KIDNEY_TEXT: Record<Lang, KidneyText> = {
   en: {
-    pair: (n) => `Pair ${n}`,
-    node: (n, p, d) => `Pair ${n}: patient ${p}, donor ${d}`,
+    pair: (n) => `v${n}`,
+    node: (n) => `Vertex v${n}`,
     selected: (o) => `selected, number ${o}`,
-    inLoop: "in one of your exchanges",
-    intro: (n) => `${n} pairs. In each one, the donor cannot give to their own patient: the blood types clash, or the patient's antibodies reject the donor's tissue.`,
+    inLoop: "in one of your cycles",
+    intro: (n) => `A directed graph on ${n} vertices. No vertex has an arc to itself.`,
     edges: (a, bs) =>
       bs.length === 1
-        ? `Pair ${a}'s donor matches pair ${bs[0]}'s patient.`
-        : `Pair ${a}'s donor matches the patients of pairs ${joinList(bs.map(String), "and")}.`,
+        ? `Arc v${a} → v${bs[0]}.`
+        : `Arcs from v${a} to ${joinList(bs.map((b) => `v${b}`), "and")}.`,
     cycle: (c) =>
       c.length === 2
-        ? `Loop found: pairs ${c[0]} and ${c[1]} can swap donors. 2 transplants.`
-        : `Loop found: ${c.join(" → ")} → ${c[0]}. ${c.length} transplants.`,
-    select: (k, n) => `The algorithm keeps ${k} ${k === 1 ? "loop" : "loops"} that share no pair: ${n} transplants.`,
-    selectNone: "No loops are possible in this scenario.",
-    score: "transplants",
-    undo: "Tap a pair in a confirmed loop to undo that exchange.",
-    pick: (n) => (n === 1 ? "Now pick the pair whose patient this donor can help." : "Pick one more pair, or confirm the loop."),
-    compareTitle: "Transplants",
+        ? `Cycle found: v${c[0]} → v${c[1]} → v${c[0]}. Length 2.`
+        : `Cycle found: ${c.map((v) => `v${v}`).join(" → ")} → v${c[0]}. Length ${c.length}.`,
+    select: (k, n) => `The optimum keeps ${k} vertex-disjoint ${k === 1 ? "cycle" : "cycles"}, covering ${n} vertices.`,
+    selectNone: "This graph has no cycle of length 2 or 3.",
+    score: "covered vertices",
+    undo: "Tap a vertex of a confirmed cycle to remove that cycle.",
+    pick: (n) => (n === 1 ? "Now pick a vertex this one has an arc to." : "Pick one more vertex, or confirm the cycle."),
+    compareTitle: "Covered vertices",
     honest:
-      "Pairs marked with a red diamond have antibodies, so even a matching blood type can be refused. Taking loops one by one, in order, often blocks a better combination.",
-    matched: "You found the best set of loops.",
-    graph: (p, a) => `Compatibility graph: ${p} patient–donor pairs, ${a} arrows.`,
-    antibodies: "antibodies",
+      "Taking cycles one by one, in the order they are found, often blocks a better combination: one cycle can use the vertex two others need.",
+    matched: "You found an optimal set of cycles.",
+    graph: (p, a) => `Directed graph: ${p} vertices, ${a} arcs.`,
+    antibodies: "",
   },
   ru: {
-    pair: (n) => `Пара ${n}`,
-    node: (n, p, d) => `Пара ${n}: пациент ${p}, донор ${d}`,
+    pair: (n) => `v${n}`,
+    node: (n) => `Вершина v${n}`,
     selected: (o) => `выбрана, №${o}`,
-    inLoop: "уже в одном из ваших обменов",
-    intro: (n) => `${n} ${ruPlural(n, "пара", "пары", "пар")}. В каждой донор не может отдать почку своему пациенту: не совпадает группа крови или антитела пациента отторгают ткань донора.`,
+    inLoop: "уже в одном из ваших циклов",
+    intro: (n) => `Ориентированный граф на ${n} ${ruPlural(n, "вершине", "вершинах", "вершинах")}. Петель (дуг из вершины в себя) нет.`,
     edges: (a, bs) =>
       bs.length === 1
-        ? `Донор пары ${a} подходит пациенту пары ${bs[0]}.`
-        : `Донор пары ${a} подходит пациентам пар ${joinList(bs.map(String), "и")}.`,
+        ? `Дуга v${a} → v${bs[0]}.`
+        : `Дуги из v${a} в ${joinList(bs.map((b) => `v${b}`), "и")}.`,
     cycle: (c) =>
       c.length === 2
-        ? `Найдена петля: пары ${c[0]} и ${c[1]} могут обменяться донорами. 2 пересадки.`
-        : `Найдена петля: ${c.join(" → ")} → ${c[0]}. ${c.length} ${ruPlural(c.length, "пересадка", "пересадки", "пересадок")}.`,
+        ? `Найден цикл: v${c[0]} → v${c[1]} → v${c[0]}. Длина 2.`
+        : `Найден цикл: ${c.map((v) => `v${v}`).join(" → ")} → v${c[0]}. Длина ${c.length}.`,
     select: (k, n) =>
-      `Алгоритм оставляет ${k} ${ruPlural(k, "петлю", "петли", "петель")} без общих пар: ${n} ${ruPlural(n, "пересадка", "пересадки", "пересадок")}.`,
-    selectNone: "В этом сценарии петель нет.",
-    score: "пересадок",
-    undo: "Чтобы отменить обмен, нажмите на любую его пару.",
-    pick: (n) =>
-      n === 1 ? "Теперь выберите пару, чьему пациенту подходит этот донор." : "Добавьте ещё одну пару или подтвердите петлю.",
-    compareTitle: "Пересадки",
+      `Оптимум оставляет ${k} ${ruPlural(k, "цикл", "цикла", "циклов")} без общих вершин, покрывая ${n} ${ruPlural(n, "вершину", "вершины", "вершин")}.`,
+    selectNone: "В этом графе нет циклов длины 2 или 3.",
+    score: "покрыто вершин",
+    undo: "Чтобы убрать цикл, нажмите на любую его вершину.",
+    pick: (n) => (n === 1 ? "Теперь выберите вершину, в которую из этой идёт дуга." : "Добавьте ещё одну вершину или подтвердите цикл."),
+    compareTitle: "Покрыто вершин",
     honest:
-      "У пар с красным ромбом есть антитела: им могут отказать даже при подходящей группе крови. Если брать петли по очереди, одна за другой, они часто перекрывают лучшую комбинацию.",
-    matched: "Вы нашли лучший набор петель.",
-    graph: (p, a) => `Граф совместимости: пар — ${p}, стрелок — ${a}.`,
-    antibodies: "антитела",
+      "Если брать циклы по одному в порядке нахождения, часто закрывается лучшая комбинация: один цикл может занять вершину, нужную двум другим.",
+    matched: "Вы нашли оптимальный набор циклов.",
+    graph: (p, a) => `Ориентированный граф: вершин — ${p}, дуг — ${a}.`,
+    antibodies: "",
   },
   ka: {
-    pair: (n) => `წყვილი ${n}`,
-    node: (n, p, d) => `წყვილი ${n}: პაციენტი ${p}, დონორი ${d}`,
+    pair: (n) => `v${n}`,
+    node: (n) => `წვერო v${n}`,
     selected: (o) => `არჩეულია, №${o}`,
-    inLoop: "უკვე თქვენს ერთ-ერთ გაცვლაშია",
-    intro: (n) => `${n} წყვილი. თითოეულში დონორი საკუთარ პაციენტს ვერ ეხმარება: სისხლის ჯგუფი არ ემთხვევა, ან პაციენტის ანტისხეულები დონორის ქსოვილს უარყოფს.`,
+    inLoop: "უკვე თქვენს ერთ-ერთ ციკლშია",
+    intro: (n) => `ორიენტირებული გრაფი ${n} წვეროზე. წვეროდან საკუთარ თავში რკალი არ არის.`,
     edges: (a, bs) =>
       bs.length === 1
-        ? `${kaOrd(a)} წყვილის დონორი შეესაბამება ${kaOrd(bs[0])} წყვილის პაციენტს.`
-        : `${kaOrd(a)} წყვილის დონორი შეესაბამება ${joinList(bs.map(kaOrd), "და")} წყვილების პაციენტებს.`,
+        ? `რკალი v${a} → v${bs[0]}.`
+        : `რკალები v${a}-დან ${joinList(bs.map((b) => `v${b}`), "და")}-ში.`,
     cycle: (c) =>
       c.length === 2
-        ? `ნაპოვნია წრე: ${kaOrd(c[0])} და ${kaOrd(c[1])} წყვილებს დონორების გაცვლა შეუძლიათ. 2 გადანერგვა.`
-        : `ნაპოვნია წრე: ${c.join(" → ")} → ${c[0]}. ${c.length} გადანერგვა.`,
-    select: (k, n) => `ალგორითმი ტოვებს ${k} წრეს, რომლებსაც საერთო წყვილი არ აქვთ: ${n} გადანერგვა.`,
-    selectNone: "ამ სცენარში წრე შეუძლებელია.",
-    score: "გადანერგვა",
-    undo: "გაცვლის გასაუქმებლად დააჭირეთ დადასტურებული წრის რომელიმე წყვილს.",
-    pick: (n) =>
-      n === 1
-        ? "ახლა აირჩიეთ წყვილი, რომლის პაციენტსაც ეს დონორი შეესაბამება."
-        : "დაამატეთ კიდევ ერთი წყვილი ან დაადასტურეთ წრე.",
-    compareTitle: "გადანერგვები",
+        ? `ნაპოვნია ციკლი: v${c[0]} → v${c[1]} → v${c[0]}. სიგრძე 2.`
+        : `ნაპოვნია ციკლი: ${c.map((v) => `v${v}`).join(" → ")} → v${c[0]}. სიგრძე ${c.length}.`,
+    select: (k, n) => `ოპტიმუმი ტოვებს ${k} თანაუკვეთ ციკლს, რომლებიც ${n} წვეროს ფარავს.`,
+    selectNone: "ამ გრაფში 2 ან 3 სიგრძის ციკლი არ არის.",
+    score: "დაფარული წვერო",
+    undo: "ციკლის მოსაშორებლად დააჭირეთ მის რომელიმე წვეროს.",
+    pick: (n) => (n === 1 ? "ახლა აირჩიეთ წვერო, რომელშიც ამ წვეროდან რკალი მიდის." : "დაამატეთ კიდევ ერთი წვერო ან დაადასტურეთ ციკლი."),
+    compareTitle: "დაფარული წვეროები",
     honest:
-      "წითელი რომბით მონიშნულ წყვილებს ანტისხეულები აქვთ, ამიტომ შესაფერისი სისხლის ჯგუფის დროსაც შეიძლება უარი მიიღონ. თუ წრეებს რიგ-რიგობით ვიღებთ, ისინი ხშირად უკეთეს კომბინაციას ბლოკავს.",
-    matched: "თქვენ საუკეთესო წრეები იპოვეთ.",
-    graph: (p, a) => `თავსებადობის გრაფი: ${p} წყვილი, ${a} ისარი.`,
-    antibodies: "ანტისხეულები",
+      "თუ ციკლებს ნაპოვნის თანმიმდევრობით სათითაოდ ავიღებთ, ხშირად უკეთესი კომბინაცია იბლოკება: ერთმა ციკლმა შეიძლება დაიკავოს წვერო, რომელიც ორ სხვას სჭირდება.",
+    matched: "თქვენ ოპტიმალური ციკლები იპოვეთ.",
+    graph: (p, a) => `ორიენტირებული გრაფი: ${p} წვერო, ${a} რკალი.`,
+    antibodies: "",
   },
 };

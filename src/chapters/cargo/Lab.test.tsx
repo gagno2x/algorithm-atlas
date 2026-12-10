@@ -28,21 +28,21 @@ describe("cargo lab", { timeout: 30000 }, () => {
   it("falls back to SVG without WebGL and steps through the DP table", async () => {
     const { container } = setup();
     expect(container.querySelector("canvas")).toBeNull();
-    expect(screen.getByRole("img", { name: /Cargo hold/ })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /^Knapsack:/ })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /Dynamic programming table/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Step +1" }));
-    expect(await screen.findByText(/Drinking water: 600 kg, 2,400 people/, {}, { timeout: 10000 })).toBeInTheDocument();
+    expect(await screen.findByText(/Item 1: w = 6, v = 2,400/, {}, { timeout: 10000 })).toBeInTheDocument();
   });
 
   it("loads crates by hand and blocks an overweight load", () => {
     setup();
     tab("Try it");
-    for (const n of ["Drinking water", "Food rations", "Family tents"])
-      fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Load ${n},`) }));
+    for (const n of ["Item 1", "Item 4", "Item 2"])
+      fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Take ${n},`) }));
     expect(screen.getByText("5,900")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /^Load Generator,/ }));
-    expect(screen.getByText(/Too heavy/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^Load Generator,/ })).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(screen.getByRole("button", { name: /^Take Item 5,/ }));
+    expect(screen.getByText(/Over capacity/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Take Item 5,/ })).toHaveAttribute("aria-pressed", "false");
   });
 
   it("compares you, the rule of thumb and the algorithm", () => {

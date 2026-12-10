@@ -26,16 +26,16 @@ const tree = (storyStep: number) => (
 describe("quake lab", () => {
   it("steps through k-means from the start to convergence", () => {
     const { rerender } = render(tree(1));
-    expect(screen.getByText(/picked by k-means\+\+/)).toBeInTheDocument();
+    expect(screen.getByText(/k-means\+\+ picks five starting centres/)).toBeInTheDocument();
     rerender(tree(2));
-    expect(screen.getByText(/Round 1: every signal joins its nearest team/)).toBeInTheDocument();
+    expect(screen.getByText(/Iteration 1, assign: every point joins its nearest centre/)).toBeInTheDocument();
     rerender(tree(3));
-    expect(screen.getByText(/The search zones are settled/)).toBeInTheDocument();
+    expect(screen.getByText(/Lloyd's algorithm has converged/)).toBeInTheDocument();
   });
 
   it("moves a team with the keyboard and updates the live reach", () => {
     render(tree(4));
-    const pin = screen.getByRole("button", { name: /Team 3/ });
+    const pin = screen.getByRole("button", { name: /Centre μ3/ });
     const before = pin.getAttribute("transform");
     act(() => {
       fireEvent.keyDown(pin, { key: "ArrowUp", shiftKey: true });

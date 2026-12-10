@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { motion } from "motion/react";
-import { Users } from "lucide-react";
 import { fmt } from "../../i18n/I18n";
 import { CARGO_NAMES, type Lang } from "../../i18n/strings";
 import { DUR, EASE } from "../../motion/tokens";
@@ -78,8 +77,7 @@ export function CrateLabels({
                 c.tone === "over" ? "text-pom" : c.tone === "loaded" ? "text-[var(--accent)]" : "text-glacier/80",
               )}
             >
-              <Users size={10} strokeWidth={2} aria-hidden />
-              {fmt(lang, item(l.id).value)}
+              v={fmt(lang, item(l.id).value)}
             </span>
           </motion.div>
         );

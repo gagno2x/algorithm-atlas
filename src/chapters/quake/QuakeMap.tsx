@@ -4,7 +4,7 @@ import { Delaunay } from "d3";
 import type { Point } from "../../algorithms/kmeans";
 import { DUR, EASE } from "../../motion/tokens";
 import { cn } from "../../ui/cn";
-import { HUES, OX, OY, RADIUS, S, VH, VW, inReach, terrain, toX, toY, type XY } from "./model";
+import { HUES, OX, OY, RADIUS, S, VH, VW, inReach, toX, toY, type XY } from "./model";
 
 const GLACIER = "#EEF3FF";
 const MIST = "#A7B3D1";
@@ -32,7 +32,7 @@ export interface QuakeMapProps {
   className?: string;
 }
 
-/** Dark terrain, glowing signals, Voronoi search zones, reach circles and numbered team pins. */
+/** Points in the plane, Voronoi cells, radius-r circles and the centres μ₁…μₖ. */
 export function QuakeMap({
   points,
   centers,
@@ -52,7 +52,6 @@ export function QuakeMap({
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<{ i: number; dx: number; dy: number } | null>(null);
   const raf = useRef(0);
-  const contoursD = useMemo(() => terrain(points), [points]);
 
   const voronoi = useMemo(() => {
     const v = Delaunay.from(centers.map((c) => [toX(c.x), toY(c.y)] as [number, number])).voronoi([OX, OY, OX + S, OY + S]);
@@ -126,19 +125,8 @@ export function QuakeMap({
         </radialGradient>
       </defs>
 
-      {/* Terrain */}
+      {/* Background */}
       <rect width={VW} height={VH} fill={`url(#${uid}-bg)`} />
-      <g aria-hidden fill="none">
-        {contoursD.map((c, k) => (
-          <path
-            key={k}
-            d={c.d}
-            stroke={c.level > 0.72 ? ACCENT : GLACIER}
-            strokeOpacity={c.level > 0.72 ? 0.12 + 0.1 * c.level : 0.035 + 0.08 * c.level}
-            strokeWidth={c.level > 0.72 ? 1.1 : 0.9}
-          />
-        ))}
-      </g>
 
       {/* Survey frame around the search field */}
       <g aria-hidden stroke={GLACIER} strokeOpacity={0.3} strokeWidth={1.2} fill="none">
@@ -263,34 +251,28 @@ function ReachCircle({ hue }: { hue: string }) {
   return <circle r={R} fill={hue} fillOpacity={0.05} stroke={hue} strokeOpacity={0.45} strokeWidth={1.2} />;
 }
 
-/** A map pin standing on its ground point, numbered. */
+/** A centre μₙ: a ringed cross on its point, labelled. */
 function Pin({ n, hue, glow, hit }: { n: number; hue: string; glow: string; hit: boolean }) {
   return (
     <>
-      <ellipse cx={0} cy={1} rx={10} ry={3.8} fill="#03050D" opacity={0.6} />
-      <circle r={14} fill={hue} opacity={0.4} filter={glow} />
-      <circle r={3} fill={hue} />
+      <circle r={14} fill={hue} opacity={0.35} filter={glow} />
       <g className="qk-head">
-        <path
-          d="M0 -3 C -3 -11, -14 -19, -14 -31 A 14 14 0 1 1 14 -31 C 14 -19, 3 -11, 0 -3 Z"
-          fill={hue}
-          stroke={INK}
-          strokeWidth={2}
-        />
-        <circle cy={-31} r={9.5} fill={INK} fillOpacity={0.88} />
+        <circle r={8} fill={INK} stroke={hue} strokeWidth={2.4} />
+        <path d="M-4 0H4M0 -4V4" stroke={hue} strokeWidth={2} strokeLinecap="round" />
         <text
-          y={-26.5}
+          y={-14}
           textAnchor="middle"
           fill={hue}
           fontSize={13}
           fontWeight={700}
-          style={{ fontFamily: "var(--font-body)", fontVariantNumeric: "tabular-nums" }}
+          fontStyle="italic"
+          style={{ fontFamily: "var(--font-body)" }}
         >
-          {n}
+          μ{n}
         </text>
       </g>
-      <circle className="qk-focus" cy={-31} r={20} fill="none" stroke={GLACIER} strokeWidth={2.2} />
-      {hit && <circle cy={-16} r={52} fill="transparent" />}
+      <circle className="qk-focus" r={14} fill="none" stroke={GLACIER} strokeWidth={2.2} />
+      {hit && <circle r={40} fill="transparent" />}
     </>
   );
 }

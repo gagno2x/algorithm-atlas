@@ -17,7 +17,6 @@ import {
   MAX_FLOWS,
   MF,
   PATHS,
-  SINK,
   WATCH_TOTAL,
   hops,
   layoutNet,
@@ -89,7 +88,6 @@ export default function Lab({ storyStep, active }: LabProps) {
     if (i === 0) return T.intro;
     if (!step) return T.final(k(MF.total));
     const route = step.path
-      .filter((n) => n !== SINK)
       .map((n) => names[n])
       .join(" → ");
     const back = stepHops.find((x) => x.back);

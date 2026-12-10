@@ -13,7 +13,6 @@ import { Tabs } from "../../ui/Tabs";
 import { useStepper } from "../../ui/useStepper";
 import { K, RADIUS, RULE, START, nearest, type XY } from "./model";
 import { QuakeMap } from "./QuakeMap";
-import { Seismo } from "./Seismo";
 import { TEXT } from "./text";
 import { useLabMode, type Mode } from "./useLabMode";
 import "./lab.css";
@@ -102,9 +101,6 @@ export default function Lab({ storyStep, active }: LabProps) {
         <Tabs tabs={tabs} value={mode} onChange={setMode} label={t.controls.modes} />
         <span className="t-small text-right text-mist max-sm:hidden">{t.ch.quake.algorithm}</span>
       </div>
-
-      {/* Chapter motif: seismograph trace */}
-      <Seismo active={active} reduced={reduced} />
 
       {/* Visual + floating panel */}
       <div className="relative flex flex-col gap-3 lg:min-h-0 lg:flex-1">

@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import { motion, type Transition } from "motion/react";
 import { DUR, EASE } from "../../motion/tokens";
 import {
@@ -8,8 +8,6 @@ import {
   CRATE_H,
   FACES,
   FLOOR_D,
-  FUSE_R,
-  FUSE_Y,
   INSET,
   LIFT,
   PAD_LEN,
@@ -51,19 +49,6 @@ export function HoldSvg({
   const floorFront = pathOf([px(-0.5, 0, z1), px(L + 0.4, 0, z1), px(L + 0.4, -0.12, z1), px(-0.5, -0.12, z1)]);
   const floorSide = pathOf([px(L + 0.4, 0, z0), px(L + 0.4, 0, z1), px(L + 0.4, -0.12, z1), px(L + 0.4, -0.12, z0)]);
 
-  const arc = (x: number) => {
-    const out: P[] = [];
-    for (let k = 0; k <= 16; k++) {
-      const a = -0.32 + ((Math.PI / 2 + 0.32) * k) / 16;
-      out.push(px(x, FUSE_Y + FUSE_R * Math.sin(a), -FUSE_R * Math.cos(a)));
-    }
-    return out;
-  };
-  const skinA = arc(-0.5);
-  const skinB = arc(L + 0.4);
-  const skin = pathOf([...skinA, ...skinB.slice().reverse()]);
-  const ribs = useMemo(() => Array.from({ length: Math.floor((CAP_MAX * UNIT) / 1.5) + 1 }, (_, i) => i * 1.5), []);
-
   const ticks = Array.from({ length: CAP_MAX + 1 }, (_, i) => {
     const x = i * UNIT;
     const l = i % 5 === 0 ? 0.32 : 0.16;
@@ -97,19 +82,6 @@ export function HoldSvg({
 
       {/* Staging pad */}
       <path d={pad} fill={COLORS.glacier} fillOpacity={0.025} stroke={COLORS.glacier} strokeOpacity={0.1} strokeDasharray="3 5" />
-
-      {/* Glass fuselage behind the floor */}
-      <motion.path initial={false} animate={{ d: skin }} transition={t} fill="url(#cargo-glass)" />
-      {ribs.map((x) => (
-        <polyline
-          key={x}
-          points={pts(arc(x))}
-          fill="none"
-          stroke="#8A97B8"
-          strokeWidth={1.2}
-          strokeOpacity={x <= L + 0.01 ? 0.55 : 0.12}
-        />
-      ))}
 
       {/* Floor plate */}
       <motion.path initial={false} animate={{ d: floorFront }} transition={t} fill="#0C1226" />

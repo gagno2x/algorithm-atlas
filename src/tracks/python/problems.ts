@@ -693,9 +693,9 @@ export const PROBLEMS: Problem[] = [
     solution: {
       code: "def min_coins(coins, amount):\n    INF = float(\"inf\")\n    best = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and best[a - c] + 1 < best[a]:\n                best[a] = best[a - c] + 1\n    return best[amount] if best[amount] != INF else -1\n",
       explain: {
-        en: "The best way to pay a is one coin c plus the best way to pay a − c. Filling the table from small amounts up reuses every smaller answer, just like the knapsack table in the cargo lab.",
-        ru: "Лучший способ набрать a — одна монета c плюс лучший способ набрать a − c. Заполняя таблицу от малых сумм к большим, мы переиспользуем каждый меньший ответ, как в таблице рюкзака из грузовой лаборатории.",
-        ka: "a თანხის საუკეთესო გადახდა არის ერთი მონეტა c პლუს a − c-ის საუკეთესო გადახდა. ცხრილს პატარა თანხებიდან ვავსებთ და ყოველ უფრო პატარა პასუხს ხელახლა ვიყენებთ, ზუსტად ისე, როგორც ზურგჩანთის ცხრილში ტვირთის ლაბორატორიაში.",
+        en: "The best way to pay a is one coin c plus the best way to pay a − c. Filling the table from small amounts up reuses every smaller answer, just like the table in the knapsack chapter.",
+        ru: "Лучший способ набрать a — одна монета c плюс лучший способ набрать a − c. Заполняя таблицу от малых сумм к большим, мы переиспользуем каждый меньший ответ, как в таблице из главы о рюкзаке.",
+        ka: "a თანხის საუკეთესო გადახდა არის ერთი მონეტა c პლუს a − c-ის საუკეთესო გადახდა. ცხრილს პატარა თანხებიდან ვავსებთ და ყოველ უფრო პატარა პასუხს ხელახლა ვიყენებთ, ზუსტად ისე, როგორც ზურგჩანთის თავის ცხრილში.",
       },
       bigO: "O(amount · k)",
     },
@@ -784,9 +784,9 @@ export const PROBLEMS: Problem[] = [
     solution: {
       code: "from collections import deque\n\n\ndef shortest_path(grid):\n    rows, cols = len(grid), len(grid[0])\n    if grid[0][0] == \"#\" or grid[-1][-1] == \"#\":\n        return -1\n    queue = deque([(0, 0, 0)])\n    seen = {(0, 0)}\n    while queue:\n        r, c, d = queue.popleft()\n        if (r, c) == (rows - 1, cols - 1):\n            return d\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == \".\" and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                queue.append((nr, nc, d + 1))\n    return -1\n",
       explain: {
-        en: "The queue hands out cells in order of distance, so the first time the target comes out, no shorter route can exist. With roads of different lengths you would need Dijkstra, which the ambulance lab animates.",
-        ru: "Очередь выдаёт клетки в порядке расстояния, поэтому когда цель выходит впервые, более короткого пути быть не может. Если у дорог разная длина, нужен Дейкстра — его анимирует лаборатория скорой помощи.",
-        ka: "რიგი უჯრებს მანძილის მიხედვით გასცემს, ამიტომ როცა მიზანი პირველად გამოდის, უფრო მოკლე გზა ვერ იარსებებს. თუ გზებს სხვადასხვა სიგრძე აქვს, დეიქსტრა დაგჭირდებათ, რომელსაც სასწრაფოს ლაბორატორია ანიმაციით აჩვენებს.",
+        en: "The queue hands out cells in order of distance, so the first time the target comes out, no shorter route can exist. With roads of different lengths you would need Dijkstra, which the shortest-paths chapter animates.",
+        ru: "Очередь выдаёт клетки в порядке расстояния, поэтому когда цель выходит впервые, более короткого пути быть не может. Если у дорог разная длина, нужен Дейкстра — его анимирует глава о кратчайших путях.",
+        ka: "რიგი უჯრებს მანძილის მიხედვით გასცემს, ამიტომ როცა მიზანი პირველად გამოდის, უფრო მოკლე გზა ვერ იარსებებს. თუ გზებს სხვადასხვა სიგრძე აქვს, დეიქსტრა დაგჭირდებათ, რომელსაც უმოკლესი გზების თავი ანიმაციით აჩვენებს.",
       },
       bigO: "O(rows · cols)",
     },

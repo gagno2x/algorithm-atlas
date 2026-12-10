@@ -36,7 +36,7 @@ describe("ambulance lab", () => {
   it("shows the watch caption and jumps to the result on story step 3", () => {
     const { rerender } = renderLab(0);
     expect(screen.getByRole("tab", { name: "Watch" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByText(/No block knows its driving time yet/)).toBeInTheDocument();
+    expect(screen.getByText(/Every other vertex starts at d\(v\) = ∞/)).toBeInTheDocument();
     rerender(
       <I18nProvider lang="en">
         <TooltipProvider>
@@ -44,7 +44,7 @@ describe("ambulance lab", () => {
         </TooltipProvider>
       </I18nProvider>,
     );
-    expect(screen.getByText(/Every block now has a true driving time/)).toBeInTheDocument();
+    expect(screen.getByText(/Every vertex now has its exact distance/)).toBeInTheDocument();
   });
 
   it("lets the reader place and remove stations in Try it, with a live readout", () => {
