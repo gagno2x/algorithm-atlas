@@ -1,4 +1,4 @@
-import{t as e}from"./CodeBlock-B5wzilVe.js";import{a as t}from"./motion-2RkcJiwJ.js";var n={kidney:{complexity:`O(n · d²) to find cycles of length ≤ 3, then a small exact search`,code:`def blood_ok(donor, patient):
+import{t as e}from"./CodeBlock-m_a9lQY6.js";import{a as t}from"./motion-2RkcJiwJ.js";var n={kidney:{complexity:`O(n · d²) to find cycles of length ≤ 3, then a small exact search`,code:`def blood_ok(donor, patient):
     return donor == "O" or patient == "AB" or donor == patient
 
 def compatible(a, b):
