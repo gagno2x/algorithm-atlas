@@ -7,6 +7,9 @@ import { ProgressChain } from "../layout/ProgressChain";
 import { RevealHeading } from "../layout/Reveal";
 import { jumpToId } from "../motion/SmoothScroll";
 import type { ChapterId } from "../i18n/strings";
+import { ClassicPage } from "../classics/ClassicPage";
+import { ClassicsGallery } from "../classics/ClassicsGallery";
+import { CLASSICS_UI, classicById } from "../classics/content";
 
 /** Tracks which chapter is around the middle of the screen. */
 function useCurrentChapter() {
@@ -49,8 +52,8 @@ export function AlgorithmsPage({ item, onChapter }: { item?: string; onChapter?:
   // Deep link: #/algorithms/<chapter> lands on the chapter and stays anchored to it while the labs
   // above it load and change height, until the reader scrolls themselves (or 3 s pass).
   useEffect(() => {
-    if (!item || !CHAPTERS.some((c) => c.id === item)) return;
-    const id = chapterDomId(item as ChapterId);
+    if (!item || !(item === "classics" || CHAPTERS.some((c) => c.id === item))) return;
+    const id = item === "classics" ? "classics" : chapterDomId(item as ChapterId);
     const main = document.getElementById("main");
     let done = false;
     const stop = () => {
@@ -68,6 +71,9 @@ export function AlgorithmsPage({ item, onChapter }: { item?: string; onChapter?:
     return stop;
   }, [item]);
 
+  const classic = item ? classicById(item) : undefined;
+  if (classic) return <ClassicPage c={classic} />;
+
   return (
     <>
       <ProgressChain current={current} visited={visited} />
@@ -77,11 +83,15 @@ export function AlgorithmsPage({ item, onChapter }: { item?: string; onChapter?:
             {s.algorithmsIntro.title}
           </RevealHeading>
           <p className="t-body-l text-mist">{s.algorithmsIntro.body}</p>
+          <a href="#/algorithms/classics" className="t-small w-fit text-glacier/90 underline decoration-mist/50 underline-offset-[6px] hover:decoration-pom">
+            {CLASSICS_UI.jump[lang]}
+          </a>
         </div>
       </header>
       {CHAPTERS.map((c, i) => (
         <Chapter key={c.id} def={c} index={i} total={CHAPTERS.length} />
       ))}
+      <ClassicsGallery />
     </>
   );
 }

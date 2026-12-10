@@ -173,9 +173,9 @@ export default function ProblemView({ problem }: { problem: Problem }) {
                 })}
               </ul>
             </div>
-            {problem.lab && (
+            {(problem.lab || problem.classic) && (
               <div>
-                <Button variant="ghost" className="t-small" onClick={() => navigate("algorithms", problem.lab)}>
+                <Button variant="ghost" className="t-small" onClick={() => navigate("algorithms", problem.classic ?? problem.lab)}>
                   {tx.seeAnimated}
                 </Button>
               </div>

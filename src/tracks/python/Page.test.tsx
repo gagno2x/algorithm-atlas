@@ -75,10 +75,11 @@ describe("python track: list", () => {
     expect(within(list()).getByText("Islands on the map")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Hard" }));
-    expect(within(list()).getAllByRole("link")).toHaveLength(1);
+    expect(within(list()).getAllByRole("link")).toHaveLength(PROBLEMS.filter((p) => p.topic === "graphs" && p.difficulty === 3).length);
     expect(within(list()).getByText("Shortest path in a grid")).toBeInTheDocument();
+    expect(within(list()).getByText("Where the loop begins")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Basics" }));
+    fireEvent.click(screen.getByRole("button", { name: "Dictionaries" }));
     expect(screen.getByText("No problems match these filters.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
     expect(within(list()).getAllByRole("link")).toHaveLength(PROBLEMS.length);

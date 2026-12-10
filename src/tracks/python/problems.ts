@@ -1,4 +1,5 @@
 import type { Problem } from "./types";
+import { CLASSIC_PROBLEMS } from "./classicProblems";
 
 /**
  * The problem set, ordered from first loops to graphs.
@@ -792,6 +793,7 @@ export const PROBLEMS: Problem[] = [
     },
     lab: "ambulance",
   },
+  ...CLASSIC_PROBLEMS,
 ];
 
 export const PROBLEM_INDEX: Record<string, number> = Object.fromEntries(PROBLEMS.map((p, i) => [p.id, i]));

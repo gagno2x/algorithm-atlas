@@ -41,4 +41,6 @@ export interface Problem {
   solution: { code: string; explain: L10n; bigO: string };
   /** Optional link to an animated lab in the Algorithms track. */
   lab?: "cargo" | "ambulance";
+  /** Optional link to a famous algorithm page (src/classics). */
+  classic?: string;
 }
