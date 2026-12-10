@@ -1,0 +1,1 @@
+@keyframes vx-flow{to{stroke-dashoffset:var(--vx-to)}}.vx-flow{animation:linear infinite vx-flow}.vx-paused .vx-flow{animation-play-state:paused}.vx-fill{transition:stroke-width var(--slow) var(--ease-out), stroke-opacity var(--base) var(--ease-out)}@media (prefers-reduced-motion:reduce){.vx-flow{animation:none}}
