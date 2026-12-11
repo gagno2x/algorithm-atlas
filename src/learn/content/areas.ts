@@ -4,7 +4,7 @@ import { tr } from "../viz/core";
 export const AREAS: Area[] = [
   {
     id: "foundations",
-    title: tr("Computer science from zero", "Информатика с нуля", "ინფორმატიკა ნულიდან"),
+    title: tr("Computer science from zero", "Информатика с нуля", "კომპიუტერული მეცნიერება ნულიდან"),
     blurb: tr("What an algorithm is, how a computer runs a program, binary, logic and how to break a problem into steps. No code needed to start.", "Что такое алгоритм, как компьютер выполняет программу, двоичная система, логика и как разбить задачу на шаги. Для старта код не нужен.", "რა არის ალგორითმი, როგორ ასრულებს კომპიუტერი პროგრამას, ორობითი სისტემა, ლოგიკა და როგორ დავყოთ ამოცანა ნაბიჯებად. დასაწყებად კოდი არ გჭირდებათ."),
     accent: "#9FB4FF",
   },

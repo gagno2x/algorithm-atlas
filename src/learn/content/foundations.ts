@@ -9,11 +9,11 @@ export const FOUNDATIONS: Topic[] = [
   {
     id: "what-is-cs",
     area: "foundations",
-    title: tr("What computer science is", "Что такое информатика", "რა არის ინფორმატიკა"),
+    title: tr("What computer science is", "Что такое информатика", "რა არის კომპიუტერული მეცნიერება"),
     summary: tr(
       "Computer science, programming and algorithms: three words that are often mixed up, and how they fit together.",
       "Информатика, программирование и алгоритмы: три слова, которые часто путают, и как они связаны.",
-      "ინფორმატიკა, პროგრამირება და ალგორითმები: სამი სიტყვა, რომლებიც ხშირად ერევათ, და როგორ უკავშირდება ისინი ერთმანეთს.",
+      "კომპიუტერული მეცნიერება, პროგრამირება და ალგორითმები: სამი სიტყვა, რომლებიც ხშირად ერევათ, და როგორ უკავშირდება ისინი ერთმანეთს.",
     ),
     prereqs: [],
     minutes: 10,
@@ -21,7 +21,7 @@ export const FOUNDATIONS: Topic[] = [
       P(
         "**Computer science** studies how information can be represented and processed step by step: which problems can be solved by following exact rules, how to do it, and how much time and memory it takes. Computers are its main tool, not its subject. The questions it asks would make sense even with pencil and paper.",
         "**Информатика** изучает, как представлять и обрабатывать информацию шаг за шагом: какие задачи решаются следованием точным правилам, как именно и сколько это стоит по времени и памяти. Компьютер — её главный инструмент, а не предмет. Её вопросы имели бы смысл и с карандашом и бумагой.",
-        "**ინფორმატიკა** შეისწავლის, როგორ წარმოვადგინოთ და დავამუშაოთ ინფორმაცია ნაბიჯ-ნაბიჯ: რომელი ამოცანები იხსნება ზუსტი წესების მიყოლით, როგორ და რა დრო და მეხსიერება სჭირდება ამას. კომპიუტერი მისი მთავარი ხელსაწყოა და არა საგანი. მისი კითხვები ფანქრითა და ქაღალდითაც აზრიანი იქნებოდა.",
+        "**კომპიუტერული მეცნიერება** შეისწავლის, როგორ წარმოვადგინოთ და დავამუშაოთ ინფორმაცია ნაბიჯ-ნაბიჯ: რომელი ამოცანები იხსნება ზუსტი წესების მიყოლით, როგორ და რა დრო და მეხსიერება სჭირდება ამას. კომპიუტერი მისი მთავარი ხელსაწყოა და არა საგანი. მისი კითხვები ფანქრითა და ქაღალდითაც აზრიანი იქნებოდა.",
       ),
       P(
         "An **algorithm** is a finite list of precise steps that turns an input into an output. \"Find the most expensive product\" becomes an algorithm once it is exact: look at the first price and remember it; for every next price, if it is bigger, remember that one instead; at the end, the remembered price is the answer. Anyone who follows these steps gets the same result, and that is the point.",
@@ -52,13 +52,13 @@ export const FOUNDATIONS: Topic[] = [
       TIP(
         "Two algorithms can solve the same problem at very different speeds. Finding a name in a sorted list of a million names takes about 20 checks with binary search, and up to a million by checking each name. Comparing such costs is a large part of computer science.",
         "Два алгоритма могут решать одну задачу с очень разной скоростью. Найти имя в отсортированном списке из миллиона имён двоичным поиском — около 20 проверок, а перебором — до миллиона. Сравнение таких затрат — большая часть информатики.",
-        "ორ ალგორითმს ერთი და იგივე ამოცანის ამოხსნა შეუძლია სრულიად განსხვავებული სიჩქარით. მილიონი სახელის დალაგებულ სიაში სახელის პოვნას ორობითი ძებნით დაახლოებით 20 შემოწმება სჭირდება, სათითაოდ გადარჩევით კი — მილიონამდე. ასეთი დანახარჯების შედარება ინფორმატიკის დიდი ნაწილია.",
+        "ორ ალგორითმს ერთი და იგივე ამოცანის ამოხსნა შეუძლია სრულიად განსხვავებული სიჩქარით. მილიონი სახელის დალაგებულ სიაში სახელის პოვნას ორობითი ძებნით დაახლოებით 20 შემოწმება სჭირდება, სათითაოდ გადარჩევით კი — მილიონამდე. ასეთი დანახარჯების შედარება კომპიუტერული მეცნიერების დიდი ნაწილია.",
       ),
       SUMMARY({
         remember: [
           tr("An algorithm is a finite list of precise steps from input to output.", "Алгоритм — конечный список точных шагов от входа к выходу.", "ალგორითმი არის ზუსტი ნაბიჯების სასრული სია შესავლიდან გამოსავლამდე."),
           tr("A program is one way of writing an algorithm in a language a computer runs.", "Программа — один из способов записать алгоритм на языке, который выполняет компьютер.", "პროგრამა არის ალგორითმის ჩაწერის ერთ-ერთი გზა ენაზე, რომელსაც კომპიუტერი ასრულებს."),
-          tr("Computer science asks what can be computed, how, and at what cost in time and memory.", "Информатика спрашивает, что можно вычислить, как и какой ценой по времени и памяти.", "ინფორმატიკა კითხულობს, რისი გამოთვლა შეიძლება, როგორ და რა ფასად დროისა და მეხსიერების თვალსაზრისით."),
+          tr("Computer science asks what can be computed, how, and at what cost in time and memory.", "Информатика спрашивает, что можно вычислить, как и какой ценой по времени и памяти.", "კომპიუტერული მეცნიერება კითხულობს, რისი გამოთვლა შეიძლება, როგორ და რა ფასად დროისა და მეხსიერების თვალსაზრისით."),
         ],
         terms: [
           [tr("Input", "Вход", "შესავალი"), tr("The data an algorithm starts from.", "Данные, с которых начинает алгоритм.", "მონაცემები, რომლებითაც ალგორითმი იწყება.")],
