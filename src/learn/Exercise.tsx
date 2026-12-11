@@ -5,6 +5,7 @@ import { useI18n } from "../i18n/I18n";
 import { DUR, EASE } from "../motion/tokens";
 import { Button, RunWell, StampTick } from "../ui/Button";
 import { cn } from "../ui/cn";
+import { CopyButton } from "../ui/CopyButton";
 import { parseTraceback } from "../tracks/python/harness";
 import { useRunner, useRunnerPhase, type RunOutcome } from "../tracks/python/runner";
 import { useWatchRun } from "../tracks/python/useWatchRun";
@@ -168,24 +169,39 @@ function Solution({ ex }: { ex: Exercise }) {
   const { lang } = useI18n();
   const u = UI[lang];
   let answer: ReactNode;
+  let copyText = "";
   if (ex.type === "choice" || ex.type === "predict") {
     const o = ex.options.find((x) => x.correct);
     answer = o && <OptionText text={o.text} />;
-  } else if (ex.type === "order") answer = (
-    <ol className="list-decimal pl-5">
-      {ex.steps.map((s, i) => (
-        <li key={i}>
-          <Rich text={s[lang]} />
-        </li>
-      ))}
-    </ol>
-  );
-  else if (ex.type === "bug") answer = <span>{lang === "ru" ? `Строка ${ex.line}` : lang === "ka" ? `სტრიქონი ${ex.line}` : `Line ${ex.line}`}: <code className="inline-code">{ex.code.split("\n")[ex.line - 1].trim()}</code></span>;
-  else if (ex.type === "fill") answer = <code className="inline-code">{ex.answers[0]}</code>;
-  else answer = <pre className="code-font viz-code overflow-x-auto rounded-[12px] px-4 py-3 text-[0.82rem]">{(ex as CodeExercise).solution}</pre>;
+    if (o) copyText = typeof o.text === "string" ? o.text : o.text[lang];
+  } else if (ex.type === "order") {
+    answer = (
+      <ol className="list-decimal pl-5">
+        {ex.steps.map((s, i) => (
+          <li key={i}>
+            <Rich text={s[lang]} />
+          </li>
+        ))}
+      </ol>
+    );
+    copyText = ex.steps.map((s, i) => `${i + 1}. ${s[lang]}`).join("\n");
+  } else if (ex.type === "bug") {
+    const line = ex.code.split("\n")[ex.line - 1].trim();
+    answer = <span>{lang === "ru" ? `Строка ${ex.line}` : lang === "ka" ? `სტრიქონი ${ex.line}` : `Line ${ex.line}`}: <code className="inline-code">{line}</code></span>;
+    copyText = line;
+  } else if (ex.type === "fill") {
+    answer = <code className="inline-code">{ex.answers[0]}</code>;
+    copyText = ex.answers[0];
+  } else {
+    copyText = (ex as CodeExercise).solution;
+    answer = <pre className="code-font viz-code overflow-x-auto rounded-[12px] px-4 py-3 text-[0.82rem]">{copyText}</pre>;
+  }
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col gap-2 rounded-[16px] border border-glacier/12 bg-ink/40 p-4">
-      <span className="t-small text-mist">{u.solution}</span>
+      <span className="flex items-center justify-between gap-3">
+        <span className="t-small text-mist">{u.solution}</span>
+        {copyText && <CopyButton text={copyText} />}
+      </span>
       <div className="t-body text-glacier">{answer}</div>
       <span className="t-small mt-1 text-mist">{u.explanation}</span>
       <p className="t-body text-glacier/90">

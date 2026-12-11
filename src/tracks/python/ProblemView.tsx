@@ -9,6 +9,7 @@ import { Button, Kbd, PairNav, RunWell } from "../../ui/Button";
 import { cn } from "../../ui/cn";
 import { DifficultyDots, Inline, Rich, StatusMark } from "./bits";
 import CodeBlock from "./CodeBlock";
+import { CopyButton } from "../../ui/CopyButton";
 import { callText, parseTraceback } from "./harness";
 import { PROBLEMS } from "./problems";
 import { markAttempted, markSolved, saveCode, statusOf, useProgress } from "./progress";
@@ -394,7 +395,10 @@ function SolutionDisclosure({ problem, tx, lang, reduced }: { problem: Problem; 
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? DUR.quick : DUR.base, ease: EASE.out }}
           >
-            <CodeBlock code={problem.solution.code} />
+            <div className="flex flex-col gap-2">
+              <CopyButton text={problem.solution.code} className="self-end" />
+              <CodeBlock code={problem.solution.code} />
+            </div>
             <p className="text-[1rem] leading-relaxed text-glacier/95">{problem.solution.explain[lang]}</p>
             <p className="t-small flex items-baseline gap-3 text-mist">
               {tx.runningTime}

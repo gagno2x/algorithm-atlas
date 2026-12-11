@@ -460,6 +460,20 @@
     border: 1px solid rgb(238 243 255 / 0.22);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
   }
+  /* Copy a revealed answer: a compact bead that turns mint once copied. */
+  .btn-bead.copy-btn {
+    height: 34px;
+    padding: 0 12px;
+    gap: 7px;
+    border-radius: 11px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .btn-bead.copy-btn[data-copied] {
+    color: #5ee6c1;
+    border-color: rgb(94 230 193 / 0.45);
+    background: rgb(94 230 193 / 0.1);
+  }
   .btn-bead::after {
     content: "";
     position: absolute;
