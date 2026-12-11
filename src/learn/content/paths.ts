@@ -173,6 +173,17 @@ const ALL: LearningPath[] = [
     accent: "#4F9DFF",
     stages: [
       {
+        id: "zero",
+        title: tr("From zero", "С нуля", "ნულიდან"),
+        intro: tr("What an algorithm is and how a computer runs one, before writing any code. Skip it by marking the lessons as known if this is familiar.", "Что такое алгоритм и как компьютер его выполняет — ещё до кода. Если это знакомо, отметьте уроки как известные.", "რა არის ალგორითმი და როგორ ასრულებს მას კომპიუტერი — კოდის წერამდე. თუ ეს ნაცნობია, მონიშნეთ გაკვეთილები, როგორც ნაცნობი."),
+        goals: [
+          tr("Explain the difference between a problem, an algorithm and a program", "Объяснять разницу между задачей, алгоритмом и программой", "ამოცანის, ალგორითმისა და პროგრამის განსხვავების ახსნა"),
+          tr("Read binary numbers and evaluate Boolean conditions", "Читать двоичные числа и вычислять логические условия", "ორობითი რიცხვების წაკითხვა და ლოგიკური პირობების გამოთვლა"),
+        ],
+        items: ["what-is-cs", "how-computers-work", "binary-numbers", "boolean-logic", "computational-thinking"],
+        optional: ["how-languages-work"],
+      },
+      {
         id: "core",
         title: tr("Programming core", "Ядро программирования", "პროგრამირების ბირთვი"),
         intro: tr("Just enough programming to express algorithms: loops, functions and functions that call themselves.", "Ровно столько программирования, сколько нужно для записи алгоритмов: циклы, функции и функции, вызывающие сами себя.", "ზუსტად იმდენი პროგრამირება, რამდენიც ალგორითმების ჩასაწერად სჭირდება: ციკლები, ფუნქციები და საკუთარი თავის გამომძახებელი ფუნქციები."),
@@ -200,6 +211,7 @@ const ALL: LearningPath[] = [
           tr("Pick a structure by the operations a task needs", "Выбирать структуру по операциям, нужным задаче", "სტრუქტურის არჩევა იმ ოპერაციების მიხედვით, რომლებიც ამოცანას სჭირდება"),
         ],
         items: ["arrays", "binary-search", "two-pointers", "dynamic-arrays", "linked-lists", "stacks", "queues", "hash-tables", "sets"],
+        optional: ["sliding-window"],
       },
       {
         id: "sorting",
@@ -209,7 +221,7 @@ const ALL: LearningPath[] = [
           tr("Compare sorting algorithms by time, memory and stability", "Сравнивать сортировки по времени, памяти и устойчивости", "დალაგებების შედარება დროის, მეხსიერებისა და მდგრადობის მიხედვით"),
         ],
         items: ["bubble-sort", "insertion-sort", "divide-conquer", "merge-sort", "quick-sort"],
-        optional: ["selection-sort", "counting-sort"],
+        optional: ["selection-sort", "counting-sort", "radix-sort", "choosing-a-sort"],
       },
       {
         id: "graphs",
@@ -220,7 +232,7 @@ const ALL: LearningPath[] = [
           tr("Find shortest paths with Dijkstra's algorithm", "Находить кратчайшие пути алгоритмом Дейкстры", "უმოკლესი გზების პოვნა დეიქსტრას ალგორითმით"),
         ],
         items: ["trees", "bst", "heaps", "heap-sort", "priority-queues", "graphs", "bfs", "dfs", "dijkstra", "topological-sort"],
-        optional: ["tries", "union-find", "bellman-ford", "floyd-warshall", "kruskal", "prim", "cycle-detection"],
+        optional: ["tries", "union-find", "bellman-ford", "floyd-warshall", "kruskal", "prim", "cycle-detection", "a-star"],
       },
       {
         id: "design",
@@ -231,7 +243,7 @@ const ALL: LearningPath[] = [
           tr("Tell when a greedy choice is safe", "Понимать, когда жадный выбор безопасен", "იმის გაგება, როდისაა ხარბი არჩევანი უსაფრთხო"),
         ],
         items: ["fibonacci", "knapsack", "lcs", "coin-change", "activity-selection", "n-queens", "permutations"],
-        optional: ["grid-paths", "interval-scheduling", "huffman", "sudoku", "maze"],
+        optional: ["grid-paths", "interval-scheduling", "huffman", "sudoku", "maze", "lis", "edit-distance", "kmp", "number-algorithms"],
       },
       {
         id: "machine",

@@ -4,7 +4,7 @@ import type { ClassDef, FlowDef } from "./viz/ConceptViz";
 /** One string in the three site languages. English is the source; ru and ka are reviewed translations. */
 export type L = Record<Lang, string>;
 
-export type AreaId = "fundamentals" | "oop" | "ds" | "algorithms" | "engineering" | "tech";
+export type AreaId = "foundations" | "fundamentals" | "oop" | "ds" | "algorithms" | "engineering" | "tech";
 
 export type Level = "beginner" | "intermediate" | "advanced" | "expert";
 
@@ -31,7 +31,14 @@ export type Block =
   /** Time/space complexity table: one row per case or operation. */
   | { kind: "complexity"; rows: { label: L; time: string; space?: string }[] }
   /** Two-column comparison (e.g. array vs linked list). */
-  | { kind: "compare"; head: [L, L, L]; rows: [L, L, L][] };
+  | { kind: "compare"; head: [L, L, L]; rows: [L, L, L][] }
+  /** A reference table with any number of columns. Cells are text in three languages, or plain code/notation. */
+  | { kind: "table"; caption?: L; head: L[]; rows: (L | string)[][] }
+  /**
+   * What to keep from the lesson, split by how it should be used: ideas to understand and remember,
+   * the words to know, the usual mistakes, and details that are fine to look up later.
+   */
+  | { kind: "summary"; remember: L[]; terms?: [L, L][]; mistakes?: L[]; lookup?: L[] };
 
 interface ExerciseBase {
   id: string;
@@ -116,9 +123,20 @@ export interface Project {
   level: Level;
   title: L;
   goal: L;
+  /** The real situation the project answers, in one or two sentences. */
+  problem?: L;
+  /** Honest estimate of focused work, in hours. */
+  hours?: number;
+  /** What exists when the project is finished. */
+  result?: L;
   requirements: L[];
   tech: string[];
-  steps: { title: L; body: L; code?: string }[];
+  /** Ordered stages; `result` says what works at the end of the stage. */
+  steps: { title: L; body: L; code?: string; result?: L }[];
+  /** How to check it works. */
+  testing?: L[];
+  /** Concrete conditions for calling it done. */
+  criteria?: L[];
   challenges: L[];
   extensions: L[];
   skills: L[];

@@ -288,6 +288,79 @@
   button.glass-stack:hover {
     border-color: color-mix(in oklab, var(--accent, #eef3ff) 34%, rgb(238 243 255 / 0.14));
   }
+  /*
+   * Cards with depth (DESIGN.md: glass, restrained). A few degrees of tilt toward the pointer,
+   * a reflection that slides across the glass, and layers at different depths for parallax.
+   * PointerFx sets --tx/--ty in [-1, 1] only for fine pointers without reduced motion.
+   */
+  .card-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(calc(var(--ty, 0) * -4deg)) rotateY(calc(var(--tx, 0) * 5deg));
+    transition:
+      transform 420ms var(--ease-out),
+      border-color var(--base) var(--ease-out),
+      box-shadow 420ms var(--ease-out);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      inset 0 -1px 0 rgb(0 0 0 / 0.25),
+      0 30px 60px -30px rgb(6 10 24 / 0.9);
+  }
+  .card-3d[data-tilt] {
+    transition:
+      transform 90ms linear,
+      border-color var(--base) var(--ease-out),
+      box-shadow 420ms var(--ease-out);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      inset 0 -1px 0 rgb(0 0 0 / 0.25),
+      calc(var(--tx, 0) * -14px) calc(26px + var(--ty, 0) * -10px) 50px -26px rgb(6 10 24 / 0.95),
+      0 0 0 1px color-mix(in oklab, var(--accent, #eef3ff) 10%, transparent);
+  }
+  /* The reflection: a soft diagonal sheen that follows the tilt. */
+  .card-3d::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgb(238 243 255 / 0.07) 46%, transparent 62%);
+    background-size: 250% 100%;
+    background-position: calc(50% - var(--tx, 0) * 40%) 0;
+    opacity: 0;
+    transition: opacity 420ms var(--ease-out);
+  }
+  .card-3d[data-tilt]::after {
+    opacity: 1;
+  }
+  .card-3d .c3-near {
+    transform: translateZ(26px);
+  }
+  .card-3d .c3-mid {
+    transform: translateZ(12px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-3d,
+    .card-3d[data-tilt] {
+      transform: none;
+      transition: border-color var(--base) var(--ease-out);
+    }
+    .card-3d .c3-near,
+    .card-3d .c3-mid {
+      transform: none;
+    }
+  }
+  /* Small illustrated cover at the top of a card. */
+  .card-cover {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgb(238 243 255 / 0.08);
+    background:
+      radial-gradient(120% 90% at 80% 0%, color-mix(in oklab, var(--accent, #4f9dff) 18%, transparent), transparent 65%),
+      linear-gradient(180deg, rgb(8 13 30 / 0.7), rgb(8 13 30 / 0.35));
+  }
+
   /* Lab "bench top": sits on the page, no blur */
   .lab-top {
     border-radius: 28px;

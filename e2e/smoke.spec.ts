@@ -95,7 +95,7 @@ test("the hero tree's branches open their area, and the hub shows today's challe
 test("projects filter by level, and the progress page is honest about the leaderboard", async ({ page }) => {
   await page.goto("/#/projects");
   await page.getByRole("button", { name: /^Expert/ }).click();
-  await expect(page.locator("main a[href^='#/projects/']")).toHaveCount(2);
+  await expect(page.locator("main a[href^='#/projects/']")).toHaveCount(3);
   await page.goto("/#/progress");
   await expect(page.getByRole("heading", { name: "Leaderboard" })).toBeVisible();
   await expect(page.getByText(/no shared leaderboard/)).toBeVisible();

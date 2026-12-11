@@ -20,6 +20,11 @@ export interface HubStrings {
   nextUp: string;
   viewProgress: string;
   flowTitle: string;
+  levelsTitle: string;
+  levelsSub: string;
+  levelNames: [string, string, string, string, string];
+  levelBlurbs: [string, string, string, string, string];
+  levelDone: (d: number, t: number) => string;
   flow: { learn: [string, string]; see: [string, string]; practise: [string, string]; build: [string, string] };
   flowExtra: { classics: string; python: string };
   recTitle: string;
@@ -87,6 +92,11 @@ export const UIH: Record<Lang, HubStrings> = {
     nextUp: "Next",
     viewProgress: "Your progress",
     flowTitle: "Learn, see, practise, build",
+    levelsTitle: "Curriculum levels",
+    levelsSub: "Five levels, each built on the one before. Start at the first if you have never programmed; jump ahead if you already know it.",
+    levelNames: ["Computer science from zero", "Programming in Python", "Data structures", "Algorithms", "Engineering and technologies"],
+    levelBlurbs: ["Algorithms, binary, logic, how computers run code", "Syntax, functions, collections, files, objects", "How data is stored and what each operation costs", "Searching, sorting, graphs, DP, strings, numbers", "Git, testing, web, databases, frameworks"],
+    levelDone: (d, t) => `${d} of ${t} finished`,
     flow: {
       learn: ["Learn", "Short lessons with a worked example and a diagram you can play."],
       see: ["See it run", "Step through your own Python, or watch famous algorithms work."],
@@ -149,6 +159,11 @@ export const UIH: Record<Lang, HubStrings> = {
     nextUp: "Дальше",
     viewProgress: "Ваш прогресс",
     flowTitle: "Изучить, увидеть, потренироваться, применить",
+    levelsTitle: "Уровни программы",
+    levelsSub: "Пять уровней, каждый опирается на предыдущий. Если вы никогда не программировали, начните с первого; если что-то уже знаете — переходите дальше.",
+    levelNames: ["Информатика с нуля", "Программирование на Python", "Структуры данных", "Алгоритмы", "Разработка и технологии"],
+    levelBlurbs: ["Алгоритмы, двоичная система, логика, как компьютер выполняет код", "Синтаксис, функции, коллекции, файлы, объекты", "Как хранятся данные и сколько стоит каждая операция", "Поиск, сортировка, графы, DP, строки, числа", "Git, тестирование, веб, базы данных, фреймворки"],
+    levelDone: (d, t) => `Пройдено ${d} из ${t}`,
     flow: {
       learn: ["Изучить", "Короткие уроки с разобранным примером и интерактивной схемой."],
       see: ["Увидеть в работе", "Пройдите по шагам свой код на Python или посмотрите, как работают известные алгоритмы."],
@@ -212,6 +227,11 @@ export const UIH: Record<Lang, HubStrings> = {
     nextUp: "შემდეგი",
     viewProgress: "თქვენი პროგრესი",
     flowTitle: "ისწავლეთ, ნახეთ, ივარჯიშეთ, გამოიყენეთ",
+    levelsTitle: "პროგრამის დონეები",
+    levelsSub: "ხუთი დონე, თითოეული წინაზე დაფუძნებული. თუ არასოდეს გიპროგრამირებიათ, პირველით დაიწყეთ; თუ რამე უკვე იცით — გადადით წინ.",
+    levelNames: ["ინფორმატიკა ნულიდან", "პროგრამირება Python-ზე", "მონაცემთა სტრუქტურები", "ალგორითმები", "ინჟინერია და ტექნოლოგიები"],
+    levelBlurbs: ["ალგორითმები, ორობითი სისტემა, ლოგიკა, როგორ ასრულებს კომპიუტერი კოდს", "სინტაქსი, ფუნქციები, კოლექციები, ფაილები, ობიექტები", "როგორ ინახება მონაცემები და რა ღირს თითოეული ოპერაცია", "ძებნა, დალაგება, გრაფები, DP, სტრიქონები, რიცხვები", "Git, ტესტირება, ვები, მონაცემთა ბაზები, ფრეიმვორკები"],
+    levelDone: (d, t) => `დასრულდა ${d} / ${t}`,
     flow: {
       learn: ["ისწავლეთ", "მოკლე გაკვეთილები გარჩეული მაგალითითა და ინტერაქტიული სქემით."],
       see: ["ნახეთ მუშაობაში", "ნაბიჯ-ნაბიჯ გაიარეთ თქვენი Python-კოდი ან ნახეთ, როგორ მუშაობს ცნობილი ალგორითმები."],

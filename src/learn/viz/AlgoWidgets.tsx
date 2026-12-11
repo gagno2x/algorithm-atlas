@@ -36,6 +36,19 @@ function RandomButton({ onClick }: { onClick: () => void }) {
   );
 }
 
+/** Variables of an array step, read from its pointers, helper rows and counters. */
+function arrayVars(s: A.ArrayState, extra: [string, string][] = []): [string, string][] {
+  const out: [string, string][] = [...extra];
+  for (const p of s.ptr ?? []) {
+    out.push([p.label, String(p.i)]);
+    if (s.a[p.i] !== undefined) out.push([`a[${p.label}]`, String(s.a[p.i])]);
+  }
+  for (const row of s.aux ?? []) if (row.values.length === 1) out.push([row.label.en, row.values[0] === null ? "—" : String(row.values[0])]);
+  if (s.range) out.push(["range", `${s.range[0]}..${s.range[1]}`]);
+  if (s.stats) out.push(["comparisons", String(s.stats.comparisons)], ["writes", String(s.stats.writes)]);
+  return out;
+}
+
 export function SortViz({ algo }: { algo: SortId }) {
   const { lang } = useI18n();
   const u = UI[lang];
@@ -52,6 +65,7 @@ export function SortViz({ algo }: { algo: SortId }) {
       code={code}
       roles={algo === "quick" || algo === "heap" ? ["compare", "swap", "pivot", "done"] : ["active", "compare", "swap", "done"]}
       render={(s) => <ArrayView s={s} />}
+      vars={(s) => arrayVars(s, [["n", String(s.a.length)]])}
       input={
         <>
           <VizField label={counting ? u.arrayInputSmall : u.arrayInput} value={text} onChange={setText} width="17rem" />
@@ -82,6 +96,7 @@ export function SearchViz({ algo }: { algo: "linear" | "binary" }) {
       code={algo === "binary" ? A.BINARY_CODE : A.LINEAR_CODE}
       roles={["compare", "found", "muted"]}
       render={(s) => <ArrayView s={s} />}
+      vars={(s) => arrayVars({ ...s, stats: undefined }, [["target", String(Number.isFinite(t) ? t : 0)]]).concat(s.stats ? [["checks", String(s.stats.comparisons)]] : [])}
       input={
         <>
           <VizField label={u.arrayInput} value={text} onChange={setText} width="19rem" />
@@ -172,6 +187,7 @@ export function GraphViz({ algo }: { algo: GraphAlgo }) {
       roles={algo === "floyd" ? ["pivot", "compare", "swap"] : ["active", "frontier", "compare", "path", "done"]}
       render={(st) => (algo === "floyd" ? <div className="flex flex-wrap items-start gap-6"><div className="min-w-[300px] flex-1"><G_View g={shown} s={st} /></div><MatrixView g={shown} s={st} /></div> : <G_View g={shown} s={st} />)}
       aside={algo === "floyd" ? undefined : (st) => <GraphAside s={st} />}
+      vars={(st) => st.vars ?? []}
       input={
         <>
           <VizField label={base.weighted ? u.edgesWeighted : u.edges} value={text} onChange={setText} width="min(100%, 30rem)" />
@@ -239,6 +255,7 @@ export function DpViz({ algo }: { algo: DpAlgo }) {
       baseMs={algo === "knapsack" || algo === "lcs" ? 520 : 700}
       roles={["compare", "pivot", "swap", "path", "found"]}
       render={(s) => <GridView s={s} />}
+      vars={(s) => s.vars ?? []}
       input={
         <>
           <VizField label={labels[algo][0]} value={a} onChange={setA} width={algo === "fib" ? "6rem" : "16rem"} />

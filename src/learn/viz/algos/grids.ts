@@ -12,6 +12,8 @@ export interface GridState {
   /** A list shown beside the grid: results found, the current recursion path... */
   side?: { label: L; items: string[] }[];
   square?: boolean;
+  /** Variables for the state panel. */
+  vars?: [string, string][];
 }
 
 const k = (r: number, c: number) => `${r},${c}`;
@@ -54,6 +56,7 @@ export function traceFib(n: number): Frame<GridState>[] {
     dp[i] = dp[i - 1] + dp[i - 2];
     s.cells[0][i] = String(dp[i]);
     s.roles = { [k(0, i - 1)]: "compare", [k(0, i - 2)]: "compare", [k(0, i)]: "swap" };
+    s.vars = [["i", String(i)], ["dp[i-1]", String(dp[i - 1])], ["dp[i-2]", String(dp[i - 2])], ["dp[i]", String(dp[i])], ["additions", String(i - 1)]];
     R.push(s, tr(`dp[${i}] = dp[${i - 1}] + dp[${i - 2}] = ${dp[i - 1]} + ${dp[i - 2]} = ${dp[i]}.`, `dp[${i}] = dp[${i - 1}] + dp[${i - 2}] = ${dp[i - 1]} + ${dp[i - 2]} = ${dp[i]}.`, `dp[${i}] = dp[${i - 1}] + dp[${i - 2}] = ${dp[i - 1]} + ${dp[i - 2]} = ${dp[i]}.`), 7);
   }
   s.roles = { [k(0, n)]: "found" };
@@ -103,6 +106,7 @@ export function traceKnapsack(items: [number, number][], cap: number): Frame<Gri
       }
       s.cells[i][c] = String(dp[i][c]);
       roles[k(i, c)] = "swap";
+      s.vars = [["i", String(i)], ["c", String(c)], ["w", String(w)], ["v", String(v)], ["skip", String(dp[i - 1][c])], ["take", w <= c ? String(dp[i - 1][c - w] + v) : "—"], ["dp[i][c]", String(dp[i][c])]];
       s.roles = roles;
       R.push(s, say, w <= c ? 9 : 7);
     }
@@ -162,6 +166,7 @@ export function traceLCS(a: string, b: string): Frame<GridState>[] {
         say = tr(`'${a[i - 1]}' ≠ '${b[j - 1]}': take the better of above (${dp[i - 1][j]}) and left (${dp[i][j - 1]}).`, `'${a[i - 1]}' ≠ '${b[j - 1]}': берём лучшее из верхней (${dp[i - 1][j]}) и левой (${dp[i][j - 1]}).`, `'${a[i - 1]}' ≠ '${b[j - 1]}': ვიღებთ საუკეთესოს ზედასა (${dp[i - 1][j]}) და მარცხენას (${dp[i][j - 1]}) შორის.`);
       }
       s.cells[i][j] = String(dp[i][j]);
+      s.vars = [["i", String(i)], ["j", String(j)], ["a[i-1]", a[i - 1]], ["b[j-1]", b[j - 1]], ["match", a[i - 1] === b[j - 1] ? "yes" : "no"], ["dp[i][j]", String(dp[i][j])]];
       R.push(s, say, a[i - 1] === b[j - 1] ? 7 : 9);
     }
   let i = m;
@@ -207,6 +212,7 @@ export function traceCoins(coins: number[], amount: number): Frame<GridState>[] 
       if (better) dp[a] = dp[a - c] + 1;
       s.cells[0][a] = show(dp[a]);
       s.roles = { [k(0, a - c)]: "compare", [k(0, a)]: better ? "swap" : "active" };
+      s.vars = [["a", String(a)], ["coin", String(c)], [`dp[${a - c}]+1`, show(dp[a - c] + 1)], ["dp[a]", show(dp[a])], ["better", better ? "yes" : "no"]];
       R.push(
         s,
         better

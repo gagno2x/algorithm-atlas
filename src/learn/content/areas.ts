@@ -3,6 +3,12 @@ import { tr } from "../viz/core";
 
 export const AREAS: Area[] = [
   {
+    id: "foundations",
+    title: tr("Computer science from zero", "Информатика с нуля", "ინფორმატიკა ნულიდან"),
+    blurb: tr("What an algorithm is, how a computer runs a program, binary, logic and how to break a problem into steps. No code needed to start.", "Что такое алгоритм, как компьютер выполняет программу, двоичная система, логика и как разбить задачу на шаги. Для старта код не нужен.", "რა არის ალგორითმი, როგორ ასრულებს კომპიუტერი პროგრამას, ორობითი სისტემა, ლოგიკა და როგორ დავყოთ ამოცანა ნაბიჯებად. დასაწყებად კოდი არ გჭირდებათ."),
+    accent: "#9FB4FF",
+  },
+  {
     id: "fundamentals",
     title: tr("Programming fundamentals", "Основы программирования", "პროგრამირების საფუძვლები"),
     blurb: tr("Values, decisions, repetition and functions: the grammar every program is written in.", "Значения, условия, повторение и функции — грамматика, на которой написана любая программа.", "მნიშვნელობები, პირობები, გამეორება და ფუნქციები — გრამატიკა, რომლითაც ნებისმიერი პროგრამა იწერება."),
@@ -33,6 +39,9 @@ export const AREAS: Area[] = [
       { id: "dp", title: tr("Dynamic programming", "Динамическое программирование", "დინამიკური პროგრამირება") },
       { id: "greedy", title: tr("Greedy algorithms", "Жадные алгоритмы", "ხარბი ალგორითმები") },
       { id: "backtracking", title: tr("Backtracking", "Перебор с возвратом", "უკუსვლით ძებნა") },
+      { id: "strings", title: tr("Strings", "Строки", "სტრიქონები") },
+      { id: "techniques", title: tr("Array techniques", "Приёмы для массивов", "მასივების ხერხები") },
+      { id: "math", title: tr("Number algorithms", "Алгоритмы для чисел", "რიცხვითი ალგორითმები") },
     ],
   },
   {

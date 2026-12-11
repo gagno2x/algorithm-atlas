@@ -41,6 +41,12 @@ export interface LearnUIMore {
   whatYouLearn: string;
   completion: string;
   completionBody: string;
+  problem: string;
+  result: string;
+  stageResult: string;
+  testing: string;
+  criteria: string;
+  hours: (n: number) => string;
   status2: { built: string; notBuilt: string };
   nothingAtLevel: string;
 
@@ -108,6 +114,12 @@ export const UIX: Record<Lang, LearnUIMore> = {
     whatYouLearn: "What you will learn",
     completion: "When is it done?",
     completionBody: "When every requirement above works and you can explain each design choice. Then mark it as built: this site cannot check your code, so the mark is your word.",
+    problem: "The problem",
+    result: "What you will have at the end",
+    stageResult: "Works when",
+    testing: "How to test it",
+    criteria: "Done when",
+    hours: (n) => `about ${n} h`,
     status2: { built: "Built", notBuilt: "Not built yet" },
     nothingAtLevel: "No projects at this level yet.",
 
@@ -156,6 +168,12 @@ export const UIX: Record<Lang, LearnUIMore> = {
     whatYouLearn: "Чему вы научитесь",
     completion: "Когда проект готов?",
     completionBody: "Когда работает каждое требование выше и вы можете объяснить каждое решение. Тогда отметьте его как собранный: сайт не может проверить ваш код, поэтому отметка — ваше слово.",
+    problem: "Задача",
+    result: "Что получится в итоге",
+    stageResult: "Готово, когда",
+    testing: "Как проверить",
+    criteria: "Проект готов, когда",
+    hours: (n) => `около ${n} ч`,
     status2: { built: "Собран", notBuilt: "Ещё не собран" },
     nothingAtLevel: "Проектов этого уровня пока нет.",
 
@@ -204,6 +222,12 @@ export const UIX: Record<Lang, LearnUIMore> = {
     whatYouLearn: "რას ისწავლით",
     completion: "როდის არის მზად?",
     completionBody: "როცა ზემოთ ჩამოთვლილი ყველა მოთხოვნა მუშაობს და თითოეული გადაწყვეტილების ახსნა შეგიძლიათ. მაშინ მონიშნეთ, როგორც აწყობილი: საიტი თქვენს კოდს ვერ ამოწმებს, ამიტომ მონიშვნა თქვენი სიტყვაა.",
+    problem: "ამოცანა",
+    result: "რა გექნებათ ბოლოს",
+    stageResult: "მზადაა, როცა",
+    testing: "როგორ შევამოწმოთ",
+    criteria: "პროექტი მზადაა, როცა",
+    hours: (n) => `დაახლოებით ${n} სთ`,
     status2: { built: "აწყობილია", notBuilt: "ჯერ არ არის აწყობილი" },
     nothingAtLevel: "ამ დონის პროექტები ჯერ არ არის.",
 

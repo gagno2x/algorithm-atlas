@@ -12,7 +12,12 @@ export interface Frame<S> {
   say: L;
   /** 1-based line of the shown code that is executing, for highlighting. */
   line?: number;
+  /** Variables at this step, in display order: shown in the state panel, changed ones highlighted. */
+  vars?: [string, string][];
 }
+
+/** A variable row for the state panel. */
+export type VarRow = [name: string, value: string];
 
 /** Roles a cell, bar or node can play in a frame. Each maps to one colour in the legend. */
 export type Role = "active" | "compare" | "swap" | "done" | "found" | "muted" | "pivot" | "path" | "frontier";

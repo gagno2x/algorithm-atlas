@@ -61,6 +61,17 @@ describe("learning content", () => {
         for (const b of t.body) {
           if (b.kind === "p" || b.kind === "h" || b.kind === "note") trilingual(b.text, `${t.id} ${b.kind}`);
           if (b.kind === "list") b.items.forEach((i) => trilingual(i, `${t.id} list`));
+          if (b.kind === "table") {
+            b.head.forEach((h) => trilingual(h, `${t.id} table head`));
+            for (const r of b.rows) {
+              expect(r.length, `${t.id} table row width`).toBe(b.head.length);
+              r.forEach((c) => typeof c !== "string" && trilingual(c, `${t.id} table cell`));
+            }
+          }
+          if (b.kind === "summary") {
+            expect(b.remember.length, `${t.id} summary`).toBeGreaterThan(0);
+            [...b.remember, ...(b.mistakes ?? []), ...(b.lookup ?? []), ...(b.terms ?? []).flat()].forEach((x) => trilingual(x, `${t.id} summary`));
+          }
         }
         for (const e of t.exercises) {
           trilingual(e.prompt, e.id);

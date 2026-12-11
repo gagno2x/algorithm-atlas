@@ -23,6 +23,10 @@ export interface GraphState {
   matrix?: number[][];
   matrixRoles?: Record<string, Role>;
   total?: number;
+  /** Variables for the state panel. */
+  vars?: [string, string][];
+  /** A small live table (Dijkstra: node, dist, previous node, final?). */
+  table?: { head: L[]; rows: string[][]; hi?: number[] };
 }
 
 /* ───────────── presets ───────────── */
@@ -134,6 +138,8 @@ class GRec {
         order: state.order && [...state.order],
         matrix: state.matrix?.map((r) => [...r]),
         matrixRoles: state.matrixRoles && { ...state.matrixRoles },
+        vars: state.vars?.map((v) => [...v] as [string, string]),
+        table: state.table && { ...state.table, rows: state.table.rows.map((r) => [...r]), hi: state.table.hi && [...state.table.hi] },
       },
       say,
       line,
@@ -166,13 +172,20 @@ export function traceBFS(g: Graph, s: number): Frame<GraphState>[] {
   const queue = [s];
   const order: string[] = [];
   const st: GraphState = { roles: { [s]: "frontier" }, edgeRoles: {}, list: { label: tr("queue", "очередь", "რიგი"), items: [N[s]] }, order, orderLabel: tr("visit order", "порядок обхода", "მონახულების რიგი") };
-  const sync = () => (st.list!.items = queue.map((q) => N[q]));
-  R.push(st, tr(`Start at ${N[s]}: mark it seen and put it in the queue.`, `Начинаем с ${N[s]}: отмечаем и кладём в очередь.`, `ვიწყებთ ${N[s]}-დან: ვნიშნავთ და რიგში ვსვამთ.`), 5);
   const dist = new Map([[s, 0]]);
+  const sync = () => {
+    st.list!.items = queue.map((q) => N[q]);
+    st.badge = N.map((_, i) => (dist.has(i) ? `L${dist.get(i)}` : null));
+  };
+  const vars = (u: string, v = "—") => (st.vars = [["u", u], ["v", v], ["layer", u === "—" ? "0" : String(dist.get(N.indexOf(u)) ?? "—")], ["queue", String(queue.length)], ["seen", String(seen.size)], ["visited", String(order.length)]]);
+  sync();
+  vars("—");
+  R.push(st, tr(`Start at ${N[s]}: mark it seen and put it in the queue.`, `Начинаем с ${N[s]}: отмечаем и кладём в очередь.`, `ვიწყებთ ${N[s]}-დან: ვნიშნავთ და რიგში ვსვამთ.`), 5);
   while (queue.length) {
     const u = queue.shift()!;
     sync();
     order.push(N[u]);
+    vars(N[u]);
     st.roles[u] = "active";
     R.push(st, tr(`Take ${N[u]} from the front of the queue (distance ${dist.get(u)} edges).`, `Берём ${N[u]} из начала очереди (расстояние ${dist.get(u)} рёбер).`, `რიგის თავიდან ვიღებთ ${N[u]}-ს (მანძილი ${dist.get(u)} წიბო).`), 8);
     for (const { v, e } of adj[u]) {
@@ -182,10 +195,12 @@ export function traceBFS(g: Graph, s: number): Frame<GraphState>[] {
         queue.push(v);
         dist.set(v, dist.get(u)! + 1);
         sync();
+        vars(N[u], N[v]);
         st.roles[v] = "frontier";
         st.edgeRoles[e] = "path";
         R.push(st, tr(`${N[v]} is new: mark it and add it to the back of the queue.`, `${N[v]} — новая: отмечаем и ставим в конец очереди.`, `${N[v]} ახალია: ვნიშნავთ და რიგის ბოლოში ვსვამთ.`), 13);
       } else {
+        vars(N[u], N[v]);
         R.push(st, tr(`${N[v]} was already seen: skip it.`, `${N[v]} уже видели: пропускаем.`, `${N[v]} უკვე ნანახია: ვტოვებთ.`), 11);
         if (st.edgeRoles[e] === "compare") delete st.edgeRoles[e];
       }
@@ -213,7 +228,10 @@ export function traceDFS(g: Graph, s: number): Frame<GraphState>[] {
   const stack: number[] = [];
   const order: string[] = [];
   const st: GraphState = { roles: {}, edgeRoles: {}, list: { label: tr("call stack", "стек вызовов", "გამოძახებების სტეკი"), items: [] }, order, orderLabel: tr("visit order", "порядок обхода", "მონახულების რიგი") };
-  const sync = () => (st.list!.items = [...stack].reverse().map((q) => `dfs(${N[q]})`));
+  const sync = () => {
+    st.list!.items = [...stack].reverse().map((q) => `dfs(${N[q]})`);
+    st.vars = [["u", stack.length ? N[stack[stack.length - 1]] : "—"], ["depth", String(stack.length)], ["seen", String(seen.size)], ["visited", String(order.length)]];
+  };
   const visit = (u: number) => {
     seen.add(u);
     stack.push(u);
@@ -289,6 +307,16 @@ export function traceDijkstra(g: Graph, s: number, target: number): Frame<GraphS
     pq.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     st.list!.items = pq.map(([d, u]) => `(${d}, ${N[u]})`);
     st.badge = dist.map(showNum);
+    st.table = {
+      head: [tr("node", "вершина", "წვერო"), tr("dist", "dist", "dist"), tr("from", "откуда", "საიდან"), tr("final", "итог", "საბოლოო")],
+      rows: N.map((n, i) => [n, showNum(dist[i]), prev[i] === null ? "—" : N[prev[i]!], done.has(i) ? "✓" : ""]),
+    };
+  };
+  const look = (u: number, d: number, v?: number, w?: number) => {
+    st.vars = [["u", N[u]], ["dist[u]", showNum(d)]];
+    if (v !== undefined && w !== undefined) st.vars.push(["v", N[v]], ["w(u,v)", String(w)], ["dist[u]+w", showNum(d + w)], ["dist[v]", showNum(dist[v])]);
+    st.vars.push(["pq", String(pq.length)], ["final", String(done.size)]);
+    st.table!.hi = v === undefined ? [u] : [u, v];
   };
   sync();
   R.push(st, tr(`All distances start at ∞ except the source ${N[s]} = 0.`, `Все расстояния = ∞, кроме источника ${N[s]} = 0.`, `ყველა მანძილი ∞-ია, გარდა წყაროსი ${N[s]} = 0.`), 5);
@@ -301,11 +329,14 @@ export function traceDijkstra(g: Graph, s: number, target: number): Frame<GraphS
     }
     done.add(u);
     st.roles[u] = "active";
+    sync();
+    look(u, d);
     R.push(st, tr(`Pop ${N[u]} with the smallest tentative distance ${d}. This distance is now final.`, `Достаём ${N[u]} с наименьшим расстоянием ${d}. Оно окончательное.`, `ვიღებთ ${N[u]}-ს უმცირესი მანძილით ${d}. ის უკვე საბოლოოა.`), 8);
     for (const { v, w, e } of adj[u]) {
       if (done.has(v)) continue;
       const before = st.edgeRoles[e];
       st.edgeRoles[e] = "compare";
+      look(u, d, v, w);
       if (d + w < dist[v]) {
         const old = dist[v];
         dist[v] = d + w;
@@ -316,6 +347,8 @@ export function traceDijkstra(g: Graph, s: number, target: number): Frame<GraphS
         sync();
         st.roles[v] = "frontier";
         st.edgeRoles[e] = "pivot";
+        look(u, d, v, w);
+        st.vars!.splice(5, 1, ["dist[v]", `${showNum(old)} → ${dist[v]}`]);
         R.push(st, tr(`Relax ${N[u]}→${N[v]}: ${d} + ${w} = ${d + w} < ${showNum(old)}. Update dist[${N[v]}] = ${d + w}.`, `Релаксация ${N[u]}→${N[v]}: ${d} + ${w} = ${d + w} < ${showNum(old)}. dist[${N[v]}] = ${d + w}.`, `რელაქსაცია ${N[u]}→${N[v]}: ${d} + ${w} = ${d + w} < ${showNum(old)}. dist[${N[v]}] = ${d + w}.`), 13);
       } else {
         R.push(st, tr(`${N[u]}→${N[v]}: ${d} + ${w} = ${d + w} is not better than ${showNum(dist[v])}. No change.`, `${N[u]}→${N[v]}: ${d} + ${w} = ${d + w} не лучше ${showNum(dist[v])}. Без изменений.`, `${N[u]}→${N[v]}: ${d} + ${w} = ${d + w} არ სჯობს ${showNum(dist[v])}-ს. ცვლილება არ არის.`), 12);
@@ -333,6 +366,9 @@ export function traceDijkstra(g: Graph, s: number, target: number): Frame<GraphS
   for (let x: number | null = target; x !== null; x = prev[x]) nodes.unshift(x);
   nodes.forEach((x) => (st.roles[x] = "path"));
   st.total = dist[target];
+  sync();
+  st.table!.hi = nodes;
+  st.vars = [["target", N[target]], ["dist", showNum(dist[target])], ["route", nodes.map((x) => N[x]).join("→")], ["final", String(done.size)]];
   R.push(
     st,
     dist[target] === INF

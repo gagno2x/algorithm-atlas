@@ -1,6 +1,8 @@
 import type { AreaId, LearningPath, Project, Topic } from "../types";
 import { AREAS } from "./areas";
 import { FUNDAMENTALS } from "./fundamentals";
+import { FOUNDATIONS } from "./foundations";
+import { ALGORITHMS_2 } from "./algorithms2";
 import { OOP } from "./oop";
 import { DS } from "./ds";
 import { SORTING } from "./sorting";
@@ -13,7 +15,10 @@ import { PYTHON_LESSONS } from "./python";
 import { CS_LESSONS } from "./cs";
 import { BACKEND_LESSONS } from "./backend";
 import { PATHS } from "./paths";
-import { PROJECTS } from "./projects";
+import { PROJECTS as BASE_PROJECTS } from "./projects";
+import { LAB_PROJECTS } from "./projectsLab";
+
+const PROJECTS = [...BASE_PROJECTS, ...LAB_PROJECTS];
 
 export { AREAS, PATHS, PROJECTS };
 
@@ -30,6 +35,7 @@ const TECH_FULL: Topic[] = TECH.flatMap((t) => {
 const csNew = (id: string) => CS_LESSONS.find((t) => t.id === id)!;
 
 export const TOPICS: Topic[] = [
+  ...FOUNDATIONS,
   ...FUNDAMENTALS,
   ...PYTHON_LESSONS,
   ...OOP,
@@ -39,6 +45,7 @@ export const TOPICS: Topic[] = [
   ...SORTING,
   ...GRAPH_ALGOS,
   ...TECHNIQUES,
+  ...ALGORITHMS_2,
   ...ENGINEERING,
   csNew("data-representation"),
   ...BACKEND_LESSONS,

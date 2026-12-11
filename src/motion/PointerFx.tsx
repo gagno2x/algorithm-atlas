@@ -5,6 +5,8 @@ import { useReducedMotion } from "./hooks";
 const MAGNETIC = ".btn-launch, .btn-seed, .btn-orbit, .btn-run";
 /** Interactive glass catches a soft reflection where the pointer is. Static panels stay still. */
 const GLASS = "a.glass-stack, button.glass-stack";
+/** Cards with depth tilt a few degrees toward the pointer; their layers move at different depths. */
+const CARD = ".card-3d";
 
 /**
  * One delegated pointer listener for the whole site (DESIGN.md §9): no per-component handlers,
@@ -15,12 +17,22 @@ export function PointerFx() {
   useEffect(() => {
     if (reduced || typeof matchMedia === "undefined" || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     let mag: HTMLElement | null = null;
+    let card: HTMLElement | null = null;
     let raf = 0;
     let last: PointerEvent | null = null;
 
+    const flat = () => {
+      if (card) {
+        card.style.removeProperty("--tx");
+        card.style.removeProperty("--ty");
+        card.removeAttribute("data-tilt");
+      }
+      card = null;
+    };
     const release = () => {
       if (mag) mag.style.translate = "";
       mag = null;
+      flat();
     };
     const frame = () => {
       raf = 0;
@@ -35,6 +47,17 @@ export function PointerFx() {
         const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
         const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
         m.style.translate = `${(dx * 6).toFixed(2)}px ${(dy * 4).toFixed(2)}px`;
+      }
+      const c = target?.closest<HTMLElement>(CARD) ?? null;
+      if (c !== card) flat();
+      if (c) {
+        card = c;
+        const r = c.getBoundingClientRect();
+        const tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+        const ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+        c.style.setProperty("--tx", tx.toFixed(3));
+        c.style.setProperty("--ty", ty.toFixed(3));
+        c.setAttribute("data-tilt", "");
       }
       const g = target?.closest<HTMLElement>(GLASS);
       if (g) {

@@ -18,6 +18,7 @@ import { setPageContext } from "../tutor/bus";
 import { UI } from "../ui";
 import { UIX } from "../uiMore";
 import type { L, LearningPath, PathStage, Project } from "../types";
+import { ProjectCover } from "./ProjectCover";
 
 const LEVEL_TONE = { beginner: "#5EE6C1", intermediate: "#4F9DFF", advanced: "#C3A6FF", expert: "#F24E6E" } as const;
 
@@ -61,7 +62,7 @@ function PathCard({ p }: { p: LearningPath }) {
   const { covered: done, total } = pathStatus(p, prog);
   const m = pathMeta(p);
   return (
-    <a href={href("paths", p.id)} className="glass-stack group flex flex-col gap-4 rounded-[26px] p-6 hover:-translate-y-1 sm:p-8" style={{ "--accent": p.accent } as CSSProperties}>
+    <a href={href("paths", p.id)} className="glass-stack card-3d group flex flex-col gap-4 rounded-[26px] p-6 sm:p-8" style={{ "--accent": p.accent } as CSSProperties}>
       <span className="path-mini" aria-hidden>
         {p.stages.map((s, i) => {
           const ss = stageStatus(s, prog);
@@ -441,8 +442,9 @@ export function ProjectsList() {
       {shown.length ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {shown.map((p) => (
-            <a key={p.id} href={href("projects", p.id)} className="glass-stack group flex flex-col gap-3 rounded-[22px] p-5 hover:-translate-y-1" style={{ "--accent": LEVEL_TONE[p.level] } as CSSProperties}>
-              <span className="flex items-center justify-between gap-3">
+            <a key={p.id} href={href("projects", p.id)} className="glass-stack card-3d group flex flex-col gap-3 rounded-[22px] p-5" style={{ "--accent": LEVEL_TONE[p.level] } as CSSProperties}>
+              <ProjectCover id={p.id} className="c3-mid -mx-1 -mt-1" />
+              <span className="c3-near flex items-center justify-between gap-3">
                 <span className="t-small rounded-full px-2.5 py-0.5 font-semibold" style={{ color: LEVEL_TONE[p.level], background: `color-mix(in srgb, ${LEVEL_TONE[p.level]} 14%, transparent)` }}>
                   {u.levels[p.level]}
                 </span>
@@ -451,10 +453,11 @@ export function ProjectsList() {
                   {prog.projects[p.id] ? x.status2.built : x.status2.notBuilt}
                 </span>
               </span>
-              <span className="t-h3">{p.title[lang]}</span>
+              <span className="t-h3 c3-near">{p.title[lang]}</span>
               <span className="t-small text-mist">{p.goal[lang]}</span>
               <span className="t-small text-mist/90">
-                {x.stepsCount(p.steps.length)} · {x.basedOn(p.topics.filter((t) => TOPIC_BY_ID[t]).length)}
+                {x.stepsCount(p.steps.length)}
+                {p.hours ? ` · ${x.hours(p.hours)}` : ""} · {x.basedOn(p.topics.filter((t) => TOPIC_BY_ID[t]).length)}
               </span>
               <span className="mt-auto flex flex-wrap gap-1.5 pt-2">
                 {p.tech.slice(0, 4).map((t) => (
@@ -507,12 +510,33 @@ export function ProjectView({ project: p }: { project: Project }) {
         </span>
         <h1 className="t-h1">{p.title[lang]}</h1>
         <p className="t-small text-mist">
-          {x.stepsCount(p.steps.length)} · {built ? x.status2.built : x.status2.notBuilt}
+          {x.stepsCount(p.steps.length)}
+          {p.hours ? ` · ${x.hours(p.hours)}` : ""} · {built ? x.status2.built : x.status2.notBuilt}
         </p>
         <p className="t-body-l measure text-mist">
           <span className="font-semibold text-glacier">{u.goal}: </span>
           {p.goal[lang]}
         </p>
+        {(p.problem || p.result) && (
+          <div className="grid gap-3 md:grid-cols-2">
+            {p.problem && (
+              <div className="glass-stack rounded-[18px] p-4">
+                <p className="t-small mb-1.5 font-semibold text-[var(--accent)]">{x.problem}</p>
+                <p className="t-body text-glacier/90">
+                  <Rich text={p.problem[lang]} />
+                </p>
+              </div>
+            )}
+            {p.result && (
+              <div className="glass-stack rounded-[18px] p-4">
+                <p className="t-small mb-1.5 font-semibold text-[#5EE6C1]">{x.result}</p>
+                <p className="t-body text-glacier/90">
+                  <Rich text={p.result[lang]} />
+                </p>
+              </div>
+            )}
+          </div>
+        )}
         <div className="flex flex-wrap gap-1.5" aria-label={u.technologies}>
           {p.tech.map((t) => (
             <span key={t} className="code-font rounded-[8px] border border-glacier/12 px-2.5 py-1 text-[0.8rem] text-glacier/85">
@@ -552,15 +576,35 @@ export function ProjectView({ project: p }: { project: Project }) {
                 <Rich text={s.body[lang]} />
               </p>
               {s.code && <CodeBlock code={s.code} label={/^(CREATE|SELECT)/.test(s.code) ? "SQL" : "Python"} copyLabel={u.copy} copiedLabel={u.copied} plain={/^(CREATE|SELECT)/.test(s.code)} />}
+              {s.result && (
+                <p className="t-small flex items-start gap-2 rounded-[12px] border border-[#5EE6C1]/20 bg-[#5EE6C1]/[0.05] px-3 py-2 text-glacier/90">
+                  <Check size={14} strokeWidth={3} className="mt-[3px] shrink-0 text-[#5EE6C1]" aria-hidden />
+                  <span>
+                    <span className="font-semibold text-[#5EE6C1]">{x.stageResult}: </span>
+                    <Rich text={s.result[lang]} />
+                  </span>
+                </p>
+              )}
             </li>
           ))}
         </ol>
       </section>
+      {p.testing && p.testing.length > 0 && <ProjectSection title={x.testing} items={p.testing} />}
       <ProjectSection title={u.challenges} items={p.challenges} />
       <ProjectSection title={u.extensions} items={p.extensions} />
       <ProjectSection title={x.whatYouLearn} items={p.skills} />
       <section className="flex flex-col gap-2">
-        <h2 className="t-h3">{x.completion}</h2>
+        <h2 className="t-h3">{p.criteria?.length ? x.criteria : x.completion}</h2>
+        {p.criteria && p.criteria.length > 0 && (
+          <ul className="flex flex-col gap-2">
+            {p.criteria.map((c, i) => (
+              <li key={i} className="t-body flex items-start gap-2.5 text-glacier/90">
+                <span aria-hidden className="mt-[0.35em] grid size-4 shrink-0 place-items-center rounded-[5px] border border-[var(--accent)]/60" />
+                <Rich text={c[lang]} />
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="t-body measure text-glacier/85">{x.completionBody}</p>
       </section>
       <div className="flex flex-wrap items-center gap-3 border-t border-glacier/10 pt-8">

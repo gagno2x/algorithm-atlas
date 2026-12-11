@@ -66,6 +66,8 @@ export function Hub() {
 
       <Flow totalEx={totalEx} />
 
+      <Levels />
+
       <Recommendations />
 
       <section aria-labelledby="paths-h" className="flex flex-col gap-6">
@@ -92,6 +94,69 @@ export function Hub() {
         <KnowledgeMap />
       </section>
     </div>
+  );
+}
+
+/* ───────────────────────── Curriculum levels ───────────────────────── */
+
+const LEVELS: { areas: AreaId[]; color: string }[] = [
+  { areas: ["foundations"], color: "#9FB4FF" },
+  { areas: ["fundamentals", "oop"], color: "#5EE6C1" },
+  { areas: ["ds"], color: "#4F9DFF" },
+  { areas: ["algorithms"], color: "#F24E6E" },
+  { areas: ["engineering", "tech"], color: "#FFB23F" },
+];
+
+/**
+ * The curriculum as five levels, from no programming at all to engineering. Progress counts only
+ * lessons the learner finished or marked as known; nothing is assumed.
+ */
+function Levels() {
+  const { lang } = useI18n();
+  const h = UIH[lang];
+  const prog = useLearnProgress();
+  return (
+    <section aria-labelledby="levels-h" className="flex flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <h2 id="levels-h" className="t-h2">
+          {h.levelsTitle}
+        </h2>
+        <p className="t-body measure text-mist">{h.levelsSub}</p>
+      </div>
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {LEVELS.map((lv, i) => {
+          const topics = TOPICS.filter((t) => lv.areas.includes(t.area));
+          const done = topics.filter((t) => ["done", "known"].includes(lessonState(t, prog))).length;
+          const pct = topics.length ? Math.round((done / topics.length) * 100) : 0;
+          const first = lv.areas[0];
+          return (
+            <li key={first} className="glass-stack card-3d relative flex flex-col gap-3 rounded-[22px] p-5" style={{ "--accent": lv.color } as CSSProperties}>
+              <span className="c3-near flex items-baseline justify-between gap-2">
+                <span className="code-font text-[0.78rem] font-semibold text-[var(--accent)]">L{i + 1}</span>
+                <span className="t-small text-mist">{UI[lang].topicsCount(topics.length)}</span>
+              </span>
+              <a
+                href={`#area-${first}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  jumpToId(`area-${first}`, -96);
+                }}
+                className="t-body c3-near font-semibold text-glacier after:absolute after:inset-0 after:rounded-[22px] focus-visible:outline-none"
+              >
+                {h.levelNames[i]}
+              </a>
+              <span className="t-small text-mist">{h.levelBlurbs[i]}</span>
+              <span className="mt-auto flex flex-col gap-1.5 pt-1">
+                <span className="h-1.5 overflow-hidden rounded-full bg-glacier/10" aria-hidden>
+                  <span className="block h-full rounded-full bg-[var(--accent)] transition-[width] duration-500" style={{ width: `${pct}%` }} />
+                </span>
+                <span className="t-small text-mist">{h.levelDone(done, topics.length)}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 
@@ -295,7 +360,7 @@ function RecCard({ r }: { r: Recommendation }) {
   const h = UIH[lang];
   const { kicker, body, to, color } = describeRec(r, lang, h);
   return (
-    <a href={to} className="glass-stack group flex flex-col gap-3 rounded-[22px] p-5 transition-transform duration-200 hover:-translate-y-0.5" style={{ "--accent": color } as CSSProperties}>
+    <a href={to} className="glass-stack card-3d group flex flex-col gap-3 rounded-[22px] p-5" style={{ "--accent": color } as CSSProperties}>
       <span className="t-small font-semibold text-[var(--accent)]">{kicker}</span>
       <span className="t-body text-glacier">{body}</span>
       <ArrowRight size={18} className="mt-auto text-mist transition-transform group-hover:translate-x-1" aria-hidden />
@@ -333,7 +398,7 @@ function PathCards() {
         const projects = items.filter((it) => it.startsWith("project:")).length;
         const label = complete ? h.pathDone : covered > 0 || p.stages.some((s) => s.items.some((it) => prog.visits[it])) ? h.pathContinue : h.pathStart;
         return (
-          <a key={p.id} href={href("paths", p.id)} className="glass-stack group flex flex-col gap-3 rounded-[22px] p-5 transition-transform duration-200 hover:-translate-y-0.5" style={{ "--accent": p.accent } as CSSProperties}>
+          <a key={p.id} href={href("paths", p.id)} className="glass-stack card-3d group flex flex-col gap-3 rounded-[22px] p-5" style={{ "--accent": p.accent } as CSSProperties}>
             <span className="h-1 w-10 rounded-full bg-[var(--accent)]" aria-hidden />
             <span className="t-h3">{p.title[lang]}</span>
             <span className="t-small line-clamp-3 text-mist">{p.blurb[lang]}</span>
@@ -518,7 +583,7 @@ export function TopicCard({ t }: { t: Topic }) {
       href={href("learn", t.id)}
       whileHover={{ y: -2 }}
       transition={{ duration: 0.18 }}
-      className={cn("glass-stack group relative flex flex-col gap-2 rounded-[18px] p-4 pr-14", done && "ring-1 ring-[#5EE6C1]/30")}
+      className={cn("glass-stack card-3d group relative flex flex-col gap-2 rounded-[18px] p-4 pr-14", done && "ring-1 ring-[#5EE6C1]/30")}
       style={{ "--accent": accent } as CSSProperties}
     >
       <span className="t-body font-semibold text-glacier">{t.title[lang]}</span>

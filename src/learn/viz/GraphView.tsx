@@ -120,6 +120,32 @@ export function GraphAside({ s }: { s: GraphState }) {
           <p className="t-data text-[0.9rem] text-glacier">{s.order.length ? s.order.join(" → ") : "—"}</p>
         </div>
       )}
+      {s.table && (
+        <div className="overflow-x-auto rounded-[14px] border border-glacier/10 bg-ink/35">
+          <table className="t-data w-full border-collapse text-left text-[0.8rem]">
+            <thead>
+              <tr>
+                {s.table.head.map((h, k) => (
+                  <th key={k} scope="col" className="px-2.5 py-1.5 font-semibold text-mist">
+                    {h[lang]}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {s.table.rows.map((r, k) => (
+                <tr key={k} className={s.table!.hi?.includes(k) ? "bg-[#FFD27A]/[0.10] text-[#FFE3A8]" : "text-glacier/90"}>
+                  {r.map((c, j) => (
+                    <td key={j} className="border-t border-glacier/[0.07] px-2.5 py-1">
+                      {c}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       {s.total !== undefined && (
         <p className="t-small text-mist">
           {lang === "ru" ? "итог" : lang === "ka" ? "ჯამი" : "total"}: <span className="t-data text-[1.05rem] text-glacier">{showNum(s.total)}</span>

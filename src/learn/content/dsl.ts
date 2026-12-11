@@ -15,6 +15,10 @@ export const VIZ = (id: string, extra: Omit<Extract<Block, { kind: "viz" }>, "ki
 export const RUN = (code: string, caption?: L): Block => VIZ("run", { code: code.replace(/^\n/, "").replace(/\s+$/, ""), caption });
 /** Complexity table: [label, time, space?] */
 export const CX = (...rows: [L, string, string?][]): Block => ({ kind: "complexity", rows: rows.map(([label, time, space]) => ({ label, time, space })) });
+/** A table with any number of columns; strings are shown as-is (notation, code), L cells are translated. */
+export const TABLE = (head: L[], rows: (L | string)[][], caption?: L): Block => ({ kind: "table", head, rows, caption });
+/** End-of-lesson summary. */
+export const SUMMARY = (s: { remember: L[]; terms?: [L, L][]; mistakes?: L[]; lookup?: L[] }): Block => ({ kind: "summary", ...s });
 export const CMP = (head: [L, L, L], ...rows: [L, L, L][]): Block => ({ kind: "compare", head, rows });
 
 /** Common complexity labels. */

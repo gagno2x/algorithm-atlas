@@ -3,6 +3,7 @@ import { AlertTriangle, Lightbulb } from "lucide-react";
 import { useI18n } from "../i18n/I18n";
 import { CodeBlock } from "../ui/CodeBlock";
 import { Rich } from "./Rich";
+import { SummaryBlock, TableBlock } from "./LessonParts";
 import { UI } from "./ui";
 import type { Block } from "./types";
 
@@ -121,6 +122,10 @@ export function Lesson({ blocks }: { blocks: Block[] }) {
                 </table>
               </div>
             );
+          case "table":
+            return <TableBlock key={i} b={b} />;
+          case "summary":
+            return <SummaryBlock key={i} b={b} />;
         }
       })}
     </div>
