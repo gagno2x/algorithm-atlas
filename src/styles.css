@@ -1143,6 +1143,11 @@
 }
 .line-mask > span {
   display: inline-block;
+  /* The mask clips sideways too, so a word wider than the column (long Russian or Georgian words in the
+     display face) must wrap instead of being cut: hyphenate where the browser knows the language, else break. */
+  max-width: 100%;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .sr-only-focusable:not(:focus) {
