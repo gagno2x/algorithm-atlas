@@ -59,7 +59,7 @@ const FIRST: Classic[] = [
   {
     id: "euclid",
     year: -300,
-    accent: "#7C6CFF",
+    accent: "#5b9dff",
     problem: "simplify-fraction",
     name: tr("Euclid's algorithm", "Алгоритм Евклида", "ევკლიდეს ალგორითმი"),
     who: tr("Euclid of Alexandria", "Евклид Александрийский", "ევკლიდე ალექსანდრიელი"),
@@ -210,7 +210,7 @@ const FIRST: Classic[] = [
   {
     id: "hanoi",
     year: 1883,
-    accent: "#FF8FB1",
+    accent: "#ff9f6e",
     problem: "hanoi-moves",
     name: tr("Tower of Hanoi", "Ханойская башня", "ჰანოის კოშკი"),
     who: tr("Édouard Lucas", "Эдуард Люка", "ედუარ ლუკა"),
@@ -300,7 +300,7 @@ const FIRST: Classic[] = [
   {
     id: "bresenham",
     year: 1962,
-    accent: "#C3A6FF",
+    accent: "#a3e635",
     problem: "line-points",
     name: tr("Bresenham's line algorithm", "Алгоритм Брезенхэма", "ბრეზენჰემის ალგორითმი"),
     who: tr("Jack Elton Bresenham, IBM", "Джек Элтон Брезенхэм, IBM", "ჯეკ ელტონ ბრეზენჰემი, IBM"),
@@ -398,7 +398,7 @@ const FIRST: Classic[] = [
   {
     id: "kmp",
     year: 1970,
-    accent: "#7C6CFF",
+    accent: "#5b9dff",
     problem: "find-all",
     name: tr("Knuth–Morris–Pratt", "Кнут–Моррис–Пратт", "კნუტ–მორის–პრატი"),
     who: tr("Donald Knuth, James Morris, Vaughan Pratt", "Дональд Кнут, Джеймс Моррис, Воган Пратт", "დონალდ კნუტი, ჯეიმზ მორისი, ვოგან პრატი"),
@@ -492,7 +492,7 @@ const FIRST: Classic[] = [
   {
     id: "majority",
     year: 1981,
-    accent: "#FF8FB1",
+    accent: "#ff9f6e",
     problem: "majority-vote",
     name: tr("Boyer–Moore majority vote", "Голосование Бойера–Мура", "ბოიერ–მურის ხმის მიცემა"),
     who: tr("Robert S. Boyer & J Strother Moore", "Роберт Бойер и Джей Стротер Мур", "რობერტ ბოიერი და ჯეი სტროზერ მური"),

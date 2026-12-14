@@ -63,9 +63,9 @@ export function TreeView({ roots, roles = {}, edgeLabels = false, label }: { roo
         (p) =>
           p.parent && (
             <g key={`e-${p.n.id}`}>
-              <motion.line initial={false} animate={{ x1: p.parent.x, y1: p.parent.y, x2: p.x, y2: p.y }} transition={SPRING} stroke="rgb(238 243 255 / .22)" strokeWidth={1.6} />
+              <motion.line initial={false} animate={{ x1: p.parent.x, y1: p.parent.y, x2: p.x, y2: p.y }} transition={SPRING} stroke="rgb(237 237 239 / .22)" strokeWidth={1.6} />
               {edgeLabels && p.edge && (
-                <text x={(p.parent.x + p.x) / 2 + (p.x < p.parent.x ? -9 : 9)} y={(p.parent.y + p.y) / 2} textAnchor="middle" fontSize={11} className="t-data" fill="#C3A6FF">
+                <text x={(p.parent.x + p.x) / 2 + (p.x < p.parent.x ? -9 : 9)} y={(p.parent.y + p.y) / 2} textAnchor="middle" fontSize={11} className="t-data" fill="#a3e635">
                   {p.edge}
                 </text>
               )}
@@ -74,16 +74,16 @@ export function TreeView({ roots, roles = {}, edgeLabels = false, label }: { roo
       )}
       {placed.map((p) => {
         const role = roles[p.n.id];
-        const color = role ? ROLE_COLOR[role] : "rgb(238 243 255 / .5)";
+        const color = role ? ROLE_COLOR[role] : "rgb(237 237 239 / .5)";
         const leaf = !p.n.children || p.n.children.every((k) => !k);
         return (
           <motion.g key={p.n.id} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1, x: p.x, y: p.y }} transition={SPRING}>
-            <circle r={18} fill={leaf ? "#1a2347" : "#121a36"} stroke={color} strokeWidth={role ? 3 : 1.6} />
-            <text y={5} textAnchor="middle" fontSize={13} fontWeight={700} fill="#EEF3FF">
+            <circle r={18} fill={leaf ? "#2c2d2f" : "#141518"} stroke={color} strokeWidth={role ? 3 : 1.6} />
+            <text y={5} textAnchor="middle" fontSize={13} fontWeight={700} fill="#ededef">
               {p.n.label}
             </text>
             {p.n.sub && (
-              <text y={33} textAnchor="middle" fontSize={10.5} className="t-data" fill="#A7B3D1">
+              <text y={33} textAnchor="middle" fontSize={10.5} className="t-data" fill="#9a9ca3">
                 {p.n.sub}
               </text>
             )}

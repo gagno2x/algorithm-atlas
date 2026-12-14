@@ -100,7 +100,7 @@ export function TutorPanel() {
             className="glass-bench fixed right-4 bottom-4 z-50 flex h-12 items-center gap-2 rounded-full px-4 text-[0.9rem] font-semibold text-glacier shadow-[0_10px_30px_-10px_rgb(0_0_0/.6)] transition-transform hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
             aria-label={u.tutorTitle}
           >
-            <GraduationCap size={19} className="text-[#C3A6FF]" />
+            <GraduationCap size={19} className="text-[#a3e635]" />
             <span className="max-sm:hidden">{u.tutor}</span>
           </motion.button>
         )}
@@ -115,10 +115,10 @@ export function TutorPanel() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-2 bottom-2 z-50 flex max-h-[min(80svh,680px)] flex-col overflow-hidden rounded-[24px] border border-glacier/12 bg-[#0f1730]/95 shadow-[0_30px_80px_-20px_rgb(0_0_0/.7)] backdrop-blur-xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[420px]"
+            className="fixed inset-x-2 bottom-2 z-50 flex max-h-[min(80svh,680px)] flex-col overflow-hidden rounded-[24px] border border-glacier/12 bg-[#0b0c0e]/95 shadow-[0_30px_80px_-20px_rgb(0_0_0/.7)] backdrop-blur-xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[420px]"
           >
             <header className="flex items-start gap-3 border-b border-glacier/10 px-4 py-3">
-              <GraduationCap size={20} className="mt-0.5 shrink-0 text-[#C3A6FF]" />
+              <GraduationCap size={20} className="mt-0.5 shrink-0 text-[#a3e635]" />
               <div className="flex min-w-0 flex-1 flex-col">
                 <h2 className="t-body font-semibold">{u.tutorTitle}</h2>
                 <p className="t-small truncate text-mist">{u.tutorContext(ctx.exercise ? `${ctx.topic} · ${ctx.exercise.slice(0, 40)}…` : ctx.topic)}</p>
@@ -149,7 +149,7 @@ export function TutorPanel() {
                 </div>
               ) : (
                 messages.map((m, i) => (
-                  <div key={i} className={cn("t-small max-w-[92%] rounded-[16px] px-3.5 py-2.5 leading-relaxed", m.role === "user" ? "self-end bg-[#6A5CFF]/25 text-glacier" : "self-start border border-glacier/10 bg-glacier/[0.04] text-glacier/95")}>
+                  <div key={i} className={cn("t-small max-w-[92%] rounded-[16px] px-3.5 py-2.5 leading-relaxed", m.role === "user" ? "self-end bg-[#5b9dff]/25 text-glacier" : "self-start border border-glacier/10 bg-glacier/[0.04] text-glacier/95")}>
                     {m.role === "user" ? <p className="whitespace-pre-wrap">{m.content}</p> : <Answer text={m.content} />}
                   </div>
                 ))

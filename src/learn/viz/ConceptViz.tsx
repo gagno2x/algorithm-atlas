@@ -84,23 +84,23 @@ export function ClassViz({ classes, calls }: { classes: ClassDef[]; calls: { cls
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[520px]" role="img" aria-label="class hierarchy">
           <defs>
             <marker id="inh" viewBox="0 0 12 12" refX={11} refY={6} markerWidth={11} markerHeight={11} orient="auto">
-              <path d="M1 1 L11 6 L1 11 z" fill="#10182f" stroke="rgb(238 243 255 / .55)" />
+              <path d="M1 1 L11 6 L1 11 z" fill="#121316" stroke="rgb(237 237 239 / .55)" />
             </marker>
             <marker id="has" viewBox="0 0 12 12" refX={1} refY={6} markerWidth={11} markerHeight={11} orient="auto">
-              <path d="M1 6 L6 2 L11 6 L6 10 z" fill="#C3A6FF" />
+              <path d="M1 6 L6 2 L11 6 L6 10 z" fill="#a3e635" />
             </marker>
           </defs>
           {classes.map((c) =>
             c.base && pos[c.base] ? (
-              <line key={`i-${c.name}`} x1={pos[c.name].x + BW / 2} y1={pos[c.name].y} x2={pos[c.base].x + BW / 2} y2={pos[c.base].y + pos[c.base].h} stroke="rgb(238 243 255 / .45)" strokeWidth={1.6} markerEnd="url(#inh)" />
+              <line key={`i-${c.name}`} x1={pos[c.name].x + BW / 2} y1={pos[c.name].y} x2={pos[c.base].x + BW / 2} y2={pos[c.base].y + pos[c.base].h} stroke="rgb(237 237 239 / .45)" strokeWidth={1.6} markerEnd="url(#inh)" />
             ) : null,
           )}
           {classes.flatMap((c) =>
             Object.entries(c.has ?? {}).map(([attr, target]) =>
               pos[target] ? (
                 <g key={`h-${c.name}-${attr}`}>
-                  <line x1={pos[c.name].x + BW} y1={pos[c.name].y + 30} x2={pos[target].x} y2={pos[target].y + 30} stroke="#C3A6FF" strokeDasharray="5 4" strokeWidth={1.5} markerStart="url(#has)" />
-                  <text x={(pos[c.name].x + BW + pos[target].x) / 2} y={pos[c.name].y + 22} textAnchor="middle" fontSize={11} fill="#C3A6FF">
+                  <line x1={pos[c.name].x + BW} y1={pos[c.name].y + 30} x2={pos[target].x} y2={pos[target].y + 30} stroke="#a3e635" strokeDasharray="5 4" strokeWidth={1.5} markerStart="url(#has)" />
+                  <text x={(pos[c.name].x + BW + pos[target].x) / 2} y={pos[c.name].y + 22} textAnchor="middle" fontSize={11} fill="#a3e635">
                     {attr}
                   </text>
                 </g>
@@ -110,23 +110,23 @@ export function ClassViz({ classes, calls }: { classes: ClassDef[]; calls: { cls
           {classes.map((c) => {
             const p = pos[c.name];
             const role = s.roles[c.name];
-            const color = role ? ROLE_COLOR[role] : "rgb(238 243 255 / .3)";
+            const color = role ? ROLE_COLOR[role] : "rgb(237 237 239 / .3)";
             return (
               <motion.g key={c.name} animate={{ opacity: role === "muted" ? 0.55 : 1 }}>
-                <rect x={p.x} y={p.y} width={BW} height={p.h} rx={12} fill="#121a36" stroke={color} strokeWidth={role ? 2.5 : 1.3} />
-                <text x={p.x + BW / 2} y={p.y + 22} textAnchor="middle" fontSize={14} fontWeight={700} fill="#EEF3FF" fontStyle={c.abstract ? "italic" : undefined}>
+                <rect x={p.x} y={p.y} width={BW} height={p.h} rx={12} fill="#141518" stroke={color} strokeWidth={role ? 2.5 : 1.3} />
+                <text x={p.x + BW / 2} y={p.y + 22} textAnchor="middle" fontSize={14} fontWeight={700} fill="#ededef" fontStyle={c.abstract ? "italic" : undefined}>
                   {c.abstract ? `«abstract» ${c.name}` : c.name}
                 </text>
-                <line x1={p.x} x2={p.x + BW} y1={p.y + 32} y2={p.y + 32} stroke="rgb(238 243 255 / .14)" />
+                <line x1={p.x} x2={p.x + BW} y1={p.y + 32} y2={p.y + 32} stroke="rgb(237 237 239 / .14)" />
                 {c.attrs.map((a, i) => (
-                  <text key={a} x={p.x + 12} y={p.y + 49 + i * 17} fontSize={12} className="code-font" fill="#A7B3D1">
+                  <text key={a} x={p.x + 12} y={p.y + 49 + i * 17} fontSize={12} className="code-font" fill="#9a9ca3">
                     {a}
                   </text>
                 ))}
                 {c.methods.map((m, i) => {
                   const hit = s.method === m.name && role && role !== "muted";
                   return (
-                    <text key={m.name} x={p.x + 12} y={p.y + 49 + (c.attrs.length + i) * 17} fontSize={12} className="code-font" fill={hit ? color : "#EEF3FF"} fontStyle={m.abstract ? "italic" : undefined} fontWeight={hit ? 700 : 400}>
+                    <text key={m.name} x={p.x + 12} y={p.y + 49 + (c.attrs.length + i) * 17} fontSize={12} className="code-font" fill={hit ? color : "#ededef"} fontStyle={m.abstract ? "italic" : undefined} fontWeight={hit ? 700 : 400}>
                       {m.name}(){m.returns ? ` → ${m.returns}` : ""}
                     </text>
                   );
@@ -175,7 +175,7 @@ export function FlowViz({ flow }: { flow: FlowDef }) {
             {flow.steps.slice(0, s.active).map((x, i) => {
               const p = at(x.from);
               const q = at(x.to);
-              return <line key={i} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="rgb(238 243 255 / .12)" strokeWidth={2} />;
+              return <line key={i} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="rgb(237 237 239 / .12)" strokeWidth={2} />;
             })}
             <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--accent)" strokeWidth={2.5} strokeDasharray="6 6" />
             {flow.nodes.map((n) => {
@@ -183,12 +183,12 @@ export function FlowViz({ flow }: { flow: FlowDef }) {
               const on = n.id === st.from || n.id === st.to;
               return (
                 <g key={n.id}>
-                  <rect x={p.x - 66} y={p.y - 24} width={132} height={48} rx={14} fill="#121a36" stroke={on ? "var(--accent)" : visited.has(n.id) ? "rgb(238 243 255 / .35)" : "rgb(238 243 255 / .16)"} strokeWidth={on ? 2.4 : 1.3} />
-                  <text x={p.x} y={p.y + (n.sub ? -3 : 5)} textAnchor="middle" fontSize={13} fontWeight={700} fill="#EEF3FF">
+                  <rect x={p.x - 66} y={p.y - 24} width={132} height={48} rx={14} fill="#141518" stroke={on ? "var(--accent)" : visited.has(n.id) ? "rgb(237 237 239 / .35)" : "rgb(237 237 239 / .16)"} strokeWidth={on ? 2.4 : 1.3} />
+                  <text x={p.x} y={p.y + (n.sub ? -3 : 5)} textAnchor="middle" fontSize={13} fontWeight={700} fill="#ededef">
                     {n.label}
                   </text>
                   {n.sub && (
-                    <text x={p.x} y={p.y + 14} textAnchor="middle" fontSize={10.5} fill="#A7B3D1">
+                    <text x={p.x} y={p.y + 14} textAnchor="middle" fontSize={10.5} fill="#9a9ca3">
                       {n.sub[lang]}
                     </text>
                   )}
@@ -196,8 +196,8 @@ export function FlowViz({ flow }: { flow: FlowDef }) {
               );
             })}
             <motion.g key={s.active} initial={{ x: a.x, y: a.y, opacity: 0 }} animate={{ x: b.x, y: b.y, opacity: 1 }} transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}>
-              <rect x={-Math.min(300, 16 + Math.min(40, st.msg.length) * 7.2) / 2} y={-13} width={Math.min(300, 16 + Math.min(40, st.msg.length) * 7.2)} height={26} rx={9} fill="color-mix(in srgb, var(--accent) 30%, #0f1730)" stroke="var(--accent)" />
-              <text y={4.5} textAnchor="middle" fontSize={11.5} className="code-font" fill="#EEF3FF">
+              <rect x={-Math.min(300, 16 + Math.min(40, st.msg.length) * 7.2) / 2} y={-13} width={Math.min(300, 16 + Math.min(40, st.msg.length) * 7.2)} height={26} rx={9} fill="color-mix(in srgb, var(--accent) 30%, #0b0c0e)" stroke="var(--accent)" />
+              <text y={4.5} textAnchor="middle" fontSize={11.5} className="code-font" fill="#ededef">
                 {st.msg.length > 40 ? st.msg.slice(0, 39) + "…" : st.msg}
               </text>
             </motion.g>

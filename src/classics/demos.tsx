@@ -46,12 +46,12 @@ import {
   type SieveState,
 } from "./traces";
 
-const GLACIER = "#EEF3FF";
-const MIST = "#A7B3D1";
-const INK = "#0F1730";
+const GLACIER = "#ededef";
+const MIST = "#9a9ca3";
+const INK = "#0b0c0e";
 const GOOD = "#5EE6C1";
 const WARN = "#FFB23F";
-const BAD = "#F24E6E";
+const BAD = "#ff5a4e";
 const ACCENT = "var(--accent)";
 
 const W = {
@@ -92,7 +92,7 @@ function Stage({ children, className }: { children: ReactNode; className?: strin
 
 /* ===================================================================== Euclid */
 
-const STEP_HUES = ["#7C6CFF", "#4F9DFF", "#5EE6C1", "#FFB23F", "#FF8FB1", "#C3A6FF", "#F24E6E"];
+const STEP_HUES = ["#5b9dff", "#4F9DFF", "#5EE6C1", "#FFB23F", "#ff9f6e", "#a3e635", "#ff5a4e"];
 
 function EuclidView({ s }: { s: EuclidState }) {
   const reduced = useReducedMotion();
@@ -211,13 +211,13 @@ function SieveView({ s }: { s: SieveState }) {
               )}
               style={{
                 background:
-                  c === "prime" ? (isP ? WARN : "var(--accent)") : hot ? "rgb(242 78 110 / .28)" : c === "open" ? "rgb(238 243 255 / .06)" : "transparent",
+                  c === "prime" ? (isP ? WARN : "var(--accent)") : hot ? "rgb(255 90 78 / .28)" : c === "open" ? "rgb(237 237 239 / .06)" : "transparent",
                 boxShadow: isP ? `0 0 0 2px ${WARN}, 0 0 18px ${WARN}` : undefined,
               }}
             >
               {i}
               {c === "out" && i > 1 && (
-                <span aria-hidden className="absolute inset-x-1.5 top-1/2 h-px" style={{ background: hot ? BAD : "rgb(167 179 209 / .35)" }} />
+                <span aria-hidden className="absolute inset-x-1.5 top-1/2 h-px" style={{ background: hot ? BAD : "rgb(154 156 163 / .35)" }} />
               )}
             </div>
           );
@@ -454,8 +454,8 @@ function ShuffleView({ s }: { s: ShuffleState }) {
               <div
                 className="t-data flex h-20 w-12 items-center justify-center rounded-[10px] border text-lg font-bold sm:h-24 sm:w-14"
                 style={{
-                  background: fixed ? "rgb(94 230 193 / .14)" : "rgb(238 243 255 / .06)",
-                  borderColor: isI ? WARN : isJ ? BAD : fixed ? "rgb(94 230 193 / .6)" : "rgb(238 243 255 / .14)",
+                  background: fixed ? "rgb(94 230 193 / .14)" : "rgb(237 237 239 / .06)",
+                  borderColor: isI ? WARN : isJ ? BAD : fixed ? "rgb(94 230 193 / .6)" : "rgb(237 237 239 / .14)",
                   boxShadow: isI || isJ ? `0 0 16px ${isI ? WARN : BAD}55` : undefined,
                   color: fixed ? GOOD : GLACIER,
                 }}
@@ -607,8 +607,8 @@ export function FloydDemo() {
 
 /* ===================================================================== Boyer–Moore majority */
 
-const LETTER_HUE: Record<string, string> = { A: "#7C6CFF", B: "#FFB23F", C: "#4F9DFF", D: "#FF8FB1", E: "#5EE6C1" };
-const hueOf = (x: string) => LETTER_HUE[x] ?? "#C3A6FF";
+const LETTER_HUE: Record<string, string> = { A: "#5b9dff", B: "#FFB23F", C: "#4F9DFF", D: "#ff9f6e", E: "#5EE6C1" };
+const hueOf = (x: string) => LETTER_HUE[x] ?? "#a3e635";
 
 function MajorityView({ s }: { s: MajorityState }) {
   const t = useL();
@@ -636,7 +636,7 @@ function MajorityView({ s }: { s: MajorityState }) {
           <span className="t-small text-mist">{t(W.candidate)}</span>
           <div
             className="t-data flex size-16 items-center justify-center rounded-2xl text-2xl font-bold"
-            style={{ background: s.candidate ? hueOf(s.candidate) : "rgb(238 243 255 / .06)", color: INK }}
+            style={{ background: s.candidate ? hueOf(s.candidate) : "rgb(237 237 239 / .06)", color: INK }}
           >
             {s.candidate ?? "—"}
           </div>
@@ -806,7 +806,7 @@ function KmpView({ s }: { s: KmpState }) {
               key={k}
               className={cell}
               style={{
-                background: k === compareCol ? (s.result === "ne" || s.result === "fall" ? `${BAD}55` : `${GOOD}55`) : "rgb(238 243 255 / .06)",
+                background: k === compareCol ? (s.result === "ne" || s.result === "fall" ? `${BAD}55` : `${GOOD}55`) : "rgb(237 237 239 / .06)",
                 color: k < s.i && k !== compareCol ? MIST : GLACIER,
                 boxShadow: hit.has(k) ? `inset 0 -3px 0 ${GOOD}` : undefined,
               }}
@@ -824,9 +824,9 @@ function KmpView({ s }: { s: KmpState }) {
               key={k}
               className={cell}
               style={{
-                background: k === patIdx && s.result ? (s.result === "ne" || s.result === "fall" ? `${BAD}55` : `${GOOD}55`) : k < patIdx ? `${GOOD}22` : "rgb(124 108 255 / .18)",
+                background: k === patIdx && s.result ? (s.result === "ne" || s.result === "fall" ? `${BAD}55` : `${GOOD}55`) : k < patIdx ? `${GOOD}22` : "rgb(91 157 255 / .18)",
                 color: GLACIER,
-                border: "1px solid rgb(124 108 255 / .45)",
+                border: "1px solid rgb(91 157 255 / .45)",
               }}
             >
               {ch}

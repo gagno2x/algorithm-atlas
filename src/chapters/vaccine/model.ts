@@ -182,7 +182,7 @@ export function pipePath(a: Pt, b: Pt, orient: Orient) {
 }
 
 export const ACCENT = "#48E5D9";
-export const GLACIER = "#EEF3FF";
-export const MIST = "#A7B3D1";
-export const INK = "#0F1730";
-export const POM = "#F24E6E";
+export const GLACIER = "#ededef";
+export const MIST = "#9a9ca3";
+export const INK = "#0b0c0e";
+export const POM = "#ff5a4e";

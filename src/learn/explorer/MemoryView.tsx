@@ -12,7 +12,7 @@ import { seqOf, type CellKeys } from "./memoryKeys";
 const SPRING = { type: "spring", stiffness: 420, damping: 34 } as const;
 const HOT = "#F2C14E";
 const POINTER = "#5EE6C1";
-const NAME = "#C3A6FF";
+const NAME = "#a3e635";
 
 /** Integer variables with these names are drawn as markers under lists and strings. */
 const POINTER_NAMES = new Set([
@@ -70,7 +70,7 @@ export function MemoryView({ step, prev, keys }: { step: TraceStep; prev?: Trace
               <div
                 key={name}
                 className="code-font flex items-baseline gap-1.5 rounded-[10px] border px-2.5 py-1.5 text-[0.82rem] transition-colors duration-200"
-                style={{ borderColor: changed ? HOT : "rgb(238 243 255 / .1)", background: changed ? "rgb(242 193 78 / .12)" : "rgb(238 243 255 / .03)" }}
+                style={{ borderColor: changed ? HOT : "rgb(237 237 239 / .1)", background: changed ? "rgb(242 193 78 / .12)" : "rgb(237 237 239 / .03)" }}
               >
                 <span style={{ color: NAME }}>{name}</span>
                 <span className="text-mist">=</span>
@@ -162,7 +162,7 @@ function Cells({
                       animate={{
                         height: Math.max(3, (Math.abs(n as number) / max) * BAR_H),
                         bottom: hasNeg ? ((n as number) < 0 ? BAR_H - Math.max(3, (Math.abs(n as number) / max) * BAR_H) : BAR_H) : 0,
-                        backgroundColor: changed ? HOT : (n as number) < 0 ? "#F24E6E" : "#7C6CFF",
+                        backgroundColor: changed ? HOT : (n as number) < 0 ? "#ff5a4e" : "#5b9dff",
                       }}
                       transition={t}
                     />
@@ -171,9 +171,9 @@ function Cells({
                 <div
                   className="code-font flex h-9 w-[calc(100%-6px)] items-center justify-center rounded-[8px] border text-[0.8rem] transition-colors duration-200"
                   style={{
-                    borderColor: changed ? HOT : "rgb(238 243 255 / .14)",
-                    background: changed ? "rgb(242 193 78 / .14)" : "rgb(238 243 255 / .04)",
-                    color: "#EEF3FF",
+                    borderColor: changed ? HOT : "rgb(237 237 239 / .14)",
+                    background: changed ? "rgb(242 193 78 / .14)" : "rgb(237 237 239 / .04)",
+                    color: "#ededef",
                   }}
                   title={it.r}
                 >
@@ -192,7 +192,7 @@ function Cells({
                 <motion.span
                   key={p}
                   className="code-font absolute flex -translate-x-1/2 items-center gap-0.5 rounded-full px-1.5 text-[0.7rem] font-semibold"
-                  style={{ top: row * 22, color: "#0F1730", background: POINTER }}
+                  style={{ top: row * 22, color: "#0b0c0e", background: POINTER }}
                   initial={false}
                   animate={{ left: v * W + W / 2 }}
                   transition={t}
@@ -249,7 +249,7 @@ function GridRow({ r, row, cols, prev, reduced }: { r: number; row: Extract<Enc,
             key={c}
             className="code-font flex h-8 items-center justify-center rounded-[6px] border px-1 text-[0.76rem] text-glacier"
             initial={false}
-            animate={{ backgroundColor: changed ? "rgba(242,193,78,.2)" : "rgba(238,243,255,.04)", borderColor: changed ? HOT : "rgba(238,243,255,.12)", scale: changed && !reduced ? [1, 1.12, 1] : 1 }}
+            animate={{ backgroundColor: changed ? "rgba(242,193,78,.2)" : "rgba(237,237,239,.04)", borderColor: changed ? HOT : "rgba(237,237,239,.12)", scale: changed && !reduced ? [1, 1.12, 1] : 1 }}
             transition={{ duration: reduced ? 0 : 0.3 }}
           >
             {it ? it.r : ""}
@@ -277,9 +277,9 @@ function DictView({ e, before, reduced }: { e: Extract<Enc, { k: "dict" }>; befo
               animate={{ opacity: 1, scale: 1 }}
               exit={reduced ? undefined : { opacity: 0, scale: 0.8 }}
               className="code-font flex overflow-hidden rounded-[9px] border text-[0.78rem]"
-              style={{ borderColor: changed ? HOT : "rgb(238 243 255 / .14)" }}
+              style={{ borderColor: changed ? HOT : "rgb(237 237 239 / .14)" }}
             >
-              <span className="bg-glacier/8 px-2 py-1 text-[#C3A6FF]">{k}</span>
+              <span className="bg-glacier/8 px-2 py-1 text-[#a3e635]">{k}</span>
               <span className="px-2 py-1 text-glacier" style={{ background: changed ? "rgb(242 193 78 / .14)" : undefined }}>
                 {isNew ? "✚ " : ""}
                 {v.r}
@@ -306,7 +306,7 @@ function SetView({ e, before, reduced }: { e: Extract<Enc, { k: "set" }>; before
             animate={{ opacity: 1, scale: 1 }}
             exit={reduced ? undefined : { opacity: 0, scale: 0.6 }}
             className="code-font rounded-full border px-2.5 py-1 text-[0.78rem] text-glacier"
-            style={{ borderColor: prev && !prev.has(x) ? HOT : "rgb(238 243 255 / .16)", background: prev && !prev.has(x) ? "rgb(242 193 78 / .14)" : "rgb(238 243 255 / .04)" }}
+            style={{ borderColor: prev && !prev.has(x) ? HOT : "rgb(237 237 239 / .16)", background: prev && !prev.has(x) ? "rgb(242 193 78 / .14)" : "rgb(237 237 239 / .04)" }}
           >
             {x}
           </motion.span>
@@ -324,7 +324,7 @@ function PlainVars({ step, prev }: { step: TraceStep; prev?: TraceStep }) {
       {entries.map(([k, v]) => {
         const changed = prev && prev.func === step.func && prev.vars[k] !== v;
         return (
-          <div key={k} className="code-font flex gap-2 rounded-[9px] border px-2.5 py-1.5 text-[0.82rem]" style={{ borderColor: changed ? HOT : "rgb(238 243 255 / .1)", background: changed ? "rgb(242 193 78 / .1)" : "rgb(238 243 255 / .03)" }}>
+          <div key={k} className="code-font flex gap-2 rounded-[9px] border px-2.5 py-1.5 text-[0.82rem]" style={{ borderColor: changed ? HOT : "rgb(237 237 239 / .1)", background: changed ? "rgb(242 193 78 / .1)" : "rgb(237 237 239 / .03)" }}>
             <span style={{ color: NAME }}>{k}</span>
             <span className="text-mist">=</span>
             <span className="break-all text-glacier">{v}</span>

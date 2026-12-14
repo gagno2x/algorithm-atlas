@@ -158,7 +158,7 @@ export function ExplorePage() {
               ))}
               {st.classes.map((c) => (
                 <div key={c.name} className="flex flex-col gap-1">
-                  <span className="code-font flex items-center gap-2 text-[0.85rem] text-[#C3A6FF]">
+                  <span className="code-font flex items-center gap-2 text-[0.85rem] text-[#a3e635]">
                     <Box size={14} /> class {c.name}
                     {c.bases.length ? `(${c.bases.join(", ")})` : ""}
                   </span>

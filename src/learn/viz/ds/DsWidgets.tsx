@@ -52,8 +52,8 @@ function Op({ children, onClick, tone = "bead" }: { children: ReactNode; onClick
 }
 
 const num = (s: string, d = 0) => (Number.isFinite(parseInt(s, 10)) ? Math.max(-999, Math.min(999, parseInt(s, 10))) : d);
-const roleBg = (r?: Role) => (r ? `color-mix(in srgb, ${ROLE_COLOR[r]} 22%, transparent)` : "rgb(238 243 255 / .04)");
-const roleBd = (r?: Role) => (r ? ROLE_COLOR[r] : "rgb(238 243 255 / .16)");
+const roleBg = (r?: Role) => (r ? `color-mix(in srgb, ${ROLE_COLOR[r]} 22%, transparent)` : "rgb(237 237 239 / .04)");
+const roleBd = (r?: Role) => (r ? ROLE_COLOR[r] : "rgb(237 237 239 / .16)");
 
 function Cell({ v, role, dashed, sub }: { v: ReactNode; role?: Role; dashed?: boolean; sub?: string }) {
   return (
@@ -499,7 +499,7 @@ export function GraphRepViz() {
                   <tr key={n}>
                     <td className="pr-2 text-mist">{n}</td>
                     {names.map((_, j) => (
-                      <td key={j} className="w-7 text-center" style={{ color: has(i, j) ? "#5EE6C1" : "rgb(167 179 209 / .45)" }}>
+                      <td key={j} className="w-7 text-center" style={{ color: has(i, j) ? "#5EE6C1" : "rgb(154 156 163 / .45)" }}>
                         {has(i, j) ? 1 : 0}
                       </td>
                     ))}

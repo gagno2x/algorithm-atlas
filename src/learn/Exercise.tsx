@@ -18,7 +18,7 @@ import { openTutor } from "./tutor/bus";
 
 const CodeEditor = lazy(() => import("../tracks/python/CodeEditor"));
 
-const LEVEL_TONE = { beginner: "#5EE6C1", intermediate: "#4F9DFF", advanced: "#C3A6FF", expert: "#F24E6E" } as const;
+const LEVEL_TONE = { beginner: "#5EE6C1", intermediate: "#4F9DFF", advanced: "#a3e635", expert: "#ff5a4e" } as const;
 
 /** One exercise card: task, interaction, hints, solution, points. */
 /** `index` numbers the card inside a lesson; the daily challenge shows it without a number. */
@@ -520,7 +520,7 @@ function CodeBody({ ex, onCorrect, onWrong }: Omit<BodyProps<CodeExercise>, "don
         {res?.kind === "done" && !res.error && (
           <span className="t-small flex gap-1" aria-label={u.testsPassed(res.tests.filter((t) => t.pass).length, res.tests.length)}>
             {res.tests.map((t, i) => (
-              <span key={i} className="h-2 w-5 rounded-full" style={{ background: t.pass ? "#5EE6C1" : "#F24E6E" }} />
+              <span key={i} className="h-2 w-5 rounded-full" style={{ background: t.pass ? "#5EE6C1" : "#ff5a4e" }} />
             ))}
           </span>
         )}

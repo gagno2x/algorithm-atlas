@@ -25,11 +25,11 @@ export type Role = "active" | "compare" | "swap" | "done" | "found" | "muted" | 
 export const ROLE_COLOR: Record<Role, string> = {
   active: "var(--accent)",
   compare: "#FFB23F",
-  swap: "#F24E6E",
+  swap: "#ff5a4e",
   done: "#5EE6C1",
   found: "#5EE6C1",
-  muted: "rgb(167 179 209 / .28)",
-  pivot: "#C3A6FF",
+  muted: "rgb(154 156 163 / .28)",
+  pivot: "#a3e635",
   path: "#5EE6C1",
   frontier: "#4F9DFF",
 };

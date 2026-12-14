@@ -17,11 +17,11 @@ import { arrowPath, fitToBox, loopPath, openPath, type Pt } from "./layout";
 import { SCENARIOS, buildScenario, cycleArcs, edgeKey } from "./model";
 import { svgId, useBoxSize, useLabMode, usePauseWhenHidden, useStoryPlayback, type Mode } from "./kit";
 
-const ACCENT = "#FF8FB1";
-const GLACIER = "#EEF3FF";
-const MIST = "#A7B3D1";
-const POM = "#F24E6E";
-const PATIENT_FILL = "#121B36";
+const ACCENT = "#ff9f6e";
+const GLACIER = "#ededef";
+const MIST = "#9a9ca3";
+const POM = "#ff5a4e";
+const PATIENT_FILL = "#212224";
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
@@ -686,7 +686,7 @@ function PairNode({
         {look.badge > 0 && (
           <g transform={`translate(${r * 0.78} ${-r * 0.78})`}>
             <circle r={8.5} fill={GLACIER} />
-            <text dy="0.36em" textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#0F1730" aria-hidden>
+            <text dy="0.36em" textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#0b0c0e" aria-hidden>
               {look.badge}
             </text>
           </g>

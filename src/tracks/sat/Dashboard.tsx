@@ -140,7 +140,7 @@ function MasteryMap({
                     cy={150}
                     r={R[i]}
                     fill="none"
-                    stroke="#EEF3FF"
+                    stroke="#ededef"
                     strokeOpacity={0.07}
                     strokeWidth={SW}
                   />

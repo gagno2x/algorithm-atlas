@@ -8,8 +8,8 @@ import type { Figure as FigureData } from "./types";
 
 type Of<K extends FigureData["kind"]> = Extract<FigureData, { kind: K }>;
 
-const GLACIER = "#EEF3FF";
-const MIST = "#A7B3D1";
+const GLACIER = "#ededef";
+const MIST = "#9a9ca3";
 
 /** A data-built figure: graph, scatterplot, triangle, circle, dot plot or two-way table. */
 export function Figure({ fig, lang, label }: { fig: FigureData; lang: Lang; label: string }) {
@@ -166,7 +166,7 @@ function Plot({
             style={{ transformOrigin: `${x(px)}px ${y(py)}px` }}
             {...pop(reduced, i, 0.7)}
           >
-            <circle cx={x(px)} cy={y(py)} r={5} fill="#0F1730" stroke={GLACIER} strokeWidth={2} />
+            <circle cx={x(px)} cy={y(py)} r={5} fill="#0b0c0e" stroke={GLACIER} strokeWidth={2} />
             <text x={x(px) + 9} y={y(py) + (below ? 17 : -9)} className="sat-label">
               ({px}, {py})
             </text>

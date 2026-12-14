@@ -75,8 +75,8 @@ export function HoldSvg({
           <stop offset="1" stopColor={COLORS.glacier} stopOpacity="0.02" />
         </linearGradient>
         <linearGradient id="cargo-floor" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#25305A" />
-          <stop offset="1" stopColor="#151D36" />
+          <stop offset="0" stopColor="#3a3b3d" />
+          <stop offset="1" stopColor="#232426" />
         </linearGradient>
       </defs>
 
@@ -84,8 +84,8 @@ export function HoldSvg({
       <path d={pad} fill={COLORS.glacier} fillOpacity={0.025} stroke={COLORS.glacier} strokeOpacity={0.1} strokeDasharray="3 5" />
 
       {/* Floor plate */}
-      <motion.path initial={false} animate={{ d: floorFront }} transition={t} fill="#0C1226" />
-      <motion.path initial={false} animate={{ d: floorSide }} transition={t} fill="#0A0F20" />
+      <motion.path initial={false} animate={{ d: floorFront }} transition={t} fill="#17181a" />
+      <motion.path initial={false} animate={{ d: floorSide }} transition={t} fill="#0a0b0d" />
       <motion.path initial={false} animate={{ d: floorTop }} transition={t} fill="url(#cargo-floor)" stroke={COLORS.glacier} strokeOpacity={0.08} />
       {ticks.map((k, i) => (
         <line
@@ -211,7 +211,7 @@ function SvgCrate({
       {/* Ground shadow stays on the floor while the crate flies */}
       <motion.polygon
         points={pts(shadow)}
-        fill="#05070F"
+        fill="#060607"
         initial={false}
         animate={{ x: gx, y: gy, opacity: c.focus ? 0.18 : 0.32 }}
         transition={reduced ? { duration: 0 } : { duration: DUR.cinematic * 0.8, ease: EASE.out }}

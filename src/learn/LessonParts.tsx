@@ -98,7 +98,7 @@ export function SummaryBlock({ b }: { b: Extract<Block, { kind: "summary" }> }) 
       )}
       <div className="grid gap-6 md:grid-cols-2">
         {b.mistakes && b.mistakes.length > 0 && <Group icon={<CircleAlert size={16} aria-hidden />} title={t.mistakes} items={b.mistakes} tone="#FFB23F" />}
-        {b.lookup && b.lookup.length > 0 && <Group icon={<Search size={16} aria-hidden />} title={t.lookup} items={b.lookup} tone="#A7B3D1" />}
+        {b.lookup && b.lookup.length > 0 && <Group icon={<Search size={16} aria-hidden />} title={t.lookup} items={b.lookup} tone="#9a9ca3" />}
       </div>
     </section>
   );

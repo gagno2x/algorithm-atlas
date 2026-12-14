@@ -20,7 +20,7 @@ export function ArrayView({ s }: { s: ArrayState }) {
         <div className="flex items-end" style={{ height: 150 }}>
           {s.a.map((v, i) => {
             const role: Role | undefined = s.roles[i];
-            const color = role ? ROLE_COLOR[role] : "rgb(238 243 255 / .32)";
+            const color = role ? ROLE_COLOR[role] : "rgb(237 237 239 / .32)";
             return (
               <div key={i} className="flex flex-col items-center justify-end" style={{ width: CELL, height: "100%", opacity: inRange(i) ? 1 : 0.28 }}>
                 <span className="t-data mb-1 text-[0.78rem] text-glacier">{v}</span>
@@ -68,8 +68,8 @@ export function ArrayView({ s }: { s: ArrayState }) {
                     <motion.span
                       className="t-data grid h-9 min-w-9 place-items-center rounded-[10px] border px-1.5 text-[0.85rem]"
                       animate={{
-                        borderColor: role ? ROLE_COLOR[role] : "rgb(238 243 255 / .14)",
-                        backgroundColor: role ? `color-mix(in srgb, ${ROLE_COLOR[role]} 18%, transparent)` : "rgb(238 243 255 / .04)",
+                        borderColor: role ? ROLE_COLOR[role] : "rgb(237 237 239 / .14)",
+                        backgroundColor: role ? `color-mix(in srgb, ${ROLE_COLOR[role]} 18%, transparent)` : "rgb(237 237 239 / .04)",
                       }}
                       transition={{ duration: 0.2 }}
                     >
@@ -142,16 +142,16 @@ export function HeapTree({ a, size, roles }: { a: number[]; size: number; roles:
         .map((k) => {
           const p = pos(Math.floor((k - 1) / 2));
           const c = pos(k);
-          return <line key={`e${k}`} x1={p.x} y1={p.y} x2={c.x} y2={c.y} stroke="rgb(238 243 255 / .18)" strokeWidth={1.5} />;
+          return <line key={`e${k}`} x1={p.x} y1={p.y} x2={c.x} y2={c.y} stroke="rgb(237 237 239 / .18)" strokeWidth={1.5} />;
         })}
       {Array.from({ length: size }, (_, k) => {
         const { x, y } = pos(k);
         const role = roles[k];
-        const color = role ? ROLE_COLOR[role] : "rgb(238 243 255 / .5)";
+        const color = role ? ROLE_COLOR[role] : "rgb(237 237 239 / .5)";
         return (
           <g key={k}>
-            <circle cx={x} cy={y} r={17} fill="#141d3a" stroke={color} strokeWidth={2} />
-            <text x={x} y={y + 4.5} textAnchor="middle" className="t-data" fontSize={12.5} fill="#EEF3FF">
+            <circle cx={x} cy={y} r={17} fill="#242527" stroke={color} strokeWidth={2} />
+            <text x={x} y={y + 4.5} textAnchor="middle" className="t-data" fontSize={12.5} fill="#ededef">
               {a[k]}
             </text>
           </g>

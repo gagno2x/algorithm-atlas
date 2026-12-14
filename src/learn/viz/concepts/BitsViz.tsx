@@ -44,10 +44,10 @@ export function BitsViz() {
                 className="code-font grid aspect-[3/4] w-full place-items-center rounded-[12px] border text-[1.1rem] font-bold sm:text-[1.5rem]"
                 animate={{
                   rotateX: reduce ? 0 : b ? 0 : 180,
-                  backgroundColor: b ? "rgba(159,180,255,0.22)" : "rgba(15,23,48,0.6)",
-                  borderColor: b ? "rgba(159,180,255,0.75)" : "rgba(238,243,255,0.12)",
-                  color: b ? "#EEF3FF" : "#6B7699",
-                  boxShadow: b ? "0 10px 24px -12px rgba(159,180,255,0.8), inset 0 1px 0 rgba(255,255,255,0.2)" : "inset 0 1px 0 rgba(255,255,255,0.04)",
+                  backgroundColor: b ? "rgba(161,161,170,0.22)" : "rgba(11,12,14,0.6)",
+                  borderColor: b ? "rgba(161,161,170,0.75)" : "rgba(237,237,239,0.12)",
+                  color: b ? "#ededef" : "#6B7699",
+                  boxShadow: b ? "0 10px 24px -12px rgba(161,161,170,0.8), inset 0 1px 0 rgba(255,255,255,0.2)" : "inset 0 1px 0 rgba(255,255,255,0.04)",
                 }}
                 transition={{ duration: reduce ? 0 : 0.35 }}
                 style={{ transformStyle: "preserve-3d" }}

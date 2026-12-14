@@ -54,9 +54,9 @@ export default function HoldScene({
       <CameraRig view={view} />
       <ambientLight intensity={0.55} />
       <directionalLight position={[4, 10, 7]} intensity={1.5} color={COLORS.glacier} />
-      <directionalLight position={[-6, 4, -3]} intensity={0.35} color="#6A5CFF" />
+      <directionalLight position={[-6, 4, -3]} intensity={0.35} color="#5b9dff" />
       <Environment resolution={128} frames={1}>
-        <Lightformer form="rect" intensity={2} color="#6A5CFF" position={[-6, 3, -4]} scale={[8, 4, 1]} />
+        <Lightformer form="rect" intensity={2} color="#5b9dff" position={[-6, 3, -4]} scale={[8, 4, 1]} />
         <Lightformer form="ring" intensity={1.2} color={COLORS.accent} position={[6, 4, -5]} scale={3} />
         <Lightformer
           form="rect"
@@ -153,12 +153,12 @@ function Hold({ cap, reduced }: { cap: number; reduced: boolean }) {
       {/* Staging pad: a faint glass plate in front of the hold */}
       <mesh position={[(PAD_X0 + PAD_LEN) / 2, -0.02, PAD_Z]}>
         <boxGeometry args={[PAD_LEN - PAD_X0 + 0.7, 0.04, CRATE_D + 0.6]} />
-        <meshStandardMaterial color="#202B4D" transparent opacity={0.55} metalness={0.3} roughness={0.6} />
+        <meshStandardMaterial color="#333436" transparent opacity={0.55} metalness={0.3} roughness={0.6} />
       </mesh>
       {/* Metal floor plate */}
       <mesh ref={floor} position-y={-0.06}>
         <boxGeometry args={[1, 0.12, FLOOR_D]} />
-        <meshStandardMaterial color="#1A2441" metalness={0.75} roughness={0.38} envMapIntensity={0.9} />
+        <meshStandardMaterial color="#2a2b2d" metalness={0.75} roughness={0.38} envMapIntensity={0.9} />
       </mesh>
       {/* Floor rails */}
       {[-0.45, 0.45].map((z) => (
@@ -178,7 +178,7 @@ function Hold({ cap, reduced }: { cap: number; reduced: boolean }) {
       <mesh ref={skin} visible={false} position-y={FUSE_Y} rotation={[0, 0, Math.PI / 2]} renderOrder={2}>
         <cylinderGeometry args={[FUSE_R, FUSE_R, 1, 48, 1, true, Math.PI / 2, Math.PI * 0.62]} />
         <meshPhysicalMaterial
-          color="#CFE0FF"
+          color="#d4d4d8"
           transparent
           opacity={0.1}
           roughness={0.12}
@@ -309,7 +309,7 @@ function Crate({ c, reduced, onPick }: { c: CrateView; reduced: boolean; onPick?
     <group ref={group}>
       <mesh ref={shadow} rotation-x={-Math.PI / 2}>
         <planeGeometry args={[len + 0.22, CRATE_D + 0.22]} />
-        <meshBasicMaterial color="#05070F" transparent opacity={0.3} depthWrite={false} />
+        <meshBasicMaterial color="#060607" transparent opacity={0.3} depthWrite={false} />
       </mesh>
       <RoundedBox
         args={[len, CRATE_H, CRATE_D]}

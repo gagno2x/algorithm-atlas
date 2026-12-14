@@ -219,7 +219,7 @@ function Sparkline({ values, current, label }: { values: number[]; current: numb
   return (
     <div className="flex items-center gap-3">
       <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden className="shrink-0">
-        <polyline points={all} fill="none" stroke="#EEF3FF" strokeOpacity={0.18} strokeWidth={1.5} strokeLinejoin="round" />
+        <polyline points={all} fill="none" stroke="#ededef" strokeOpacity={0.18} strokeWidth={1.5} strokeLinejoin="round" />
         {current >= 0 && (
           <>
             <polyline points={done} fill="none" stroke="var(--accent)" strokeWidth={1.75} strokeLinejoin="round" />

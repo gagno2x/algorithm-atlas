@@ -125,7 +125,7 @@ function TestRow({ t, i, fn, tx, open, onToggle }: { t: TestOutcome; i: number; 
             <>
               <dt className="t-small text-pom">{tx.raised}</dt>
               <dd className="min-w-0">
-                <code className="break-all !text-[#ff9bae]">{err.message}</code>
+                <code className="break-all !text-[#ffb38a]">{err.message}</code>
                 {err.line && <span className="t-small ml-2 text-mist">{tx.errorAt(err.line)}</span>}
               </dd>
             </>
@@ -133,7 +133,7 @@ function TestRow({ t, i, fn, tx, open, onToggle }: { t: TestOutcome; i: number; 
             <>
               <dt className="t-small text-mist">{tx.got}</dt>
               <dd className="min-w-0">
-                <code className={cn("break-all", !t.pass && "!text-[#ff9bae]")}>{t.actual}</code>
+                <code className={cn("break-all", !t.pass && "!text-[#ffb38a]")}>{t.actual}</code>
               </dd>
             </>
           )}
@@ -148,7 +148,7 @@ export function ErrorNote({ title, message, detail, tx }: { title: string; messa
   return (
     <div className="glass-note glass-sheen flex flex-col gap-2 px-5 py-4" style={{ borderLeftColor: "var(--color-pom)" }}>
       <p className="t-small text-glacier">{title}</p>
-      {message && <code className="block break-words !bg-transparent !p-0 text-[0.85rem] !text-[#ff9bae]">{message}</code>}
+      {message && <code className="block break-words !bg-transparent !p-0 text-[0.85rem] !text-[#ffb38a]">{message}</code>}
       {detail && (
         <details className="mt-1">
           <summary className="t-small cursor-pointer text-mist">{tx.fullTraceback}</summary>
@@ -170,7 +170,7 @@ export function Console({ stdout, stderr, tx }: { stdout: string; stderr: string
         ) : (
           <pre className="py-console">
             {stdout && <span className="text-glacier">{stdout}</span>}
-            {stderr && <span className="text-[#ff9bae]">{stderr}</span>}
+            {stderr && <span className="text-[#ffb38a]">{stderr}</span>}
           </pre>
         )}
       </div>

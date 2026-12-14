@@ -99,7 +99,7 @@ export function KnowledgeMap() {
             const a = AREAS.find((x) => x.id === l.id)!;
             return (
               <div key={l.id} className="absolute inset-x-0 border-b border-glacier/[0.06]" style={{ top: l.y, height: l.h }}>
-                <span className="t-small sticky left-0 z-10 flex h-full w-[136px] items-start bg-gradient-to-r from-[#10182f] via-[#10182f]/95 to-transparent px-4 pt-6 font-semibold" style={{ color: a.accent }}>
+                <span className="t-small sticky left-0 z-10 flex h-full w-[136px] items-start bg-gradient-to-r from-[#121316] via-[#121316]/95 to-transparent px-4 pt-6 font-semibold" style={{ color: a.accent }}>
                   {a.title[lang]}
                 </span>
               </div>
@@ -120,7 +120,7 @@ export function KnowledgeMap() {
                   key={`${from}-${to}`}
                   d={x2 > x1 ? `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}` : vertical(a, b)}
                   fill="none"
-                  stroke={on ? (to === focus ? "#FFB23F" : "#5EE6C1") : "rgb(238 243 255 / .08)"}
+                  stroke={on ? (to === focus ? "#FFB23F" : "#5EE6C1") : "rgb(237 237 239 / .08)"}
                   strokeWidth={on ? 2 : 1.2}
                   style={{ transition: "stroke 200ms" }}
                 />
@@ -152,9 +152,9 @@ export function KnowledgeMap() {
                     width: NW,
                     height: NH,
                     "--accent": a.accent,
-                    borderColor: role === "sel" ? a.accent : role === "need" ? "#FFB23F" : role === "open" ? "#5EE6C1" : "rgb(238 243 255 / .12)",
-                    background: role === "sel" ? `color-mix(in srgb, ${a.accent} 22%, #121a36)` : "#121a36",
-                    color: "#EEF3FF",
+                    borderColor: role === "sel" ? a.accent : role === "need" ? "#FFB23F" : role === "open" ? "#5EE6C1" : "rgb(237 237 239 / .12)",
+                    background: role === "sel" ? `color-mix(in srgb, ${a.accent} 22%, #141518)` : "#141518",
+                    color: "#ededef",
                   } as CSSProperties
                 }
               >

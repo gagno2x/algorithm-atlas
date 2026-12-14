@@ -14,7 +14,7 @@ import { UIP } from "../uiPractice";
 
 const LEVELS: Level[] = ["beginner", "intermediate", "advanced", "expert"];
 const TYPES: ExType[] = ["choice", "predict", "fill", "order", "bug", "code"];
-const LEVEL_TONE = { beginner: "#5EE6C1", intermediate: "#4F9DFF", advanced: "#C3A6FF", expert: "#F24E6E" } as const;
+const LEVEL_TONE = { beginner: "#5EE6C1", intermediate: "#4F9DFF", advanced: "#a3e635", expert: "#ff5a4e" } as const;
 
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -61,7 +61,7 @@ export function PracticePage({ item }: { item?: string }) {
     setOnlyNew(false);
     setSeed(null);
   };
-  const accent = scope.kind === "path" ? PATH_BY_ID[scope.id].accent : "#6A5CFF";
+  const accent = scope.kind === "path" ? PATH_BY_ID[scope.id].accent : "#5b9dff";
   const isSolved = shown ? !!prog.solved[shown.ex.id] : false;
 
   return (
@@ -76,7 +76,7 @@ export function PracticePage({ item }: { item?: string }) {
         <div className="practice-row">
           <span className="stage-label">{p.from}</span>
           <div className="flex flex-wrap gap-2">
-            <a href={href("practice")} aria-current={scope.kind === "all" ? "true" : undefined} className="level-chip" style={{ "--accent": "#EEF3FF" } as CSSProperties}>
+            <a href={href("practice")} aria-current={scope.kind === "all" ? "true" : undefined} className="level-chip" style={{ "--accent": "#ededef" } as CSSProperties}>
               {p.everything}
             </a>
             {PATHS.map((path) => (
@@ -113,7 +113,7 @@ export function PracticePage({ item }: { item?: string }) {
         <div className="practice-row">
           <span className="stage-label">{p.level}</span>
           <div role="group" aria-label={p.level} className="flex flex-wrap gap-2">
-            <button type="button" className="level-chip" aria-pressed={!levels.length} onClick={() => setLevels([])} style={{ "--accent": "#EEF3FF" } as CSSProperties}>
+            <button type="button" className="level-chip" aria-pressed={!levels.length} onClick={() => setLevels([])} style={{ "--accent": "#ededef" } as CSSProperties}>
               {p.anyLevel}
             </button>
             {LEVELS.map((l) => (
@@ -127,11 +127,11 @@ export function PracticePage({ item }: { item?: string }) {
         <div className="practice-row">
           <span className="stage-label">{p.kind}</span>
           <div role="group" aria-label={p.kind} className="flex flex-wrap gap-2">
-            <button type="button" className="level-chip" aria-pressed={!types.length} onClick={() => setTypes([])} style={{ "--accent": "#EEF3FF" } as CSSProperties}>
+            <button type="button" className="level-chip" aria-pressed={!types.length} onClick={() => setTypes([])} style={{ "--accent": "#ededef" } as CSSProperties}>
               {p.anyKind}
             </button>
             {TYPES.map((t) => (
-              <button key={t} type="button" className="level-chip" aria-pressed={types.includes(t)} onClick={() => setTypes(toggle(types, t))} style={{ "--accent": "#EEF3FF" } as CSSProperties}>
+              <button key={t} type="button" className="level-chip" aria-pressed={types.includes(t)} onClick={() => setTypes(toggle(types, t))} style={{ "--accent": "#ededef" } as CSSProperties}>
                 {u.exTypes[t]}
               </button>
             ))}

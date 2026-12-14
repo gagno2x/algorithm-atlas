@@ -30,7 +30,7 @@ export const BAND_ALPHA = [0.92, 0.84, 0.74, 0.66];
 export const band = (d: number) => (d <= 4 ? 0 : d <= 8 ? 1 : d <= 12 ? 2 : 3);
 
 const maxPop = Math.max(...city.population);
-const tint = interpolateRgb("#1C2549", "#46264F");
+const tint = interpolateRgb("#2e2f31", "#46264F");
 
 export interface CellDef {
   i: number;

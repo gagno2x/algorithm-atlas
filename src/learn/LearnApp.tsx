@@ -48,5 +48,5 @@ export default function LearnApp({ section, item }: { section: LearnSection; ite
         </a>
       </div>
     );
-  return <div style={{ "--accent": "#6A5CFF" } as CSSProperties}>{page}</div>;
+  return <div style={{ "--accent": "#5b9dff" } as CSSProperties}>{page}</div>;
 }

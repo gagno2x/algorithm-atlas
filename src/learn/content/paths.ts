@@ -11,7 +11,7 @@ const ALL: LearningPath[] = [
     id: "frontend",
     title: tr("Frontend developer", "Фронтенд-разработчик", "ფრონტენდ-დეველოპერი"),
     blurb: tr("Building interfaces people can use: how the web works, HTML and CSS, JavaScript in the browser, TypeScript and React, then quality and real projects.", "Интерфейсы, которыми удобно пользоваться: как устроен веб, HTML и CSS, JavaScript в браузере, TypeScript и React, затем качество и настоящие проекты.", "ინტერფეისები, რომლებითაც მოხერხებულად სარგებლობენ: როგორ მუშაობს ვები, HTML და CSS, JavaScript ბრაუზერში, TypeScript და React, შემდეგ ხარისხი და ნამდვილი პროექტები."),
-    accent: "#C3A6FF",
+    accent: "#a3e635",
     stages: [
       {
         id: "web",

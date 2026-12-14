@@ -17,12 +17,12 @@ export interface ChapterDef {
 }
 
 export const CHAPTERS: ChapterDef[] = [
-  { id: "kidney", accent: "#FF8FB1", Lab: lazy(() => import("./kidney/Lab")) },
+  { id: "kidney", accent: "#ff9f6e", Lab: lazy(() => import("./kidney/Lab")) },
   { id: "ambulance", accent: "#FFB23F", Lab: lazy(() => import("./ambulance/Lab")) },
   { id: "cargo", accent: "#4F9DFF", Lab: lazy(() => import("./cargo/Lab")) },
   { id: "vaccine", accent: "#48E5D9", Lab: lazy(() => import("./vaccine/Lab")) },
   { id: "quake", accent: "#FF7A45", Lab: lazy(() => import("./quake/Lab")) },
-  { id: "school", accent: "#C3A6FF", Lab: lazy(() => import("./school/Lab")) },
+  { id: "school", accent: "#a3e635", Lab: lazy(() => import("./school/Lab")) },
 ];
 
 export const chapterDomId = (id: ChapterId) => `ch-${id}`;
