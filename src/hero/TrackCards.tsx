@@ -105,18 +105,18 @@ function MathArt() {
   return (
     <svg viewBox="0 0 300 160" className="h-full w-full">
       {Array.from({ length: 12 }, (_, i) => (
-        <line key={`v${i}`} x1={12 + i * 25} y1={6} x2={12 + i * 25} y2={154} stroke="rgba(238,243,255,.07)" />
+        <line key={`v${i}`} x1={12 + i * 25} y1={6} x2={12 + i * 25} y2={154} stroke="rgba(237,237,239,.07)" />
       ))}
       {Array.from({ length: 6 }, (_, i) => (
-        <line key={`h${i}`} x1={6} y1={18 + i * 26} x2={294} y2={18 + i * 26} stroke="rgba(238,243,255,.07)" />
+        <line key={`h${i}`} x1={6} y1={18 + i * 26} x2={294} y2={18 + i * 26} stroke="rgba(237,237,239,.07)" />
       ))}
-      <line x1={6} y1={84} x2={294} y2={84} stroke="rgba(167,179,209,.5)" />
-      <line x1={150} y1={6} x2={150} y2={154} stroke="rgba(167,179,209,.5)" />
+      <line x1={6} y1={84} x2={294} y2={84} stroke="rgba(154,156,163,.5)" />
+      <line x1={150} y1={6} x2={150} y2={154} stroke="rgba(154,156,163,.5)" />
       <path d={d} fill="none" stroke="var(--accent)" strokeWidth={3} strokeLinecap="round" />
-      <circle cx={150 - 46} cy={84} r={5} fill="#EEF3FF" />
-      <circle cx={150 + 92} cy={84} r={5} fill="#EEF3FF" />
+      <circle cx={150 - 46} cy={84} r={5} fill="#ededef" />
+      <circle cx={150 + 92} cy={84} r={5} fill="#ededef" />
       <circle cx={150 + 23} cy={84 + 58.5} r={5.5} fill="var(--accent)" />
-      <text x={186} y={34} fill="#EEF3FF" fontSize={15} fontWeight={600} fontStyle="italic">
+      <text x={186} y={34} fill="#ededef" fontSize={15} fontWeight={600} fontStyle="italic">
         y = (x − ½)² − 9⁄4
       </text>
     </svg>
@@ -125,13 +125,13 @@ function MathArt() {
 
 /** A small code window with a real Python snippet. */
 function CodeArt() {
-  const kw = "text-[#C3A6FF]";
+  const kw = "text-[#a3e635]";
   const fn = "text-[var(--accent)]";
   const num = "text-[#FFB23F]";
   return (
     <span className="card3d-code">
       <span className="flex gap-1.5 border-b border-glacier/10 px-3 py-2">
-        <span className="size-2 rounded-full bg-[#F24E6E]/70" />
+        <span className="size-2 rounded-full bg-[#ff5a4e]/70" />
         <span className="size-2 rounded-full bg-[#F2C14E]/70" />
         <span className="size-2 rounded-full bg-[#5EE6C1]/70" />
       </span>
@@ -154,7 +154,7 @@ function GraphArt() {
     [0, 1, CHAPTERS[0].accent], [1, 2, CHAPTERS[0].accent], [2, 0, CHAPTERS[0].accent],
     [2, 4, CHAPTERS[1].accent], [4, 5, CHAPTERS[1].accent], [5, 6, CHAPTERS[1].accent],
     [5, 7, CHAPTERS[3].accent], [5, 8, CHAPTERS[3].accent],
-    [2, 3, "rgba(167,179,209,.4)"], [3, 8, "rgba(167,179,209,.4)"],
+    [2, 3, "rgba(154,156,163,.4)"], [3, 8, "rgba(154,156,163,.4)"],
   ];
   return (
     <svg viewBox="0 0 300 170" className="h-full w-full">
@@ -162,7 +162,7 @@ function GraphArt() {
         <line key={i} className="door-edge" x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke={c} strokeWidth={2.4} strokeLinecap="round" />
       ))}
       {nodes.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 7 : 5.5} fill="#EEF3FF" />
+        <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 7 : 5.5} fill="#ededef" />
       ))}
     </svg>
   );

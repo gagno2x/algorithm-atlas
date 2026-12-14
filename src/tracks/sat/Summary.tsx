@@ -75,7 +75,7 @@ export function Summary({
             </h2>
             <span className="t-small text-mist flex items-center gap-2">
               <svg width="22" height="4" aria-hidden>
-                <line x1="0" x2="22" y1="2" y2="2" stroke="#EEF3FF" strokeWidth="1.5" strokeDasharray="4 4" />
+                <line x1="0" x2="22" y1="2" y2="2" stroke="#ededef" strokeWidth="1.5" strokeDasharray="4 4" />
               </svg>
               {T.summary.pace}
             </span>
@@ -189,7 +189,7 @@ function TimeChart({ session, label, reduced }: { session: Session; label: strin
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="block h-auto w-full">
       {ticks.map((t) => (
         <g key={t}>
-          <line x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} stroke="#EEF3FF" strokeOpacity={0.06} />
+          <line x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} stroke="#ededef" strokeOpacity={0.06} />
           <text x={P.l - 8} y={y(t) + 3.5} textAnchor="end" className="sat-axis">
             {t}
           </text>
@@ -204,7 +204,7 @@ function TimeChart({ session, label, reduced }: { session: Session; label: strin
               x={x(i)}
               width={x.bandwidth()}
               rx={Math.min(4, x.bandwidth() / 2)}
-              fill={!a ? "#A7B3D1" : a.ok ? "var(--accent)" : "var(--color-pom)"}
+              fill={!a ? "#9a9ca3" : a.ok ? "var(--accent)" : "var(--color-pom)"}
               fillOpacity={!a ? 0.3 : 0.9}
               initial={
                 reduced ? { y: y(secs[i]), height: h, opacity: 0 } : { y: H - P.b, height: 0, opacity: 1 }
@@ -229,7 +229,7 @@ function TimeChart({ session, label, reduced }: { session: Session; label: strin
         x2={W - P.r}
         y1={y(PACE_S)}
         y2={y(PACE_S)}
-        stroke="#EEF3FF"
+        stroke="#ededef"
         strokeWidth={1.5}
         strokeDasharray="4 4"
       />

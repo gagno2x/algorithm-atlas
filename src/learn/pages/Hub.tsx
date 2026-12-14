@@ -100,10 +100,10 @@ export function Hub() {
 /* ───────────────────────── Curriculum levels ───────────────────────── */
 
 const LEVELS: { areas: AreaId[]; color: string }[] = [
-  { areas: ["foundations"], color: "#9FB4FF" },
+  { areas: ["foundations"], color: "#a1a1aa" },
   { areas: ["fundamentals", "oop"], color: "#5EE6C1" },
   { areas: ["ds"], color: "#4F9DFF" },
-  { areas: ["algorithms"], color: "#F24E6E" },
+  { areas: ["algorithms"], color: "#ff5a4e" },
   { areas: ["engineering", "tech"], color: "#FFB23F" },
 ];
 
@@ -191,7 +191,7 @@ function ContinuePanel() {
   const nextTitle = info.next ? (info.next.kind === "project" ? PROJECT_BY_ID[info.next.id]?.title[lang] : TOPIC_BY_ID[info.next.id]?.title[lang]) : null;
   const nextHref = info.next ? (info.next.kind === "project" ? href("projects", info.next.id) : href("learn", info.next.id)) : href("learn");
   const sameAsLast = info.next?.kind === "lesson" && info.next.id === info.lesson?.id;
-  const accent = info.path?.accent ?? "#6A5CFF";
+  const accent = info.path?.accent ?? "#5b9dff";
   return (
     <div className="glass-stack flex flex-col gap-5 rounded-[26px] p-6 sm:p-7" style={{ "--accent": accent } as CSSProperties}>
       <p className="t-small font-semibold tracking-[0.12em] text-[var(--accent)] uppercase">{h.continueKicker}</p>
@@ -279,7 +279,7 @@ function Flow({ totalEx }: { totalEx: number }) {
   const u = UI[lang];
   const h = UIH[lang];
   const steps: { key: keyof typeof h.flow; icon: ReactNode; color: string; to: string; meta: string; extra?: { label: string; to: string } }[] = [
-    { key: "learn", icon: <BookOpen size={20} />, color: "#6A5CFF", to: "#catalog-h", meta: u.topicsCount(TOPICS.length) },
+    { key: "learn", icon: <BookOpen size={20} />, color: "#5b9dff", to: "#catalog-h", meta: u.topicsCount(TOPICS.length) },
     { key: "see", icon: <PlayCircle size={20} />, color: "#5EE6C1", to: href("explore"), meta: u.explorerTitle, extra: { label: h.flowExtra.classics, to: href("algorithms", "classics") } },
     { key: "practise", icon: <Dumbbell size={20} />, color: "#4F9DFF", to: href("practice"), meta: u.exercisesCount(totalEx), extra: { label: h.flowExtra.python, to: href("python") } },
     { key: "build", icon: <Hammer size={20} />, color: "#FFB23F", to: href("projects"), meta: h.projectsCount(PROJECTS.length) },
@@ -373,11 +373,11 @@ function describeRec(r: Recommendation, lang: "en" | "ru" | "ka", h: (typeof UIH
     case "path":
       return { kicker: h.rec.path(r.path.title[lang]), body: h.rec.pathBody(titleOfItem(r.item, lang)), to: itemHref(r.item), color: r.path.accent };
     case "prereq":
-      return { kicker: h.rec.prereq, body: h.rec.prereqBody(r.for.title[lang], r.topic.title[lang]), to: href("learn", r.topic.id), color: "#FF8FB1" };
+      return { kicker: h.rec.prereq, body: h.rec.prereqBody(r.for.title[lang], r.topic.title[lang]), to: href("learn", r.topic.id), color: "#ff9f6e" };
     case "practice":
       return { kicker: h.rec.practice, body: h.rec.practiceBody(r.topic.title[lang], r.solved, r.total), to: href("practice", `topic:${r.topic.id}`), color: "#4F9DFF" };
     case "revisit":
-      return { kicker: h.rec.revisit, body: h.rec.revisitBody(r.topic.title[lang], r.reason === "peeked"), to: href("learn", r.topic.id), color: "#C3A6FF" };
+      return { kicker: h.rec.revisit, body: h.rec.revisitBody(r.topic.title[lang], r.reason === "peeked"), to: href("learn", r.topic.id), color: "#a3e635" };
     default:
       return { kicker: h.rec.project, body: h.rec.projectBody(r.project.title[lang]), to: href("projects", r.project.id), color: "#FFB23F" };
   }
@@ -611,7 +611,7 @@ function Ring({ ratio, done }: { ratio: number; done: boolean }) {
   return (
     <span className="absolute top-4 right-4 grid size-8 place-items-center" aria-hidden>
       <svg viewBox="0 0 32 32" className="absolute inset-0 -rotate-90">
-        <circle cx={16} cy={16} r={13} fill="none" stroke="rgb(238 243 255 / .1)" strokeWidth={3} />
+        <circle cx={16} cy={16} r={13} fill="none" stroke="rgb(237 237 239 / .1)" strokeWidth={3} />
         <circle cx={16} cy={16} r={13} fill="none" stroke={done ? "#5EE6C1" : "var(--accent)"} strokeWidth={3} strokeLinecap="round" strokeDasharray={`${C * ratio} ${C}`} />
       </svg>
       {done && <Check size={14} strokeWidth={3} className="text-[#5EE6C1]" />}

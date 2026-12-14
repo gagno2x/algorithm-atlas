@@ -20,7 +20,7 @@ import { UIX } from "../uiMore";
 import type { L, LearningPath, PathStage, Project } from "../types";
 import { ProjectCover } from "./ProjectCover";
 
-const LEVEL_TONE = { beginner: "#5EE6C1", intermediate: "#4F9DFF", advanced: "#C3A6FF", expert: "#F24E6E" } as const;
+const LEVEL_TONE = { beginner: "#5EE6C1", intermediate: "#4F9DFF", advanced: "#a3e635", expert: "#ff5a4e" } as const;
 
 export function PathsList() {
   const { lang } = useI18n();
@@ -432,7 +432,7 @@ export function ProjectsList() {
             aria-pressed={level === l}
             onClick={() => setLevel(l)}
             className="level-chip"
-            style={{ "--accent": l === "all" ? "#EEF3FF" : LEVEL_TONE[l] } as CSSProperties}
+            style={{ "--accent": l === "all" ? "#ededef" : LEVEL_TONE[l] } as CSSProperties}
           >
             {l === "all" ? x.allLevels : u.levels[l]}
             <span className="text-mist">{l === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.level === l).length}</span>

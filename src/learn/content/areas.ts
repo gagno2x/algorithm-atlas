@@ -6,7 +6,7 @@ export const AREAS: Area[] = [
     id: "foundations",
     title: tr("Computer science from zero", "Информатика с нуля", "კომპიუტერული მეცნიერება ნულიდან"),
     blurb: tr("What an algorithm is, how a computer runs a program, binary, logic and how to break a problem into steps. No code needed to start.", "Что такое алгоритм, как компьютер выполняет программу, двоичная система, логика и как разбить задачу на шаги. Для старта код не нужен.", "რა არის ალგორითმი, როგორ ასრულებს კომპიუტერი პროგრამას, ორობითი სისტემა, ლოგიკა და როგორ დავყოთ ამოცანა ნაბიჯებად. დასაწყებად კოდი არ გჭირდებათ."),
-    accent: "#9FB4FF",
+    accent: "#a1a1aa",
   },
   {
     id: "fundamentals",
@@ -18,7 +18,7 @@ export const AREAS: Area[] = [
     id: "oop",
     title: tr("Object-oriented programming", "Объектно-ориентированное программирование", "ობიექტზე ორიენტირებული პროგრამირება"),
     blurb: tr("Modelling a program as objects that own their data and behaviour — and designing them so change stays cheap.", "Программа как набор объектов, владеющих своими данными и поведением, и проектирование, при котором изменения обходятся дёшево.", "პროგრამა, როგორც ობიექტები, რომლებიც საკუთარ მონაცემებსა და ქცევას ფლობენ — და ისეთი დიზაინი, რომ ცვლილება იაფი დარჩეს."),
-    accent: "#C3A6FF",
+    accent: "#a3e635",
   },
   {
     id: "ds",
@@ -30,7 +30,7 @@ export const AREAS: Area[] = [
     id: "algorithms",
     title: tr("Algorithms", "Алгоритмы", "ალგორითმები"),
     blurb: tr("Sorting, searching, graphs, dynamic programming, greedy choices and backtracking — each traced step by step on your own input.", "Сортировка, поиск, графы, динамическое программирование, жадные алгоритмы и перебор с возвратом — пошагово на ваших данных.", "დალაგება, ძებნა, გრაფები, დინამიკური პროგრამირება, ხარბი არჩევანი და უკუსვლით ძებნა — ნაბიჯ-ნაბიჯ თქვენს მონაცემებზე."),
-    accent: "#F24E6E",
+    accent: "#ff5a4e",
     groups: [
       { id: "basics", title: tr("Analysis", "Анализ", "ანალიზი") },
       { id: "sorting", title: tr("Sorting", "Сортировка", "დალაგება") },
@@ -54,7 +54,7 @@ export const AREAS: Area[] = [
     id: "tech",
     title: tr("Frameworks and technologies", "Фреймворки и технологии", "ფრეიმვორკები და ტექნოლოგიები"),
     blurb: tr("What FastAPI, Django, React, PostgreSQL, Docker and friends actually do inside, and how they fit together.", "Что на самом деле делают внутри FastAPI, Django, React, PostgreSQL, Docker и другие — и как они сочетаются.", "რას აკეთებენ სინამდვილეში შიგნით FastAPI, Django, React, PostgreSQL, Docker და სხვები — და როგორ ერგებიან ერთმანეთს."),
-    accent: "#48E5D9",
+    accent: "#7dd3fc",
   },
 ];
 

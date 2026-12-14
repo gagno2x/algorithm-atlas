@@ -46,13 +46,13 @@ export function CrateLabels({
             initial={false}
             animate={{ x1: l.ax, y1: l.ay, x2: l.lx, y2: l.ly }}
             transition={t}
-            stroke="#EEF3FF"
+            stroke="#ededef"
             strokeOpacity={0.22}
             strokeWidth={1}
           />
         ))}
         {labels.map((l) => (
-          <motion.circle key={l.id} initial={false} animate={{ cx: l.ax, cy: l.ay }} transition={t} r={1.8} fill="#EEF3FF" fillOpacity={0.55} />
+          <motion.circle key={l.id} initial={false} animate={{ cx: l.ax, cy: l.ay }} transition={t} r={1.8} fill="#ededef" fillOpacity={0.55} />
         ))}
       </svg>
       {labels.map((l) => {

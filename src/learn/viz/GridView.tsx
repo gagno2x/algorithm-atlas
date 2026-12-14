@@ -41,14 +41,14 @@ export function GridView({ s }: { s: GridState }) {
                     className="t-data rounded-[9px] border text-center text-glacier"
                     style={{ width: size, height: size, minWidth: size, fontSize: v === "♛" ? 24 : 14, fontWeight: solid && v ? 800 : 500 }}
                     animate={{
-                      borderColor: role ? ROLE_COLOR[role] : "rgb(238 243 255 / .1)",
+                      borderColor: role ? ROLE_COLOR[role] : "rgb(237 237 239 / .1)",
                       backgroundColor: role
                         ? `color-mix(in srgb, ${ROLE_COLOR[role]} ${role === "muted" ? 10 : 22}%, transparent)`
                         : solid && !v
-                          ? "rgb(4 8 20 / .85)"
+                          ? "rgb(4 5 6 / .85)"
                           : dark
-                            ? "rgb(238 243 255 / .06)"
-                            : "rgb(238 243 255 / .025)",
+                            ? "rgb(237 237 239 / .06)"
+                            : "rgb(237 237 239 / .025)",
                     }}
                     transition={{ duration: 0.18 }}
                   >
@@ -94,15 +94,15 @@ export function TimelineView({ s }: { s: TimelineState }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[440px]" role="img" aria-label="timeline">
         {Array.from({ length: t1 - t0 + 1 }, (_, k) => t0 + k).map((t) => (
           <g key={t}>
-            <line x1={x(t)} x2={x(t)} y1={14} y2={H - 22} stroke="rgb(238 243 255 / .07)" />
-            <text x={x(t)} y={H - 6} textAnchor="middle" fontSize={10.5} className="t-data" fill="#A7B3D1">
+            <line x1={x(t)} x2={x(t)} y1={14} y2={H - 22} stroke="rgb(237 237 239 / .07)" />
+            <text x={x(t)} y={H - 6} textAnchor="middle" fontSize={10.5} className="t-data" fill="#9a9ca3">
               {t}
             </text>
           </g>
         ))}
         {s.rooms &&
           Array.from({ length: lanes }, (_, r) => (
-            <text key={r} x={4} y={30 + r * 32 + 16} fontSize={10.5} fill="#A7B3D1">
+            <text key={r} x={4} y={30 + r * 32 + 16} fontSize={10.5} fill="#9a9ca3">
               R{r + 1}
             </text>
           ))}
@@ -111,12 +111,12 @@ export function TimelineView({ s }: { s: TimelineState }) {
           const lane = laneOf(i);
           const row = lane >= 0 ? lane : pendingRow;
           const role = s.roles[i];
-          const color = role ? ROLE_COLOR[role] : "rgb(238 243 255 / .4)";
+          const color = role ? ROLE_COLOR[role] : "rgb(237 237 239 / .4)";
           return (
             <motion.g key={i} initial={false} animate={{ y: 30 + row * 32 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-              <rect x={x(it.s)} y={0} width={Math.max(8, x(it.e) - x(it.s))} height={22} rx={7} fill={`color-mix(in srgb, ${color} 26%, #10182f)`} stroke={color} strokeWidth={role ? 2 : 1} opacity={role === "muted" ? 0.4 : 1} />
-              <text x={x(it.s) + 8} y={15} fontSize={11.5} fontWeight={700} fill="#EEF3FF">
-                {it.label} <tspan className="t-data" fontWeight={400} fill="#A7B3D1">{it.s}–{it.e}</tspan>
+              <rect x={x(it.s)} y={0} width={Math.max(8, x(it.e) - x(it.s))} height={22} rx={7} fill={`color-mix(in srgb, ${color} 26%, #121316)`} stroke={color} strokeWidth={role ? 2 : 1} opacity={role === "muted" ? 0.4 : 1} />
+              <text x={x(it.s) + 8} y={15} fontSize={11.5} fontWeight={700} fill="#ededef">
+                {it.label} <tspan className="t-data" fontWeight={400} fill="#9a9ca3">{it.s}–{it.e}</tspan>
               </text>
             </motion.g>
           );
@@ -144,7 +144,7 @@ export function HuffmanView({ s }: { s: HuffState }) {
         <div className="flex flex-wrap gap-2">
           {s.codes.map((c) => (
             <span key={c.ch} className="t-data rounded-[10px] border border-glacier/12 bg-glacier/5 px-2.5 py-1 text-[0.82rem] text-glacier">
-              {c.ch === " " ? "␣" : c.ch} <span className="text-mist">×{c.freq}</span> → <span className="text-[#C3A6FF]">{c.code}</span>
+              {c.ch === " " ? "␣" : c.ch} <span className="text-mist">×{c.freq}</span> → <span className="text-[#a3e635]">{c.code}</span>
             </span>
           ))}
         </div>

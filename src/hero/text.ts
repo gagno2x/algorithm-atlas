@@ -1,23 +1,46 @@
 import type { Lang } from "../i18n/strings";
+import type { Level } from "../learn/types";
 
 /** Words inside the knowledge graph. */
 export interface GraphText {
   tab: string;
   search: string;
   clear: string;
+  noResults: string;
   filter: string;
   fields: string;
+  all: string;
   zoomIn: string;
   zoomOut: string;
-  reset: string;
+  fit: string;
+  focus: string;
+  labels: string;
+  particles: string;
+  intensity: string;
+  mode3d: string;
+  mode2d: string;
+  fullscreen: string;
+  close: string;
   notes: string;
   links: string;
   done: string;
   min: string;
   tasks: string;
-  hint: string;
-  clickToOpen: string;
-  tapAgain: string;
+  incoming: string;
+  outgoing: string;
+  total: string;
+  progress: string;
+  related: string;
+  showMore: string;
+  open: string;
+  path: string;
+  pathPick: string;
+  pathSteps: (n: number) => string;
+  pathNone: string;
+  hint3d: string;
+  hint2d: string;
+  clickToSelect: string;
+  levels: Record<Level, string>;
 }
 
 interface HeroText {
@@ -34,24 +57,46 @@ export const HERO_TEXT: Record<Lang, HeroText> = {
     sceneLabel: "Knowledge graph: every lesson on the site is a point, every prerequisite a line between two of them, gathered around the fields of computer science.",
     tracksLabel: "Tracks",
     branchesLabel: "Fields of study",
-    pathsCta: "Explore learning paths",
+    pathsCta: "Learning paths",
     graph: {
       tab: "Knowledge graph",
       search: "Search lessons",
       clear: "Clear search",
-      filter: "Show or hide a field",
+      noResults: "Nothing found",
+      filter: "Filter fields",
       fields: "Fields",
+      all: "All",
       zoomIn: "Zoom in",
       zoomOut: "Zoom out",
-      reset: "Fit the whole graph",
+      fit: "Fit view",
+      focus: "Focus",
+      labels: "Labels",
+      particles: "Flow",
+      intensity: "Glow",
+      mode3d: "3D",
+      mode2d: "2D",
+      fullscreen: "Full screen",
+      close: "Close",
       notes: "lessons",
       links: "links",
       done: "done",
       min: "min",
       tasks: "tasks",
-      hint: "drag · Ctrl + scroll to zoom",
-      clickToOpen: "Click to open",
-      tapAgain: "Tap again to open",
+      incoming: "Builds on",
+      outgoing: "Leads to",
+      total: "Connections",
+      progress: "Progress",
+      related: "Connected lessons",
+      showMore: "Show more",
+      open: "Open lesson",
+      path: "Path to…",
+      pathPick: "Pick a second lesson to trace the shortest path",
+      pathSteps: (n) => `${n} ${n === 1 ? "step" : "steps"}`,
+      pathNone: "These two are not connected",
+      hint3d: "drag to orbit · shift + drag to pan · Ctrl + scroll to zoom",
+      hint2d: "drag notes · drag to pan · Ctrl + scroll to zoom",
+      clickToSelect: "Click for details",
+      levels: { beginner: "beginner", intermediate: "intermediate", advanced: "advanced", expert: "expert" },
     },
   },
   ru: {
@@ -63,19 +108,41 @@ export const HERO_TEXT: Record<Lang, HeroText> = {
       tab: "Граф знаний",
       search: "Поиск уроков",
       clear: "Очистить поиск",
-      filter: "Показать или скрыть область",
+      noResults: "Ничего не найдено",
+      filter: "Фильтр областей",
       fields: "Области",
+      all: "Все",
       zoomIn: "Приблизить",
       zoomOut: "Отдалить",
-      reset: "Показать весь граф",
+      fit: "Весь граф",
+      focus: "Фокус",
+      labels: "Подписи",
+      particles: "Поток",
+      intensity: "Свечение",
+      mode3d: "3D",
+      mode2d: "2D",
+      fullscreen: "Во весь экран",
+      close: "Закрыть",
       notes: "уроков",
       links: "связей",
       done: "пройдено",
       min: "мин",
       tasks: "задач",
-      hint: "перетаскивайте · Ctrl + колесо — масштаб",
-      clickToOpen: "Нажмите, чтобы открыть",
-      tapAgain: "Нажмите ещё раз, чтобы открыть",
+      incoming: "Опирается на",
+      outgoing: "Ведёт к",
+      total: "Связей всего",
+      progress: "Прогресс",
+      related: "Связанные уроки",
+      showMore: "Показать ещё",
+      open: "Открыть урок",
+      path: "Путь до…",
+      pathPick: "Выберите второй урок — покажу кратчайший путь",
+      pathSteps: (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "шаг" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "шага" : "шагов"}`,
+      pathNone: "Эти уроки не связаны",
+      hint3d: "тяните — вращение · Shift + тянуть — сдвиг · Ctrl + колесо — масштаб",
+      hint2d: "тяните точки · тяните фон — сдвиг · Ctrl + колесо — масштаб",
+      clickToSelect: "Нажмите для подробностей",
+      levels: { beginner: "начальный", intermediate: "средний", advanced: "продвинутый", expert: "эксперт" },
     },
   },
   ka: {
@@ -87,19 +154,41 @@ export const HERO_TEXT: Record<Lang, HeroText> = {
       tab: "ცოდნის გრაფი",
       search: "გაკვეთილების ძებნა",
       clear: "ძებნის გასუფთავება",
-      filter: "სფეროს ჩვენება ან დამალვა",
+      noResults: "ვერაფერი მოიძებნა",
+      filter: "სფეროების ფილტრი",
       fields: "სფეროები",
+      all: "ყველა",
       zoomIn: "გადიდება",
       zoomOut: "დაპატარავება",
-      reset: "მთელი გრაფის ჩვენება",
+      fit: "მთელი გრაფი",
+      focus: "ფოკუსი",
+      labels: "წარწერები",
+      particles: "ნაკადი",
+      intensity: "ნათება",
+      mode3d: "3D",
+      mode2d: "2D",
+      fullscreen: "მთელ ეკრანზე",
+      close: "დახურვა",
       notes: "გაკვეთილი",
       links: "კავშირი",
       done: "დასრულებული",
       min: "წთ",
       tasks: "ამოცანა",
-      hint: "გადაათრიეთ · Ctrl + ბორბალი — მასშტაბი",
-      clickToOpen: "დააჭირეთ გასახსნელად",
-      tapAgain: "გასახსნელად კიდევ ერთხელ შეეხეთ",
+      incoming: "ეყრდნობა",
+      outgoing: "მიდის",
+      total: "კავშირები",
+      progress: "პროგრესი",
+      related: "დაკავშირებული გაკვეთილები",
+      showMore: "მეტის ჩვენება",
+      open: "გაკვეთილის გახსნა",
+      path: "გზა…",
+      pathPick: "აირჩიეთ მეორე გაკვეთილი — ვაჩვენებ უმოკლეს გზას",
+      pathSteps: (n) => `${n} ნაბიჯი`,
+      pathNone: "ეს გაკვეთილები არ არის დაკავშირებული",
+      hint3d: "გადაათრიეთ — ბრუნვა · Shift + გადათრევა — წანაცვლება · Ctrl + ბორბალი — მასშტაბი",
+      hint2d: "გადაათრიეთ წერტილები · ფონი — წანაცვლება · Ctrl + ბორბალი — მასშტაბი",
+      clickToSelect: "დააჭირეთ დეტალებისთვის",
+      levels: { beginner: "დამწყები", intermediate: "საშუალო", advanced: "მოწინავე", expert: "ექსპერტი" },
     },
   },
 };

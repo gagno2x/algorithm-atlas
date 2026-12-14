@@ -6,9 +6,9 @@ import { DUR, EASE } from "../../motion/tokens";
 import { cn } from "../../ui/cn";
 import { HUES, OX, OY, RADIUS, S, VH, VW, inReach, toX, toY, type XY } from "./model";
 
-const GLACIER = "#EEF3FF";
-const MIST = "#A7B3D1";
-const INK = "#0F1730";
+const GLACIER = "#ededef";
+const MIST = "#9a9ca3";
+const INK = "#0b0c0e";
 const ACCENT = "#FF7A45";
 const R = RADIUS * S;
 

@@ -206,22 +206,22 @@ export function hasWebGL2(): boolean {
 /* ---------- Colours ---------- */
 export const COLORS = {
   accent: "#4F9DFF",
-  staged: "#34405F",
-  pom: "#F24E6E",
-  glacier: "#EEF3FF",
-  mist: "#A7B3D1",
-  ink: "#0F1730",
+  staged: "#3a3c42",
+  pom: "#ff5a4e",
+  glacier: "#ededef",
+  mist: "#9a9ca3",
+  ink: "#0b0c0e",
 };
 
 export type Tone = "staged" | "loaded" | "over";
 
 /** Face colours for flat shading in SVG: top, front (+z), side (+x). */
 export const FACES: Record<Tone, [string, string, string]> = {
-  staged: ["#4A5880", "#34405F", "#29334D"],
+  staged: ["#4A5880", "#3a3c42", "#38393b"],
   loaded: ["#86BDFF", "#4F9DFF", "#3877CC"],
-  over: ["#FF8299", "#F24E6E", "#C73A57"],
+  over: ["#FF8299", "#ff5a4e", "#C73A57"],
 };
-export const TONE_3D: Record<Tone, string> = { staged: "#3B4769", loaded: "#4F9DFF", over: "#F24E6E" };
+export const TONE_3D: Record<Tone, string> = { staged: "#4e4f51", loaded: "#4F9DFF", over: "#ff5a4e" };
 
 /** How high a crate floats while the DP table is looking at its row. */
 export const LIFT = 0.32;

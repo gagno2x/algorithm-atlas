@@ -18,9 +18,9 @@ import { SCHOOL_TEXT, STUDENT_NAMES } from "./text";
 import { SEEDS, buildSchoolScenario, toMatch } from "./model";
 import { blockEdge, pillEnd, ribbon, schoolLayout } from "./layout";
 
-const ACCENT = "#C3A6FF";
-const GLACIER = "#EEF3FF";
-const POM = "#F24E6E";
+const ACCENT = "#a3e635";
+const GLACIER = "#ededef";
+const POM = "#ff5a4e";
 
 interface RibbonSpec {
   key: string;
@@ -459,7 +459,7 @@ export default function Lab({ storyStep, active }: LabProps) {
                     animate={{
                       cx: p.x,
                       cy: p.y,
-                      fill: color ?? "rgba(15,23,48,0.6)",
+                      fill: color ?? "rgba(11,12,14,0.6)",
                       stroke: color ?? GLACIER,
                       strokeOpacity: color ? 1 : 0.35,
                     }}

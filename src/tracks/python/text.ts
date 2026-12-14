@@ -311,11 +311,11 @@ export const PY_ACCENT = "#5EE6C1";
 
 /** One colour per topic, drawn from the site's accent family. All at least 6:1 on Ink. */
 export const TOPIC_COLOR: Record<Topic, string> = {
-  basics: "#EEF3FF",
-  strings: "#FF8FB1",
+  basics: "#ededef",
+  strings: "#ff9f6e",
   lists: "#4F9DFF",
   dicts: "#FFB23F",
-  recursion: "#C3A6FF",
+  recursion: "#a3e635",
   sorting: "#FF7A45",
   searching: "#48E5D9",
   dp: "#B6E36A",

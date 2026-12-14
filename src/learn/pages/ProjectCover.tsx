@@ -40,8 +40,8 @@ function seeded(id: string) {
 }
 
 const ACC = "var(--accent, #4F9DFF)";
-const INK = "rgb(238 243 255 / 0.55)";
-const DIM = "rgb(238 243 255 / 0.16)";
+const INK = "rgb(237 237 239 / 0.55)";
+const DIM = "rgb(237 237 239 / 0.16)";
 
 function Art({ motif, r }: { motif: Motif; r: () => number }) {
   switch (motif) {
@@ -66,7 +66,7 @@ function Art({ motif, r }: { motif: Motif; r: () => number }) {
             <line key={`${a}-${b}`} x1={pts[a][0]} y1={pts[a][1]} x2={pts[b][0]} y2={pts[b][1]} stroke={path.has(`${a}-${b}`) ? ACC : INK} strokeOpacity={path.has(`${a}-${b}`) ? 0.95 : 0.35} strokeWidth={path.has(`${a}-${b}`) ? 2.5 : 1.2} />
           ))}
           {pts.map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r={i === 0 || i === 6 ? 6 : 4.5} fill={i === 0 || i === 6 ? ACC : "rgb(15 23 48)"} stroke={i === 0 || i === 6 ? ACC : INK} strokeWidth={1.4} />
+            <circle key={i} cx={x} cy={y} r={i === 0 || i === 6 ? 6 : 4.5} fill={i === 0 || i === 6 ? ACC : "rgb(11 12 14)"} stroke={i === 0 || i === 6 ? ACC : INK} strokeWidth={1.4} />
           ))}
         </g>
       );
@@ -106,8 +106,8 @@ function Art({ motif, r }: { motif: Motif; r: () => number }) {
           ))}
           {nodes.map(([x, y, t], i) => (
             <g key={i}>
-              <circle cx={x} cy={y} r={9} fill={i === 0 ? ACC : "rgb(15 23 48)"} fillOpacity={i === 0 ? 0.5 : 1} stroke={i === 0 ? ACC : INK} />
-              <text x={x} y={y + 3.5} textAnchor="middle" fontSize="10" fontFamily="ui-monospace, monospace" fill="#EEF3FF">
+              <circle cx={x} cy={y} r={9} fill={i === 0 ? ACC : "rgb(11 12 14)"} fillOpacity={i === 0 ? 0.5 : 1} stroke={i === 0 ? ACC : INK} />
+              <text x={x} y={y + 3.5} textAnchor="middle" fontSize="10" fontFamily="ui-monospace, monospace" fill="#ededef">
                 {t}
               </text>
             </g>
@@ -120,7 +120,7 @@ function Art({ motif, r }: { motif: Motif; r: () => number }) {
         <g>
           <path d="M96 38 v-10 a14 14 0 0 1 28 0 v10" fill="none" stroke={INK} strokeWidth={4} strokeLinecap="round" />
           <rect x={88} y={38} width={44} height={32} rx={7} fill={ACC} fillOpacity={0.4} stroke={ACC} />
-          <circle cx={110} cy={52} r={3.5} fill="#EEF3FF" />
+          <circle cx={110} cy={52} r={3.5} fill="#ededef" />
           {Array.from({ length: 4 }, (_, i) => (
             <rect key={i} x={146 + i * 13} y={48} width={9} height={9} rx={2} fill={i < 1 + Math.floor(r() * 3) ? "#5EE6C1" : DIM} />
           ))}
@@ -130,7 +130,7 @@ function Art({ motif, r }: { motif: Motif; r: () => number }) {
       return (
         <g>
           {[0, 1, 2].map((i) => (
-            <rect key={i} x={60 + i * 16} y={14 + i * 8} width={84} height={52} rx={8} fill={i === 2 ? "rgb(15 23 48)" : DIM} stroke={i === 2 ? ACC : INK} strokeOpacity={i === 2 ? 0.9 : 0.3} transform={`rotate(${(i - 1) * 5} ${102 + i * 16} ${40 + i * 8})`} />
+            <rect key={i} x={60 + i * 16} y={14 + i * 8} width={84} height={52} rx={8} fill={i === 2 ? "rgb(11 12 14)" : DIM} stroke={i === 2 ? ACC : INK} strokeOpacity={i === 2 ? 0.9 : 0.3} transform={`rotate(${(i - 1) * 5} ${102 + i * 16} ${40 + i * 8})`} />
           ))}
           <rect x={100} y={44} width={44} height={4} rx={2} fill={INK} />
           <rect x={100} y={54} width={30} height={4} rx={2} fill={ACC} />
@@ -143,8 +143,8 @@ function Art({ motif, r }: { motif: Motif; r: () => number }) {
           <rect x={142} y={24} width={54} height={34} rx={7} fill={ACC} fillOpacity={0.3} stroke={ACC} />
           <path d="M82 34 H136 M136 34 l-6 -4 M136 34 l-6 4" stroke={ACC} strokeWidth={1.6} fill="none" />
           <path d="M138 50 H84 M84 50 l6 -4 M84 50 l6 4" stroke={INK} strokeOpacity={0.6} strokeWidth={1.6} fill="none" />
-          <text x={51} y={45} textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#EEF3FF">GET</text>
-          <text x={169} y={45} textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#EEF3FF">200</text>
+          <text x={51} y={45} textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#ededef">GET</text>
+          <text x={169} y={45} textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#ededef">200</text>
         </g>
       );
     case "stars":
@@ -166,10 +166,10 @@ function Art({ motif, r }: { motif: Motif; r: () => number }) {
           <line x1={24} y1={42} x2={196} y2={42} stroke={INK} strokeOpacity={0.4} strokeWidth={2} />
           <path d="M90 42 C 110 42, 110 18, 130 18 H 170" stroke={ACC} strokeOpacity={0.7} strokeWidth={2} fill="none" />
           {[34, 62, 90, 118, 146, 174].map((x, i) => (
-            <circle key={x} cx={x} cy={42} r={6} fill={i === 5 ? ACC : "rgb(15 23 48)"} stroke={i === 5 ? ACC : INK} strokeWidth={1.5} />
+            <circle key={x} cx={x} cy={42} r={6} fill={i === 5 ? ACC : "rgb(11 12 14)"} stroke={i === 5 ? ACC : INK} strokeWidth={1.5} />
           ))}
           {[136, 166].map((x) => (
-            <circle key={x} cx={x} cy={18} r={5} fill="rgb(15 23 48)" stroke={ACC} strokeWidth={1.5} />
+            <circle key={x} cx={x} cy={18} r={5} fill="rgb(11 12 14)" stroke={ACC} strokeWidth={1.5} />
           ))}
         </g>
       );

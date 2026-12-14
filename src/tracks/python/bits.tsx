@@ -31,7 +31,7 @@ export function StatusMark({ status, label }: { status: ProblemStatus; label: st
         </span>
       ) : (
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
-          <circle cx="12" cy="12" r="9" fill="none" stroke="rgb(238 243 255 / .22)" strokeWidth="1.5" />
+          <circle cx="12" cy="12" r="9" fill="none" stroke="rgb(237 237 239 / .22)" strokeWidth="1.5" />
           {status === "attempted" && (
             <path d="M12 3 a9 9 0 0 1 0 18" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
           )}
@@ -70,7 +70,7 @@ export function ProgressRing({ solved, total, label, reduced }: { solved: number
   return (
     <div className="relative grid h-[132px] w-[132px] shrink-0 place-items-center" role="img" aria-label={label}>
       <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
-        <circle cx="60" cy="60" r="52" fill="none" stroke="rgb(238 243 255 / .1)" strokeWidth="5" />
+        <circle cx="60" cy="60" r="52" fill="none" stroke="rgb(237 237 239 / .1)" strokeWidth="5" />
         <motion.circle
           cx="60"
           cy="60"

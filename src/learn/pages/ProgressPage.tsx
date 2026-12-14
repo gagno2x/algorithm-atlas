@@ -64,7 +64,7 @@ export function ProgressPage() {
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat icon={<Trophy size={20} />} tone="#FFB23F" value={s.points} label={u.totalPoints} />
-        <Stat icon={<Flame size={20} />} tone="#F24E6E" value={u.streak(s.streak)} label={lang === "ru" ? "Серия" : lang === "ka" ? "სერია" : "Streak"} />
+        <Stat icon={<Flame size={20} />} tone="#ff5a4e" value={u.streak(s.streak)} label={lang === "ru" ? "Серия" : lang === "ka" ? "სერია" : "Streak"} />
         <Stat icon={<Target size={20} />} tone="#4F9DFF" value={s.solved} label={u.solvedExercises} />
         <Stat icon={<Award size={20} />} tone="#5EE6C1" value={`${s.topicsDone}/${TOPICS.length}`} label={u.topicsDone} />
       </section>
@@ -121,7 +121,7 @@ export function ProgressPage() {
         </div>
         <div className="flex flex-col gap-2">
           <div className="relative h-2.5 overflow-hidden rounded-full bg-glacier/10">
-            <motion.span className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#FFB23F] to-[#F24E6E]" initial={{ width: 0 }} animate={{ width: `${Math.min(1, toNext) * 100}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
+            <motion.span className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#FFB23F] to-[#ff5a4e]" initial={{ width: 0 }} animate={{ width: `${Math.min(1, toNext) * 100}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
           </div>
           {next && (
             <span className="t-small text-mist">

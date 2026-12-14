@@ -51,7 +51,7 @@ export const THIRD_CLASSICS: Classic[] = [
   {
     id: "dfs",
     year: 1882,
-    accent: "#7C6CFF",
+    accent: "#5b9dff",
     problem: "flood-fill",
     name: tr("Depth-first search", "Поиск в глубину", "სიღრმეში ძებნა"),
     who: tr("Charles Pierre Trémaux · Édouard Lucas", "Шарль Пьер Тремо · Эдуард Люка", "შარლ პიერ ტრემო · ედუარ ლუკა"),
@@ -96,7 +96,7 @@ export const THIRD_CLASSICS: Classic[] = [
   {
     id: "insertion-sort",
     year: 1946,
-    accent: "#FF8FB1",
+    accent: "#ff9f6e",
     problem: "insertion-sort",
     name: tr("Insertion sort", "Сортировка вставками", "ჩასმით დალაგება"),
     who: tr("John Mauchly", "Джон Мокли", "ჯონ მოკლი"),
@@ -264,7 +264,7 @@ export const THIRD_CLASSICS: Classic[] = [
   {
     id: "trie",
     year: 1959,
-    accent: "#C3A6FF",
+    accent: "#a3e635",
     problem: "prefix-count",
     name: tr("Trie (prefix tree)", "Префиксное дерево (trie)", "პრეფიქსული ხე (trie)"),
     who: tr("René de la Briandais · Edward Fredkin", "Рене де ла Бриандэ · Эдвард Фредкин", "რენე დე ლა ბრიანდე · ედვარდ ფრედკინი"),
@@ -305,7 +305,7 @@ export const THIRD_CLASSICS: Classic[] = [
   {
     id: "union-find",
     year: 1964,
-    accent: "#FF8FB1",
+    accent: "#ff9f6e",
     problem: "friend-groups",
     name: tr("Union–find", "Система непересекающихся множеств", "გაერთიანება–ძებნა"),
     who: tr("Bernard Galler · Michael Fischer", "Бернард Галлер · Майкл Фишер", "ბერნარდ გალერი · მაიკლ ფიშერი"),

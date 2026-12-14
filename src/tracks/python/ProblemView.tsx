@@ -192,7 +192,7 @@ export default function ProblemView({ problem }: { problem: Problem }) {
 
         {/* Right: editor, actions, results */}
         <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-[88px] lg:col-span-7">
-          <div className="relative rounded-[28px] border border-glacier/8 bg-[linear-gradient(180deg,rgba(43,30,79,.30),rgba(15,23,48,.10))] p-2 sm:p-3">
+          <div className="relative rounded-[28px] border border-glacier/8 bg-[linear-gradient(180deg,rgba(22,23,26,.30),rgba(11,12,14,.10))] p-2 sm:p-3">
             <div className="flex items-center justify-between gap-3 px-3 pb-2.5 pt-1.5">
               <span className="py-code t-small text-mist">main.py</span>
               <RuntimePill phase={phase} tx={tx} />

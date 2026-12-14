@@ -197,7 +197,7 @@ function Runner({
                 cy="20"
                 r="16"
                 fill="none"
-                stroke="#EEF3FF"
+                stroke="#ededef"
                 strokeOpacity={0.1}
                 strokeWidth="4"
               />

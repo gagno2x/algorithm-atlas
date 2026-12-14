@@ -49,8 +49,8 @@ export function ProgressChain({ current, visited }: { current: number; visited: 
                     animate={{
                       width: isCurrent ? 14 : 10,
                       height: isCurrent ? 14 : 10,
-                      backgroundColor: seen ? c.accent : "rgba(15,23,48,1)",
-                      borderColor: seen || isCurrent ? c.accent : "rgba(167,179,209,.5)",
+                      backgroundColor: seen ? c.accent : "rgba(11,12,14,1)",
+                      borderColor: seen || isCurrent ? c.accent : "rgba(154,156,163,.5)",
                       boxShadow: isCurrent ? `0 0 16px ${c.accent}` : "0 0 0 transparent",
                     }}
                     transition={{ duration: DUR.base, ease: EASE.out }}

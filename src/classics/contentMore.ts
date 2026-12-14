@@ -6,7 +6,7 @@ export const MORE_CLASSICS: Classic[] = [
   {
     id: "queens",
     year: 1848,
-    accent: "#C3A6FF",
+    accent: "#a3e635",
     problem: "count-queens",
     name: tr("Eight queens and backtracking", "Восемь ферзей и перебор с возвратом", "რვა ლაზიერი და დაბრუნებით გადარჩევა"),
     who: tr("Max Bezzel · Carl Friedrich Gauss · Edsger Dijkstra", "Макс Беццель · Карл Фридрих Гаусс · Эдсгер Дейкстра", "მაქს ბეცელი · კარლ ფრიდრიხ გაუსი · ედსხერ დეიკსტრა"),
@@ -190,7 +190,7 @@ export const MORE_CLASSICS: Classic[] = [
   {
     id: "bellman-ford",
     year: 1956,
-    accent: "#FF8FB1",
+    accent: "#ff9f6e",
     problem: "bellman-ford",
     name: tr("Bellman–Ford", "Беллман–Форд", "ბელმან–ფორდი"),
     who: tr("Alfonso Shimbel · Lester Ford Jr. · Richard Bellman · Edward Moore", "Альфонсо Шимбел · Лестер Форд · Ричард Беллман · Эдвард Мур", "ალფონსო შიმბელი · ლესტერ ფორდი · რიჩარდ ბელმანი · ედვარდ მური"),
@@ -239,7 +239,7 @@ export const MORE_CLASSICS: Classic[] = [
   {
     id: "dijkstra",
     year: 1956,
-    accent: "#7C6CFF",
+    accent: "#5b9dff",
     problem: "dijkstra-distances",
     name: tr("Dijkstra's algorithm", "Алгоритм Дейкстры", "დეიკსტრას ალგორითმი"),
     who: tr("Edsger W. Dijkstra", "Эдсгер Дейкстра", "ედსხერ დეიკსტრა"),
@@ -382,7 +382,7 @@ export const MORE_CLASSICS: Classic[] = [
   {
     id: "bfs",
     year: 1959,
-    accent: "#C3A6FF",
+    accent: "#a3e635",
     problem: "knight-moves",
     name: tr("Breadth-first search", "Поиск в ширину", "სიგანეში ძებნა"),
     who: tr("Konrad Zuse · Edward F. Moore", "Конрад Цузе · Эдвард Мур", "კონრად ცუზე · ედვარდ მური"),
@@ -476,7 +476,7 @@ export const MORE_CLASSICS: Classic[] = [
   {
     id: "floyd-warshall",
     year: 1962,
-    accent: "#FF8FB1",
+    accent: "#ff9f6e",
     problem: "all-pairs",
     name: tr("Floyd–Warshall", "Флойд–Уоршелл", "ფლოიდ–უორშელი"),
     who: tr("Bernard Roy · Stephen Warshall · Robert Floyd", "Бернар Руа · Стивен Уоршелл · Роберт Флойд", "ბერნარ რუა · სტივენ უორშელი · რობერტ ფლოიდი"),
@@ -525,7 +525,7 @@ export const MORE_CLASSICS: Classic[] = [
   {
     id: "topo-sort",
     year: 1962,
-    accent: "#7C6CFF",
+    accent: "#5b9dff",
     problem: "course-order",
     name: tr("Topological sort (Kahn)", "Топологическая сортировка (Кан)", "ტოპოლოგიური დალაგება (კანი)"),
     who: tr("Arthur B. Kahn", "Артур Кан", "არტურ კანი"),

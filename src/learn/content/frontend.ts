@@ -31,7 +31,7 @@ export const FRONTEND: Topic[] = [
 .card {
   width: 20rem;        /* now includes padding and border */
   padding: 1.5rem;
-  border: 1px solid #2b3555;
+  border: 1px solid #3c3d3f;
   margin-block: 1rem;  /* space above and below */
 }
 `, "css"),
@@ -483,9 +483,9 @@ nav .button { color: gold; }       /* (0,1,1): wins inside nav */
         "სტილისთვის კლასები გამოიყენეთ და სელექტორები მოკლე შეინახეთ. `!important`-ის საჭიროება ჩვეულებრივ სპეციფიკურობის ბრძოლას ნიშნავს, რომელსაც უფრო მარტივი სელექტორი აარიდებდა.",
       ),
       P(
-        "Use `rem` for sizes that should follow the user's chosen text size (1rem is the root font size, 16px by default), `em` for sizes relative to the element's own text, and custom properties (`--accent: #6a5cff`) for values you repeat.",
-        "Используйте `rem` для размеров, которые должны следовать выбранному пользователем размеру текста (1rem — размер шрифта корня, по умолчанию 16px), `em` — для размеров относительно собственного текста элемента, и пользовательские свойства (`--accent: #6a5cff`) для повторяющихся значений.",
-        "გამოიყენეთ `rem` ზომებისთვის, რომლებიც მომხმარებლის მიერ არჩეულ ტექსტის ზომას უნდა მიჰყვეს (1rem ძირის შრიფტის ზომაა, ნაგულისხმევად 16px), `em` — ელემენტის საკუთარ ტექსტთან ფარდობითი ზომებისთვის, და მორგებული თვისებები (`--accent: #6a5cff`) განმეორებადი მნიშვნელობებისთვის.",
+        "Use `rem` for sizes that should follow the user's chosen text size (1rem is the root font size, 16px by default), `em` for sizes relative to the element's own text, and custom properties (`--accent: #5b9dff`) for values you repeat.",
+        "Используйте `rem` для размеров, которые должны следовать выбранному пользователем размеру текста (1rem — размер шрифта корня, по умолчанию 16px), `em` — для размеров относительно собственного текста элемента, и пользовательские свойства (`--accent: #5b9dff`) для повторяющихся значений.",
+        "გამოიყენეთ `rem` ზომებისთვის, რომლებიც მომხმარებლის მიერ არჩეულ ტექსტის ზომას უნდა მიჰყვეს (1rem ძირის შრიფტის ზომაა, ნაგულისხმევად 16px), `em` — ელემენტის საკუთარ ტექსტთან ფარდობითი ზომებისთვის, და მორგებული თვისებები (`--accent: #5b9dff`) განმეორებადი მნიშვნელობებისთვის.",
       ),
     ],
     exercises: [

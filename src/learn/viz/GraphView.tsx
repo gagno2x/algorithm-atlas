@@ -17,7 +17,7 @@ export function GraphView({ g, s }: { g: Graph; s: GraphState }) {
       <defs>
         {["base", "compare", "path", "pivot", "swap", "frontier", "muted"].map((k) => (
           <marker key={k} id={`${uid}-a-${k}`} viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill={k === "base" ? "rgb(238 243 255 / .45)" : ROLE_COLOR[k as keyof typeof ROLE_COLOR]} />
+            <path d="M0 0 L10 5 L0 10 z" fill={k === "base" ? "rgb(237 237 239 / .45)" : ROLE_COLOR[k as keyof typeof ROLE_COLOR]} />
           </marker>
         ))}
       </defs>
@@ -34,7 +34,7 @@ export function GraphView({ g, s }: { g: Graph; s: GraphState }) {
         const x2 = b.x - ux * (R + (g.directed ? 3 : 0));
         const y2 = b.y - uy * (R + (g.directed ? 3 : 0));
         const role = s.edgeRoles[i];
-        const color = role ? ROLE_COLOR[role] : "rgb(238 243 255 / .3)";
+        const color = role ? ROLE_COLOR[role] : "rgb(237 237 239 / .3)";
         const mx = (a.x + b.x) / 2 - uy * 12;
         const my = (a.y + b.y) / 2 + ux * 12;
         return (
@@ -52,8 +52,8 @@ export function GraphView({ g, s }: { g: Graph; s: GraphState }) {
             />
             {g.weighted && (
               <g>
-                <rect x={mx - 13} y={my - 10} width={26} height={19} rx={6} fill="#10182f" stroke="rgb(238 243 255 / .12)" />
-                <text x={mx} y={my + 4} textAnchor="middle" fontSize={12} className="t-data" fill={role ? color : "#A7B3D1"}>
+                <rect x={mx - 13} y={my - 10} width={26} height={19} rx={6} fill="#121316" stroke="rgb(237 237 239 / .12)" />
+                <text x={mx} y={my + 4} textAnchor="middle" fontSize={12} className="t-data" fill={role ? color : "#9a9ca3"}>
                   {e.w}
                 </text>
               </g>
@@ -64,7 +64,7 @@ export function GraphView({ g, s }: { g: Graph; s: GraphState }) {
       {g.names.map((name, i) => {
         const { x, y } = px(i);
         const role = s.roles[i];
-        const color = role ? ROLE_COLOR[role] : "rgb(238 243 255 / .55)";
+        const color = role ? ROLE_COLOR[role] : "rgb(237 237 239 / .55)";
         const badge = s.badge?.[i];
         return (
           <g key={i}>
@@ -72,16 +72,16 @@ export function GraphView({ g, s }: { g: Graph; s: GraphState }) {
               cx={x}
               cy={y}
               r={R}
-              fill="#121a36"
+              fill="#141518"
               animate={{ stroke: color, strokeWidth: role ? 3 : 1.6 }}
               transition={{ duration: 0.25 }}
               style={{ filter: role === "active" ? `drop-shadow(0 0 10px ${color})` : undefined }}
             />
-            <text x={x} y={y + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill="#EEF3FF">
+            <text x={x} y={y + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill="#ededef">
               {name}
             </text>
             {badge != null && (
-              <text x={x} y={y + R + 15} textAnchor="middle" fontSize={11.5} className="t-data" fill={role ? color : "#A7B3D1"}>
+              <text x={x} y={y + R + 15} textAnchor="middle" fontSize={11.5} className="t-data" fill={role ? color : "#9a9ca3"}>
                 {badge}
               </text>
             )}
@@ -181,8 +181,8 @@ export function MatrixView({ g, s }: { g: Graph; s: GraphState }) {
                   key={j}
                   className="h-9 w-10 rounded-[8px] border text-center text-glacier transition-colors duration-200"
                   style={{
-                    borderColor: role ? ROLE_COLOR[role] : "rgb(238 243 255 / .1)",
-                    background: role ? `color-mix(in srgb, ${ROLE_COLOR[role]} 20%, transparent)` : "rgb(238 243 255 / .03)",
+                    borderColor: role ? ROLE_COLOR[role] : "rgb(237 237 239 / .1)",
+                    background: role ? `color-mix(in srgb, ${ROLE_COLOR[role]} 20%, transparent)` : "rgb(237 237 239 / .03)",
                   }}
                 >
                   {showNum(v)}

@@ -14,7 +14,7 @@
 .py-root :not(pre) > code {
   padding: 0.08em 0.38em;
   border-radius: 6px;
-  background: rgb(238 243 255 / 0.07);
+  background: rgb(237 237 239 / 0.07);
   color: var(--color-glacier);
   white-space: break-spaces;
 }
@@ -29,23 +29,23 @@
 .py-root .tok-comment { color: var(--color-mist); font-style: italic; }
 .py-root .tok-definition,
 .py-root .tok-className { color: #8fc2ff; font-weight: 600; }
-.py-root .tok-propertyName { color: #cfe0ff; }
+.py-root .tok-propertyName { color: #d4d4d8; }
 .py-root .tok-operator,
 .py-root .tok-punctuation { color: #b9c4e0; }
-.py-root .tok-variableName2 { color: #eef3ff; }
+.py-root .tok-variableName2 { color: #ededef; }
 .py-root .tok-invalid { color: var(--color-pom); }
 
 /* Editor shell */
 .py-editor {
   border-radius: 20px;
-  border: 1px solid rgb(238 243 255 / 0.1);
-  background: #0f1730;
+  border: 1px solid rgb(237 237 239 / 0.1);
+  background: #0b0c0e;
   overflow: hidden;
   transition: border-color var(--base) var(--ease-out), box-shadow var(--base) var(--ease-out);
 }
 .py-editor:has(.cm-focused) {
-  border-color: rgb(238 243 255 / 0.28);
-  box-shadow: 0 0 0 4px rgb(106 92 255 / 0.35);
+  border-color: rgb(237 237 239 / 0.28);
+  box-shadow: 0 0 0 4px rgb(91 157 255 / 0.35);
 }
 .py-editor .cm-editor { height: 100%; }
 .py-editor .cm-scroller { overscroll-behavior: contain; }
@@ -70,7 +70,7 @@
   transition: transform var(--base) var(--ease-out), opacity var(--base) var(--ease-out);
 }
 .py-row:hover,
-.py-row:focus-visible { background: rgb(238 243 255 / 0.035); }
+.py-row:focus-visible { background: rgb(237 237 239 / 0.035); }
 .py-row:hover::before,
 .py-row:focus-visible::before { opacity: 1; transform: scaleY(1.5); }
 .py-row:focus-visible { outline-offset: -3px; }
@@ -81,7 +81,7 @@
   height: 2px;
   overflow: hidden;
   border-radius: 2px;
-  background: rgb(238 243 255 / 0.1);
+  background: rgb(237 237 239 / 0.1);
 }
 .py-loading-line::after {
   content: "";
@@ -144,7 +144,7 @@
   padding: 16px 16px 14px;
   border-radius: 14px;
   background: rgb(255 255 255 / 0.02);
-  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(237 237 239 / 0.07);
   transition:
     background-color var(--quick) var(--ease-out),
     box-shadow var(--quick) var(--ease-out),
@@ -168,7 +168,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: rgb(167 179 209 / 0.6);
+  color: rgb(154 156 163 / 0.6);
 }
 .task-card-topic {
   display: inline-flex;
@@ -209,7 +209,7 @@
 }
 .task-card-sig {
   font-size: 0.74rem;
-  color: rgb(167 179 209 / 0.75);
+  color: rgb(154 156 163 / 0.75);
 }
 .task-card-badge {
   margin-left: auto;
@@ -268,7 +268,7 @@
   gap: 7px;
   padding: 18px 20px;
   border-radius: 16px;
-  box-shadow: inset 0 0 0 1px rgb(238 243 255 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(237 237 239 / 0.07);
 }
 .task-topics-head {
   margin-bottom: 4px;
@@ -284,7 +284,7 @@
   font-size: 0.8rem;
 }
 .task-topic-name {
-  color: rgb(214 222 242 / 0.9);
+  color: rgb(220 221 224 / 0.9);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

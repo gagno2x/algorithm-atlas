@@ -20,9 +20,9 @@ import {
 } from "./model";
 
 const AMBER = "#FFB23F";
-const INK = "#0F1730";
-const GLACIER = "#EEF3FF";
-const POM = "#F24E6E";
+const INK = "#0b0c0e";
+const GLACIER = "#ededef";
+const POM = "#ff5a4e";
 
 export interface CityMapProps {
   /** Driving minutes per cell, or null when there are no stations. */
@@ -173,8 +173,8 @@ export function CityMap({
 
           {/* Impassable cells: a plain hatched band, crossable only where a crossing edge exists */}
           <g aria-hidden fill="none" strokeLinecap="round">
-            <path d={RIVER_D} stroke="#1A2244" strokeOpacity={0.95} strokeWidth={CS * 0.62} />
-            <path d={RIVER_D} stroke="#A7B3D1" strokeOpacity={0.22} strokeWidth={CS * 0.5} strokeDasharray="2 6" />
+            <path d={RIVER_D} stroke="#2b2c2e" strokeOpacity={0.95} strokeWidth={CS * 0.62} />
+            <path d={RIVER_D} stroke="#9a9ca3" strokeOpacity={0.22} strokeWidth={CS * 0.5} strokeDasharray="2 6" />
           </g>
 
           {/* Blocks */}
@@ -256,7 +256,7 @@ export function CityMap({
               fill="none"
               stroke={GLACIER}
               strokeWidth={2}
-              style={{ filter: "drop-shadow(0 0 6px rgb(106 92 255 / .9))" }}
+              style={{ filter: "drop-shadow(0 0 6px rgb(91 157 255 / .9))" }}
             />
           )}
         </svg>
@@ -278,7 +278,7 @@ function Block({ c, b, front }: { c: CellDef; b: number; front: boolean }) {
   const rx = deck ? 4 : 7;
   return (
     <g className="amb-cell" data-i={c.i}>
-      {!deck && <rect x={gx - 1} y={gy + 3} width={gw} height={gh} rx={rx} fill="#060A1A" opacity={0.85} />}
+      {!deck && <rect x={gx - 1} y={gy + 3} width={gw} height={gh} rx={rx} fill="#0e0f11" opacity={0.85} />}
       <rect
         className="amb-base"
         x={gx}
@@ -286,7 +286,7 @@ function Block({ c, b, front }: { c: CellDef; b: number; front: boolean }) {
         width={gw}
         height={gh}
         rx={rx}
-        fill={deck ? "#26305E" : c.base}
+        fill={deck ? "#3c3d3f" : c.base}
         stroke={GLACIER}
         strokeOpacity={deck ? 0.4 : 0.07}
         strokeWidth={deck ? 1.2 : 1}

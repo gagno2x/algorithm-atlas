@@ -10,7 +10,7 @@ import { today, useLearnProgress } from "../progress";
 import { UI } from "../ui";
 import { UIX } from "../uiMore";
 
-const STATUS_TONE: Record<DailyStatus | "today", string> = { onDay: "#5EE6C1", today: "#5EE6C1", later: "#4F9DFF", open: "#A7B3D1" };
+const STATUS_TONE: Record<DailyStatus | "today", string> = { onDay: "#5EE6C1", today: "#5EE6C1", later: "#4F9DFF", open: "#9a9ca3" };
 
 /** Today's challenge with its kind, lesson, estimate and status; the last seven days beside it. */
 export function DailyChallenge() {
@@ -23,7 +23,7 @@ export function DailyChallenge() {
   const status = dailyStatus(d, prog);
   const history = dailyHistory(prog, 7, date);
   const streak = dailyStreak(prog, date);
-  const accent = AREAS.find((a) => a.id === d.topic.area)?.accent ?? "#6A5CFF";
+  const accent = AREAS.find((a) => a.id === d.topic.area)?.accent ?? "#5b9dff";
   const statusText = status === "onDay" ? x.status.today : status === "later" ? u.alreadySolved : x.status.open;
 
   return (
@@ -36,7 +36,7 @@ export function DailyChallenge() {
           <p className="t-body text-mist">{x.dailySub}</p>
         </div>
         <span className="t-small inline-flex items-center gap-2 rounded-full border border-glacier/12 px-3 py-1.5 text-glacier">
-          <Flame size={15} className={streak ? "text-[#F24E6E]" : "text-mist"} />
+          <Flame size={15} className={streak ? "text-[#ff5a4e]" : "text-mist"} />
           {x.dailyStreak(streak)}
         </span>
       </div>
