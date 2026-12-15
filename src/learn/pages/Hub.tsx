@@ -514,7 +514,13 @@ function Catalog() {
               ))}
             </div>
           ) : (
-            <p className="t-body text-mist">{u.noResults}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="t-body text-mist">{u.noResults}</p>
+              <button type="button" onClick={clear} className="btn btn-ghost t-small">
+                <X size={14} aria-hidden />
+                {h.clear}
+              </button>
+            </div>
           )}
         </div>
       ) : (

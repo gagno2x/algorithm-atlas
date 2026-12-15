@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Check, Clock } from "lucide-react";
 import { useI18n } from "../../i18n/I18n";
 import { href } from "../../router";
@@ -33,7 +33,9 @@ export function TopicPage({ topic }: { topic: Topic }) {
   const state = lessonState(topic, prog);
   const isSaved = prog.saved.includes(topic.id);
   const places = placesOf(topic.id, PATHS);
-  const outline = topic.body.filter((b) => b.kind === "h").map((b) => (b.kind === "h" ? b.text[lang] : ""));
+  const outline = useMemo(() => topic.body.flatMap((b, i) => (b.kind === "h" ? [{ id: `lesson-h-${i}`, text: b.text[lang] }] : [])), [topic, lang]);
+  const firstUnsolved = topic.exercises.find((e) => !prog.solved[e.id]);
+  const resume = solvedHere > 0 && firstUnsolved;
   const hasMistakes = topic.body.some((b) => b.kind === "note" && b.tone === "warn");
   const missing = topic.prereqs.some((p) => TOPIC_BY_ID[p] && !["done", "known"].includes(lessonState(TOPIC_BY_ID[p], prog)));
   const recommended = (topic.recommended ?? []).filter((p) => TOPIC_BY_ID[p]);
@@ -78,8 +80,8 @@ export function TopicPage({ topic }: { topic: Topic }) {
             {isSaved ? <BookmarkCheck size={15} className="text-[var(--accent)]" /> : <Bookmark size={15} />} {isSaved ? j.saved : j.save}
           </button>
           {topic.exercises.length > 0 && (
-            <button type="button" className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 text-mist transition-colors hover:text-glacier" onClick={() => jumpToId("practice-h", -110)}>
-              <ArrowDown size={15} /> {UIP[lang].toExercises}
+            <button type="button" className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 text-mist transition-colors hover:text-glacier" onClick={() => jumpToId(resume ? `ex-${firstUnsolved.id}` : "practice-h", -110)}>
+              <ArrowDown size={15} /> {resume ? UIP[lang].toUnsolved : UIP[lang].toExercises}
             </button>
           )}
         </div>
@@ -116,7 +118,11 @@ export function TopicPage({ topic }: { topic: Topic }) {
           <span className="stage-label">{j.inThisLesson}</span>
           <ul className="lesson-outline">
             {outline.map((h) => (
-              <li key={h}>{h}</li>
+              <li key={h.id}>
+                <a href={`#${h.id}`} className="hover:text-glacier" onClick={(e) => (e.preventDefault(), jumpToId(h.id, -110))}>
+                  {h.text}
+                </a>
+              </li>
             ))}
             {hasMistakes && <li>{j.mistakesLine}</li>}
             {topic.exercises.length > 0 && <li>{j.exercisesLine(topic.exercises.length)}</li>}
@@ -124,10 +130,12 @@ export function TopicPage({ topic }: { topic: Topic }) {
         </div>
       </header>
 
+      <div className="flex flex-col gap-12 xl:grid xl:grid-cols-[minmax(0,1fr)_200px] xl:gap-14">
+      <div className="flex min-w-0 flex-col gap-12">
       <Lesson blocks={topic.body} />
 
       {topic.exercises.length > 0 && (
-        <section aria-labelledby="practice-h" className="flex flex-col gap-5">
+        <section aria-labelledby="practice-h" className="flex scroll-mt-28 flex-col gap-5">
           <div className="flex flex-col gap-2">
             <h2 id="practice-h" className="t-h2">
               {u.practice}
@@ -139,6 +147,9 @@ export function TopicPage({ topic }: { topic: Topic }) {
           ))}
         </section>
       )}
+      </div>
+      {(outline.length > 0 || topic.exercises.length > 0) && <LessonToc items={outline} exercises={topic.exercises.map((e) => ({ id: `ex-${e.id}`, done: !!prog.solved[e.id] }))} />}
+      </div>
 
       {places.length > 0 && (
         <section aria-labelledby="paths-in-h" className="flex flex-col gap-4">
@@ -216,5 +227,83 @@ function PrereqChip({ id, soft }: { id: string; soft?: boolean }) {
       {ok && <Check size={12} strokeWidth={3} className="text-[#5EE6C1]" />}
       {t.title[lang]}
     </a>
+  );
+}
+
+/** Sticky contents for wide screens: lesson sections plus one dot per exercise, the current section lit. */
+function LessonToc({ items, exercises }: { items: { id: string; text: string }[]; exercises: { id: string; done: boolean }[] }) {
+  const { lang } = useI18n();
+  const p = UIP[lang];
+  const [active, setActive] = useState(items[0]?.id);
+  useEffect(() => {
+    // The current section is the last heading that has passed just under the top bar.
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      let cur = items[0]?.id;
+      for (const it of items) {
+        const el = document.getElementById(it.id);
+        if (el && el.getBoundingClientRect().top < 160) cur = it.id;
+      }
+      setActive(cur);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [items]);
+  return (
+    <nav aria-label={p.contents} className="lesson-toc hidden xl:block">
+      <div className="sticky top-28 flex flex-col gap-3">
+        <span className="stage-label">{p.contents}</span>
+        <ol className="flex flex-col">
+          {items.map((it) => (
+            <li key={it.id}>
+              <a
+                href={`#${it.id}`}
+                aria-current={active === it.id ? "location" : undefined}
+                className="lesson-toc-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  jumpToId(it.id, -110);
+                }}
+              >
+                {it.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+        {exercises.length > 0 && (
+          <a
+            href="#practice-h"
+            className="lesson-toc-link"
+            onClick={(e) => {
+              e.preventDefault();
+              const next = exercises.find((x) => !x.done);
+              jumpToId(next ? next.id : "practice-h", -110);
+            }}
+          >
+            <span className="flex flex-col gap-2">
+              <span>
+                {UI[lang].practice}{" "}
+                <span className="t-data text-mist">
+                  {exercises.filter((x) => x.done).length}/{exercises.length}
+                </span>
+              </span>
+              <span className="flex flex-wrap gap-1.5" aria-hidden>
+                {exercises.map((x) => (
+                  <span key={x.id} className={cn("size-2 rounded-full", x.done ? "bg-[var(--ok)]" : "bg-glacier/15")} />
+                ))}
+              </span>
+            </span>
+          </a>
+        )}
+      </div>
+    </nav>
   );
 }

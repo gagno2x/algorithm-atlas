@@ -17,6 +17,7 @@ import { setPageContext } from "../tutor/bus";
 import { UI } from "../ui";
 import { UIX } from "../uiMore";
 import { usePoints } from "./usePoints";
+import { heroTarget } from "../../hero/heroData";
 
 export function ProgressPage() {
   const { lang } = useI18n();
@@ -61,6 +62,16 @@ export function ProgressPage() {
         </RevealHeading>
         <p className="t-body-l text-mist">{u.progressSub}</p>
       </header>
+
+      {s.points === 0 && (
+        <section className="glass-stack flex flex-col items-start gap-4 rounded-[24px] p-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="t-body measure text-mist">{u.progressEmpty}</p>
+          <a href={heroTarget(prog).to} className="btn btn-launch shrink-0">
+            {u.progressEmptyCta}
+            <ArrowRight size={16} aria-hidden />
+          </a>
+        </section>
+      )}
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat icon={<Trophy size={20} />} tone="#FFB23F" value={s.points} label={u.totalPoints} />

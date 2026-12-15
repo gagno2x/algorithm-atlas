@@ -117,6 +117,8 @@ export interface LearnUI {
   resetConfirm: string;
   resetWarn: string;
   resetCancel: string;
+  progressEmpty: string;
+  progressEmptyCta: string;
   recent: string;
   nothingYet: string;
   pointsRule: string;
@@ -285,6 +287,8 @@ const en: LearnUI = {
   resetConfirm: "Yes, erase everything",
   resetWarn: "This deletes every lesson, exercise, point, streak and project mark saved in this browser. It cannot be undone.",
   resetCancel: "Keep my progress",
+  progressEmpty: "Nothing is saved in this browser yet. Solve one exercise and your points, streak and finished lessons will show up here.",
+  progressEmptyCta: "Start with the basics",
   recent: "Recently solved",
   nothingYet: "Nothing solved yet. Your first exercise is a few minutes away.",
   pointsRule: "Beginner 10 · Intermediate 20 · Advanced 35 · Expert 50 points per first solve, +50% without hints. Re-solving earns nothing.",
@@ -444,6 +448,8 @@ const ru: LearnUI = {
   resetConfirm: "Да, стереть всё",
   resetWarn: "Будут удалены все уроки, упражнения, очки, серия дней и отметки проектов, сохранённые в этом браузере. Отменить это нельзя.",
   resetCancel: "Оставить прогресс",
+  progressEmpty: "В этом браузере пока ничего не сохранено. Реши одно упражнение — и здесь появятся очки, серия и пройденные уроки.",
+  progressEmptyCta: "Начать с основ",
   recent: "Недавно решено",
   nothingYet: "Пока ничего не решено. До первого упражнения — пара минут.",
   pointsRule: "Начальный 10 · Средний 20 · Продвинутый 35 · Эксперт 50 очков за первое решение, +50% без подсказок. Повторное решение очков не даёт.",
@@ -603,6 +609,8 @@ const ka: LearnUI = {
   resetConfirm: "დიახ, ყველაფრის წაშლა",
   resetWarn: "წაიშლება ამ ბრაუზერში შენახული ყველა გაკვეთილი, სავარჯიშო, ქულა, სერია და პროექტის ნიშანი. ამის გაუქმება შეუძლებელია.",
   resetCancel: "პროგრესის დატოვება",
+  progressEmpty: "ამ ბრაუზერში ჯერ არაფერია შენახული. ამოხსენი ერთი სავარჯიშო და აქ გამოჩნდება ქულები, სერია და დასრულებული გაკვეთილები.",
+  progressEmptyCta: "საფუძვლებით დაწყება",
   recent: "ბოლოს ამოხსნილი",
   nothingYet: "ჯერ არაფერია ამოხსნილი. პირველ სავარჯიშომდე რამდენიმე წუთია.",
   pointsRule: "დამწყები 10 · საშუალო 20 · მოწინავე 35 · ექსპერტი 50 ქულა პირველ ამოხსნაზე, +50% მინიშნებების გარეშე. განმეორებითი ამოხსნა ქულას არ იძლევა.",

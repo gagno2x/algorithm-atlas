@@ -103,7 +103,7 @@ export function Nav({ section, chapter }: { section: Section; chapter: number })
           href={href("progress")}
           aria-label={s.nav.progress}
           aria-current={section === "progress" ? "page" : undefined}
-          className={cn("btn btn-icon ml-auto size-10 shrink-0 md:ml-0", section === "progress" && "text-[var(--warn)]")}
+          className={cn("btn btn-icon ml-auto size-10 shrink-0 lg:ml-0", section === "progress" && "text-[var(--warn)]")}
         >
           <Trophy size={18} strokeWidth={1.9} />
         </a>
@@ -144,7 +144,7 @@ export function Nav({ section, chapter }: { section: Section; chapter: number })
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
         {open && (
-          <div ref={sheet} id="nav-sheet" className="nav-sheet md:hidden">
+          <div ref={sheet} id="nav-sheet" className="nav-sheet lg:hidden">
             {GROUPS.map((g) => (
               <section key={g.id} aria-label={s.groups[g.id]}>
                 <h2>{s.groups[g.id]}</h2>

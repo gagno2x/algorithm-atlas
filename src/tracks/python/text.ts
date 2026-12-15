@@ -17,6 +17,9 @@ export interface PyText {
   clearFilters: string;
   problemOf: (a: number, b: number) => string;
   backToList: string;
+  paneTask: string;
+  paneCode: string;
+  paneSwitch: string;
   examples: string;
   hints: string;
   hintN: (n: number) => string;
@@ -90,6 +93,9 @@ const en: PyText = {
   clearFilters: "Clear filters",
   problemOf: (a, b) => `Problem ${a} of ${b}`,
   backToList: "All problems",
+  paneTask: "Task",
+  paneCode: "Code",
+  paneSwitch: "Show the task or the editor",
   examples: "Examples",
   hints: "Hints",
   hintN: (n) => `Hint ${n}`,
@@ -170,6 +176,9 @@ const ru: PyText = {
   clearFilters: "Сбросить фильтры",
   problemOf: (a, b) => `Задача ${a} из ${b}`,
   backToList: "Все задачи",
+  paneTask: "Задание",
+  paneCode: "Код",
+  paneSwitch: "Показать задание или редактор",
   examples: "Примеры",
   hints: "Подсказки",
   hintN: (n) => `Подсказка ${n}`,
@@ -250,6 +259,9 @@ const ka: PyText = {
   clearFilters: "ფილტრების გასუფთავება",
   problemOf: (a, b) => `ამოცანა ${a}, სულ ${b}`,
   backToList: "ყველა ამოცანა",
+  paneTask: "დავალება",
+  paneCode: "კოდი",
+  paneSwitch: "დავალების ან რედაქტორის ჩვენება",
   examples: "მაგალითები",
   hints: "მინიშნებები",
   hintN: (n) => `მინიშნება ${n}`,

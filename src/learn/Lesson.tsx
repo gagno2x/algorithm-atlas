@@ -28,7 +28,7 @@ export function Lesson({ blocks }: { blocks: Block[] }) {
             );
           case "h":
             return (
-              <h2 key={i} className="t-h3 mt-4 text-glacier">
+              <h2 key={i} id={`lesson-h-${i}`} className="t-h3 mt-4 scroll-mt-28 text-glacier">
                 {b.text[lang]}
               </h2>
             );

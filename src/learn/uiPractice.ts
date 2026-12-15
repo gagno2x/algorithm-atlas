@@ -26,6 +26,8 @@ export interface PracticeUI {
   reset: string;
   thisPath: string;
   toExercises: string;
+  toUnsolved: string;
+  contents: string;
   hubTitle: string;
   hubSub: (n: number) => string;
 }
@@ -56,6 +58,8 @@ export const UIP: Record<Lang, PracticeUI> = {
     reset: "Reset filters",
     thisPath: "Practise this path",
     toExercises: "Go to the exercises",
+    toUnsolved: "Next unsolved exercise",
+    contents: "Contents",
     hubTitle: "Just practise",
     hubSub: (n) => `${n} exercises from every lesson, by level and kind`,
   },
@@ -84,6 +88,8 @@ export const UIP: Record<Lang, PracticeUI> = {
     reset: "Сбросить фильтры",
     thisPath: "Практика по этому пути",
     toExercises: "Сразу к упражнениям",
+    toUnsolved: "К нерешённому упражнению",
+    contents: "Содержание",
     hubTitle: "Просто порешать",
     hubSub: (n) => `${n} задач из всех уроков, по уровню и виду`,
   },
@@ -112,6 +118,8 @@ export const UIP: Record<Lang, PracticeUI> = {
     reset: "ფილტრების გასუფთავება",
     thisPath: "ამ გზის პრაქტიკა",
     toExercises: "პირდაპირ სავარჯიშოებზე",
+    toUnsolved: "შემდეგი ამოუხსნელი სავარჯიშო",
+    contents: "შინაარსი",
     hubTitle: "უბრალოდ ამოხსნა",
     hubSub: (n) => `${n} ამოცანა ყველა გაკვეთილიდან, დონისა და სახის მიხედვით`,
   },

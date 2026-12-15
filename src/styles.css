@@ -3381,7 +3381,7 @@ html {
   color: var(--text);
   background: rgb(255 255 255 / 0.06);
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .nav-groups {
     display: none;
   }
@@ -3398,3 +3398,45 @@ footer,
 .outro {
   padding-bottom: 88px;
 }
+
+/* Lesson contents (wide screens) */
+.lesson-toc-link {
+  display: block;
+  border-left: 1px solid var(--border);
+  padding: 6px 0 6px 14px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.lesson-toc-link:hover { color: var(--text); }
+.lesson-toc-link[aria-current="location"] {
+  color: var(--text);
+  border-left-color: var(--accent, var(--info));
+}
+.lesson-toc-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* Python: task / code switch below lg */
+.py-pane-switch {
+  position: sticky;
+  top: calc(var(--nav-h, 64px) + 8px);
+  z-index: 20;
+  display: flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #121316;
+  box-shadow: var(--shadow-card);
+}
+.py-pane-switch button {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.py-pane-switch button[aria-pressed="true"] { background: rgb(237 237 239 / 0.1); color: var(--text); }
+.py-pane-switch button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
