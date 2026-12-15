@@ -48,6 +48,10 @@ interface HeroText {
   tracksLabel: string;
   branchesLabel: string;
   pathsCta: string;
+  startCta: string;
+  continueCta: string;
+  mapCta: string;
+  stats: { topics: string; exercises: string; projects: string; python: string; sat: string };
   graph: GraphText;
 }
 
@@ -58,6 +62,10 @@ export const HERO_TEXT: Record<Lang, HeroText> = {
     tracksLabel: "Tracks",
     branchesLabel: "Fields of study",
     pathsCta: "Learning paths",
+    startCta: "Start with the basics",
+    continueCta: "Continue",
+    mapCta: "Explore the map",
+    stats: { topics: "topics", exercises: "exercises", projects: "projects", python: "Python problems", sat: "SAT questions" },
     graph: {
       tab: "Knowledge graph",
       search: "Search lessons",
@@ -104,6 +112,10 @@ export const HERO_TEXT: Record<Lang, HeroText> = {
     tracksLabel: "Разделы",
     branchesLabel: "Области знаний",
     pathsCta: "Учебные пути",
+    startCta: "Начать с основ",
+    continueCta: "Продолжить",
+    mapCta: "Изучить карту",
+    stats: { topics: "тем", exercises: "упражнений", projects: "проектов", python: "задач на Python", sat: "вопросов SAT" },
     graph: {
       tab: "Граф знаний",
       search: "Поиск уроков",
@@ -150,6 +162,10 @@ export const HERO_TEXT: Record<Lang, HeroText> = {
     tracksLabel: "განყოფილებები",
     branchesLabel: "სასწავლო სფეროები",
     pathsCta: "სასწავლო გზები",
+    startCta: "საფუძვლებით დაწყება",
+    continueCta: "გაგრძელება",
+    mapCta: "რუკის დათვალიერება",
+    stats: { topics: "თემა", exercises: "სავარჯიშო", projects: "პროექტი", python: "Python ამოცანა", sat: "SAT კითხვა" },
     graph: {
       tab: "ცოდნის გრაფი",
       search: "გაკვეთილების ძებნა",

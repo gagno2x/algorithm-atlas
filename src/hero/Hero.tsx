@@ -1,13 +1,13 @@
-import { lazy, Suspense, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useEffect, useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight, Network } from "lucide-react";
 import { useI18n } from "../i18n/I18n";
 import { useReducedMotion } from "../motion/hooks";
 import { DUR, EASE } from "../motion/tokens";
 import { scrollToId } from "../motion/SmoothScroll";
 import { SITE } from "../i18n/site";
 import { href, openLearnAt } from "../router";
-import { Button } from "../ui/Button";
+import { useLearnProgress } from "../learn/progress";
 import { AREAS } from "../learn/content/areas";
 import type { AreaId } from "../learn/types";
 import { HERO_TEXT } from "./text";
@@ -26,6 +26,18 @@ export function Hero() {
   const h = HERO_TEXT[lang];
   const reduced = useReducedMotion();
   const [focus, setFocus] = useState<AreaId | null>(null);
+  const prog = useLearnProgress();
+  // Content-derived data (counts, the continue target) loads with the content, after the first paint.
+  const [data, setData] = useState<typeof import("./heroData") | null>(null);
+  useEffect(() => {
+    let live = true;
+    import("./heroData").then((m) => live && setData(m));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const target = data?.heroTarget(prog);
+  const n = data?.COUNTS;
 
   return (
     <section id="top" className="atlas-hero relative isolate overflow-hidden">
@@ -58,17 +70,34 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: DUR.base, ease: EASE.out, delay: 0.65 }}
           >
-            <Button variant="launch" onClick={() => scrollToId("tracks")}>
-              {s.heroCta}
-              <span className="launch-well" aria-hidden>
-                <ArrowDown size={18} strokeWidth={2.4} />
-              </span>
-            </Button>
-            <a href={href("paths")} className="btn btn-orbit">
-              {h.pathsCta}
-              <ArrowRight size={16} strokeWidth={2.2} />
+            <a href={target?.to ?? href("learn")} className="btn btn-launch">
+              {target?.returning ? h.continueCta : h.startCta}
+              <ArrowRight size={17} strokeWidth={2.2} aria-hidden />
             </a>
+            <button type="button" className="btn btn-orbit" onClick={() => scrollToId("knowledge-graph")}>
+              <Network size={16} strokeWidth={2} aria-hidden />
+              {h.mapCta}
+            </button>
           </motion.div>
+
+          {n && (
+            <ul className="hero-stats">
+              {([
+                [n.topics, h.stats.topics, href("learn")],
+                [n.exercises, h.stats.exercises, href("practice")],
+                [n.projects, h.stats.projects, href("projects")],
+                [n.python, h.stats.python, href("python")],
+                [n.sat, h.stats.sat, href("sat")],
+              ] as const).map(([v, label, to]) => (
+                <li key={label}>
+                  <a href={to} className="hero-stat">
+                    <strong>{v}</strong>
+                    <span>{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {/* The fields as real links: keyboard and screen-reader users get the same ways in, and pointing at one lights it in the graph. */}
           <nav aria-label={h.branchesLabel} className="sr-only">
@@ -99,8 +128,9 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="relative min-w-0 lg:col-span-7"
-          role="img"
+          id="knowledge-graph"
+          className="relative min-w-0 scroll-mt-24 lg:col-span-7"
+          role="region"
           aria-label={h.sceneLabel}
           initial={reduced ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

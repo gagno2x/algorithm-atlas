@@ -3100,3 +3100,301 @@ button.glass-stack:hover {
 .py-chip[aria-pressed="true"] .py-chip-dot {
   background: #0b0c0e;
 }
+
+/* =====================================================================
+   Atlas system. Semantic tokens, one quiet background field, and one
+   card language for every catalog. Each accent keeps a single meaning.
+   ===================================================================== */
+:root {
+  /* Surfaces and text */
+  --bg: #0b0c0e;
+  --bg-raised: #111214;
+  --text: #ededef;
+  --text-muted: #9a9ca3;
+  --text-faint: #6b6d74;
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.16);
+  --focus: #ededef;
+  /* Status: always paired with a word and an icon, never colour alone */
+  --ok: #5ee6c1;
+  --err: #ff5a4e;
+  --warn: #ffb23f;
+  --info: #5b9dff;
+  /* Sections */
+  --sec-learn: #5ee6c1;
+  --sec-algorithms: #ff5a4e;
+  --sec-python: #5b9dff;
+  --sec-sat: #f2c14e;
+  /* Depth */
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 10px 24px -18px rgb(0 0 0 / 0.9);
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 18px 36px -22px rgb(0 0 0 / 0.95);
+}
+
+/* The field: a faint coordinate grid with rare dots and two low lights. Never takes a click. */
+.atlas-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 82% -10%, rgb(91 157 255 / 0.07), transparent 60%),
+    radial-gradient(44rem 32rem at -6% 108%, rgb(94 230 193 / 0.045), transparent 62%),
+    var(--bg);
+}
+.atlas-field::before,
+.atlas-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+/* Grid lines every 48px, fading toward the edges. */
+.atlas-field::before {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 85%);
+}
+/* Rare intersections marked with a dot. */
+.atlas-field::after {
+  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.16) 1px, transparent 1.5px);
+  background-size: 192px 192px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, #000 10%, transparent 80%);
+}
+.atlas-field[data-tone="catalog"]::before {
+  opacity: 0.75;
+}
+.atlas-field[data-tone="catalog"] {
+  background:
+    radial-gradient(50rem 30rem at 90% -12%, rgb(91 157 255 / 0.05), transparent 60%),
+    var(--bg);
+}
+/* Editors and long reading: almost nothing. */
+.atlas-field[data-tone="quiet"] {
+  background: var(--bg);
+}
+.atlas-field[data-tone="quiet"]::before {
+  opacity: 0.35;
+}
+.atlas-field[data-tone="quiet"]::after {
+  display: none;
+}
+body {
+  background: transparent !important;
+}
+html {
+  background: var(--bg);
+}
+
+/* Cards: monochrome, a soft border, a hairline accent on top, a small shadow, a gentle lift. */
+.card-3d,
+.classic-card,
+.task-card,
+.card3d-face {
+  position: relative;
+  box-shadow: var(--shadow-card) !important;
+}
+.card-3d::before,
+.classic-card::before,
+.task-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--accent, #ededef) 70%, transparent), transparent);
+  opacity: 0;
+  transition: opacity var(--base) var(--ease-out);
+  pointer-events: none;
+}
+.card-3d:hover::before,
+.card-3d:focus-within::before,
+.classic-card:hover::before,
+.classic-card:focus-within::before,
+.task-card:hover::before,
+.task-card:focus-visible::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-3d,
+  .classic-card,
+  .task-card {
+    transition:
+      transform var(--base) var(--ease-out),
+      box-shadow var(--base) var(--ease-out),
+      border-color var(--quick) var(--ease-out),
+      background-color var(--quick) var(--ease-out);
+  }
+  .card-3d:hover,
+  .card-3d:focus-within,
+  .classic-card:hover,
+  .classic-card:focus-within,
+  .task-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-lift) !important;
+    border-color: var(--border-strong);
+  }
+}
+/* Only the decorative thumbnail tilts, at most 2.5°, and only with a mouse on a wide screen. */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .card-cover > *,
+  .card3d-art {
+    transition: transform var(--slow) var(--ease-out) !important;
+  }
+  /* The drawing tilts inside its frame; the frame and the text stay put. */
+  .card-3d:hover .card-cover > * {
+    transform: perspective(700px) rotateX(2deg) rotateY(-2.5deg) scale(0.98) !important;
+  }
+  .card3d:hover .card3d-art {
+    transform: perspective(700px) rotateX(2deg) rotateY(-2deg) !important;
+  }
+}
+
+/* Page states: loading, failed. */
+.page-state {
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 120px var(--page-x) 40px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.page-state p {
+  max-width: 42ch;
+  color: var(--text);
+}
+.page-spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--text);
+  animation: page-spin 0.9s linear infinite;
+}
+@keyframes page-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* Hero counters: separate, readable figures that each lead somewhere. */
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgb(17 18 20 / 0.7);
+  transition: border-color var(--quick) var(--ease-out), background-color var(--quick) var(--ease-out);
+}
+.hero-stat strong {
+  font-size: 1.05rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.hero-stat span {
+  font-size: 0.74rem;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+.hero-stat:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-raised);
+}
+.btn-orbit svg:first-child {
+  transform: none !important;
+}
+
+/* Navigation groups */
+.nav-groups {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 8px;
+  background: var(--border-strong);
+}
+.nav-menu-btn {
+  display: none;
+}
+.nav-sheet {
+  position: absolute;
+  inset: calc(100% + 6px) var(--page-x) auto;
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background-color: #0e0f11;
+  isolation: isolate;
+  z-index: 60;
+  box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.9);
+}
+.nav-sheet h2 {
+  margin: 0 0 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.nav-sheet ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-sheet a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.nav-sheet a:hover,
+.nav-sheet a[aria-current="page"] {
+  color: var(--text);
+  background: rgb(255 255 255 / 0.06);
+}
+@media (max-width: 767px) {
+  .nav-groups {
+    display: none;
+  }
+  .nav-menu-btn {
+    display: inline-flex;
+  }
+}
+
+/* Tutor: a small round button that keeps clear of controls, with room left for it under every page. */
+#main {
+  padding-bottom: 24px;
+}
+footer,
+.outro {
+  padding-bottom: 88px;
+}
