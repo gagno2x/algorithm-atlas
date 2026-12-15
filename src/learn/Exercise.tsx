@@ -47,7 +47,7 @@ export function ExerciseCard({ ex, index, topicTitle }: { ex: Exercise; index?: 
   const done = !!solved || earned !== null;
 
   return (
-    <article className={cn("exercise glass-stack flex flex-col gap-5 rounded-[24px] p-5 sm:p-7", done && "exercise-done")} aria-labelledby={`${ex.id}-t`}>
+    <article id={`ex-${ex.id}`} className={cn("exercise glass-stack scroll-mt-28 flex flex-col gap-5 rounded-[24px] p-5 sm:p-7", done && "exercise-done")} aria-labelledby={`${ex.id}-t`}>
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {index !== undefined && <span className="t-data grid size-8 place-items-center rounded-full border border-glacier/15 text-[0.85rem] text-mist">{index + 1}</span>}
         <span id={`${ex.id}-t`} className="t-small font-semibold text-glacier">

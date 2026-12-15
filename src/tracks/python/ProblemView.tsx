@@ -28,6 +28,9 @@ export default function ProblemView({ problem }: { problem: Problem }) {
   const tx = PY_TEXT[lang];
   const reduced = useReducedMotion();
   const progress = useProgress();
+  // Below lg the statement and the editor share one column: a switch shows one at a time.
+  const [pane, setPane] = useState<"task" | "code">("task");
+  useEffect(() => setPane("task"), [problem.id]);
   const runner = useRunner();
   const phase = useRunnerPhase(runner);
   const index = PROBLEMS.indexOf(problem);
@@ -148,9 +151,17 @@ export default function ProblemView({ problem }: { problem: Problem }) {
         <h1 className="t-h2 text-balance text-glacier">{problem.title[lang]}</h1>
       </header>
 
+      <div role="group" aria-label={tx.paneSwitch} className="py-pane-switch lg:hidden">
+        {(["task", "code"] as const).map((p) => (
+          <button key={p} type="button" aria-pressed={pane === p} onClick={() => setPane(p)}>
+            {p === "task" ? tx.paneTask : tx.paneCode}
+          </button>
+        ))}
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left: statement, hints, solution */}
-        <div className="flex min-w-0 flex-col gap-5 lg:col-span-5">
+        <div className={cn("flex min-w-0 flex-col gap-5 lg:col-span-5", pane === "code" && "max-lg:hidden")}>
           <section className="glass-note glass-sheen flex flex-col gap-4 p-6 sm:p-7" aria-labelledby={`${escId}-st`}>
             <h2 id={`${escId}-st`} className="sr-only">
               {problem.title[lang]}
@@ -191,7 +202,7 @@ export default function ProblemView({ problem }: { problem: Problem }) {
         </div>
 
         {/* Right: editor, actions, results */}
-        <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-[88px] lg:col-span-7">
+        <div className={cn("flex min-w-0 flex-col gap-4 lg:sticky lg:top-[88px] lg:col-span-7", pane === "task" && "max-lg:hidden")}>
           <div className="relative rounded-[28px] border border-glacier/8 bg-[linear-gradient(180deg,rgba(22,23,26,.30),rgba(11,12,14,.10))] p-2 sm:p-3">
             <div className="flex items-center justify-between gap-3 px-3 pb-2.5 pt-1.5">
               <span className="py-code t-small text-mist">main.py</span>
