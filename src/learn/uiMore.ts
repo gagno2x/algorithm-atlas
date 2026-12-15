@@ -120,7 +120,7 @@ export const UIX: Record<Lang, LearnUIMore> = {
     testing: "How to test it",
     criteria: "Done when",
     hours: (n) => `about ${n} h`,
-    status2: { built: "Built", notBuilt: "Not built yet" },
+    status2: { built: "You marked it built", notBuilt: "Plan available" },
     nothingAtLevel: "No projects at this level yet.",
 
     inPaths: "In learning paths",
@@ -174,7 +174,7 @@ export const UIX: Record<Lang, LearnUIMore> = {
     testing: "Как проверить",
     criteria: "Проект готов, когда",
     hours: (n) => `около ${n} ч`,
-    status2: { built: "Собран", notBuilt: "Ещё не собран" },
+    status2: { built: "Отмечен как собранный", notBuilt: "План доступен" },
     nothingAtLevel: "Проектов этого уровня пока нет.",
 
     inPaths: "В учебных путях",
@@ -228,7 +228,7 @@ export const UIX: Record<Lang, LearnUIMore> = {
     testing: "როგორ შევამოწმოთ",
     criteria: "პროექტი მზადაა, როცა",
     hours: (n) => `დაახლოებით ${n} სთ`,
-    status2: { built: "აწყობილია", notBuilt: "ჯერ არ არის აწყობილი" },
+    status2: { built: "აწყობილად მონიშნული", notBuilt: "გეგმა ხელმისაწვდომია" },
     nothingAtLevel: "ამ დონის პროექტები ჯერ არ არის.",
 
     inPaths: "სასწავლო გზებში",

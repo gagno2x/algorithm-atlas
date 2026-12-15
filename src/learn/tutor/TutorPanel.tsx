@@ -97,11 +97,12 @@ export function TutorPanel() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={() => openTutor()}
-            className="glass-bench fixed right-4 bottom-4 z-50 flex h-12 items-center gap-2 rounded-full px-4 text-[0.9rem] font-semibold text-glacier shadow-[0_10px_30px_-10px_rgb(0_0_0/.6)] transition-transform hover:-translate-y-0.5 sm:right-6 sm:bottom-6"
+            title={u.tutor}
+            className="glass-bench fixed right-3 bottom-3 z-50 flex size-11 items-center justify-center gap-2 rounded-full text-[0.9rem] font-semibold text-glacier shadow-[0_10px_30px_-10px_rgb(0_0_0/.6)] transition-colors hover:border-[var(--border-strong)] sm:right-5 sm:bottom-5 min-[1536px]:w-auto min-[1536px]:px-4"
             aria-label={u.tutorTitle}
           >
-            <GraduationCap size={19} className="text-[#a3e635]" />
-            <span className="max-sm:hidden">{u.tutor}</span>
+            <GraduationCap size={19} aria-hidden />
+            <span className="hidden min-[1536px]:inline">{u.tutor}</span>
           </motion.button>
         )}
       </AnimatePresence>

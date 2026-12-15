@@ -106,7 +106,10 @@ export default function KnowledgeGraph({ lang, reduced, t, focusArea }: Props) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [hidden, setHidden] = useState<Set<AreaId>>(() => new Set());
   const [filters, setFilters] = useState(false);
-  const [mode, setMode] = useState<"3d" | "2d">("3d");
+  // Phones get the flat map: a small rotating sphere is unreadable on a narrow screen.
+  const [mode, setMode] = useState<"3d" | "2d">(() =>
+    typeof window !== "undefined" && window.matchMedia?.("(max-width: 760px)").matches ? "2d" : "3d",
+  );
   const [labels, setLabels] = useState(true);
   const [flow, setFlow] = useState(true);
   const [glow, setGlow] = useState(1);
@@ -120,7 +123,7 @@ export default function KnowledgeGraph({ lang, reduced, t, focusArea }: Props) {
   const st = useRef({
     cam: { tx: 0, ty: 0, tz: 0, k: 1, yaw: BASE_YAW, pitch: BASE_PITCH } as Cam,
     goal: { tx: 0, ty: 0, tz: 0, k: 1, yaw: BASE_YAW, pitch: BASE_PITCH } as Cam,
-    zf: 1,
+    zf: mode === "3d" ? 1 : 0,
     userMoved: false,
     lastTouch: 0,
     dragging: false,
@@ -131,7 +134,7 @@ export default function KnowledgeGraph({ lang, reduced, t, focusArea }: Props) {
     matches: null as Set<GNode> | null,
     hidden: new Set<AreaId>(),
     path: null as GNode[] | null,
-    mode: "3d" as "3d" | "2d",
+    mode: mode as "3d" | "2d",
     labels: true,
     flow: true,
     glow: 1,
@@ -349,7 +352,6 @@ export default function KnowledgeGraph({ lang, reduced, t, focusArea }: Props) {
       else s.zf = zt;
 
       // A slow drift around the graph while nobody is touching it.
-      if (s.mode === "3d" && !reduced && !s.dragging && !s.hover && !s.selected && now - s.lastTouch > 2600) s.goal.yaw += dt * 0.00006;
       if (!s.userMoved && (simulation.alpha() > 0.02 || busy)) {
         const g = fit();
         s.goal.tx = g.tx;

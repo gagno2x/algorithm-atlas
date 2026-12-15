@@ -115,6 +115,8 @@ export interface LearnUI {
   localNote: string;
   resetProgress: string;
   resetConfirm: string;
+  resetWarn: string;
+  resetCancel: string;
   recent: string;
   nothingYet: string;
   pointsRule: string;
@@ -280,7 +282,9 @@ const en: LearnUI = {
   byArea: "By area",
   localNote: "Progress is stored only in this browser (localStorage). Clearing site data, private windows or another device start from zero. There are no accounts, so nothing leaves your computer.",
   resetProgress: "Erase all progress",
-  resetConfirm: "Click again to erase",
+  resetConfirm: "Yes, erase everything",
+  resetWarn: "This deletes every lesson, exercise, point, streak and project mark saved in this browser. It cannot be undone.",
+  resetCancel: "Keep my progress",
   recent: "Recently solved",
   nothingYet: "Nothing solved yet. Your first exercise is a few minutes away.",
   pointsRule: "Beginner 10 · Intermediate 20 · Advanced 35 · Expert 50 points per first solve, +50% without hints. Re-solving earns nothing.",
@@ -437,7 +441,9 @@ const ru: LearnUI = {
   byArea: "По разделам",
   localNote: "Прогресс хранится только в этом браузере (localStorage). Очистка данных сайта, приватное окно или другое устройство начинают с нуля. Аккаунтов нет, поэтому ничего не покидает ваш компьютер.",
   resetProgress: "Стереть весь прогресс",
-  resetConfirm: "Нажмите ещё раз, чтобы стереть",
+  resetConfirm: "Да, стереть всё",
+  resetWarn: "Будут удалены все уроки, упражнения, очки, серия дней и отметки проектов, сохранённые в этом браузере. Отменить это нельзя.",
+  resetCancel: "Оставить прогресс",
   recent: "Недавно решено",
   nothingYet: "Пока ничего не решено. До первого упражнения — пара минут.",
   pointsRule: "Начальный 10 · Средний 20 · Продвинутый 35 · Эксперт 50 очков за первое решение, +50% без подсказок. Повторное решение очков не даёт.",
@@ -594,7 +600,9 @@ const ka: LearnUI = {
   byArea: "განყოფილებების მიხედვით",
   localNote: "პროგრესი მხოლოდ ამ ბრაუზერში ინახება (localStorage). საიტის მონაცემების წაშლა, პირადი ფანჯარა ან სხვა მოწყობილობა ნულიდან იწყება. ანგარიშები არ არის, ამიტომ თქვენი კომპიუტერიდან არაფერი გადის.",
   resetProgress: "მთელი პროგრესის წაშლა",
-  resetConfirm: "წასაშლელად კიდევ დააჭირეთ",
+  resetConfirm: "დიახ, ყველაფრის წაშლა",
+  resetWarn: "წაიშლება ამ ბრაუზერში შენახული ყველა გაკვეთილი, სავარჯიშო, ქულა, სერია და პროექტის ნიშანი. ამის გაუქმება შეუძლებელია.",
+  resetCancel: "პროგრესის დატოვება",
   recent: "ბოლოს ამოხსნილი",
   nothingYet: "ჯერ არაფერია ამოხსნილი. პირველ სავარჯიშომდე რამდენიმე წუთია.",
   pointsRule: "დამწყები 10 · საშუალო 20 · მოწინავე 35 · ექსპერტი 50 ქულა პირველ ამოხსნაზე, +50% მინიშნებების გარეშე. განმეორებითი ამოხსნა ქულას არ იძლევა.",

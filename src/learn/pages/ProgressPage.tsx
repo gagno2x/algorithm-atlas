@@ -30,7 +30,7 @@ export function ProgressPage() {
   useEffect(() => setPageContext({ topic: u.progressTitle }), [u]);
   useEffect(() => {
     if (!armed) return;
-    const t = window.setTimeout(() => setArmed(false), 3000);
+    const t = window.setTimeout(() => setArmed(false), 12000);
     return () => window.clearTimeout(t);
   }, [armed]);
 
@@ -268,10 +268,24 @@ export function ProgressPage() {
 
       <section className="flex flex-col gap-4 rounded-[20px] border border-glacier/10 p-5 sm:flex-row sm:items-center">
         <Info size={20} className="shrink-0 text-mist" />
-        <p className="t-small flex-1 text-mist">{u.localNote}</p>
-        <Button variant="danger" armed={armed} onClick={() => (armed ? (resetLearnProgress(), setArmed(false)) : setArmed(true))}>
-          {armed ? u.resetConfirm : u.resetProgress}
-        </Button>
+        <div className="flex flex-1 flex-col gap-2">
+          <p className="t-small text-mist">{u.localNote}</p>
+          {armed && (
+            <p className="t-small font-semibold text-glacier" role="alert">
+              {u.resetWarn}
+            </p>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {armed && (
+            <Button variant="bead" onClick={() => setArmed(false)}>
+              {u.resetCancel}
+            </Button>
+          )}
+          <Button variant="danger" armed={armed} onClick={() => (armed ? (resetLearnProgress(), setArmed(false)) : setArmed(true))}>
+            {armed ? u.resetConfirm : u.resetProgress}
+          </Button>
+        </div>
       </section>
     </div>
   );

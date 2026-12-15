@@ -3,6 +3,11 @@ import type { Lang } from "./strings";
 /** Site-level copy for the three tracks (home, navigation, track intros). */
 export interface SiteText {
   brand: string;
+  loading: string;
+  loadFailed: string;
+  retry: string;
+  menu: string;
+  groups: { learn: string; tools: string };
   heroTitle: string;
   heroSub: string;
   heroCta: string;
@@ -25,6 +30,7 @@ export interface SiteText {
 
 const en: SiteText = {
   brand: "Algorithm Atlas",
+  loading: "Loading…", loadFailed: "This page did not load. Check the connection and try again.", retry: "Try again", menu: "Menu", groups: { learn: "Learn", tools: "Tools" },
   heroTitle: "Math and code, one algorithm at a time.",
   heroSub:
     "SAT math practice, Python problems that run right in your browser, and interactive algorithms you can watch, play and try to beat. Made by a high-school student in Tbilisi.",
@@ -70,6 +76,7 @@ const en: SiteText = {
 
 const ru: SiteText = {
   brand: "Algorithm Atlas",
+  loading: "Загрузка…", loadFailed: "Страница не загрузилась. Проверьте соединение и попробуйте ещё раз.", retry: "Попробовать снова", menu: "Меню", groups: { learn: "Учиться", tools: "Инструменты" },
   heroTitle: "Математика и код: один алгоритм за раз.",
   heroSub:
     "Тренажёр математики SAT, задачи на Python, которые запускаются прямо в браузере, и интерактивные алгоритмы, которые можно смотреть, трогать и пытаться обыграть. Сделал школьник из Тбилиси.",
@@ -115,6 +122,7 @@ const ru: SiteText = {
 
 const ka: SiteText = {
   brand: "Algorithm Atlas",
+  loading: "იტვირთება…", loadFailed: "გვერდი ვერ ჩაიტვირთა. შეამოწმეთ კავშირი და სცადეთ თავიდან.", retry: "თავიდან ცდა", menu: "მენიუ", groups: { learn: "სწავლა", tools: "ხელსაწყოები" },
   heroTitle: "მათემატიკა და კოდი, ალგორითმი ალგორითმის მიყოლებით.",
   heroSub:
     "SAT-ის მათემატიკის სავარჯიშოები, Python-ის ამოცანები, რომლებიც პირდაპირ ბრაუზერში ეშვება, და ინტერაქტიული ალგორითმები, რომელთა ნახვა, შეხება და დამარცხების ცდაც შეგიძლიათ. შექმნა თბილისელმა მოსწავლემ.",

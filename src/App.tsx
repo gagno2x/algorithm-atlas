@@ -6,6 +6,7 @@ import { SmoothScroll } from "./motion/SmoothScroll";
 import { TooltipProvider } from "./ui/Tooltip";
 import { Nav } from "./layout/Nav";
 import { Outro } from "./layout/Outro";
+import { PageBoundary, PageLoading } from "./layout/PageState";
 import { Home } from "./pages/Home";
 import { useRoute } from "./router";
 import { setPageContext } from "./learn/tutor/bus";
@@ -37,19 +38,26 @@ function Page() {
     if (!isLearn(route.section)) setPageContext({ topic: name || s.brand });
   }, [route.section, lang]);
 
+  // Background intensity: livelier on the home page, calm on catalogs, almost none in editors and lessons.
+  const tone =
+    route.section === "home" ? "home" : route.item && ["learn", "python", "sat", "algorithms"].includes(route.section) ? "quiet" : "catalog";
+
   return (
     <>
+      <div className="atlas-field" data-tone={tone} aria-hidden />
       <SmoothScroll />
       <PointerFx />
       <Nav section={route.section} chapter={chapter} />
       <main id="main">
         {route.section === "home" && <Home />}
-        <Suspense fallback={<div className="min-h-[100svh]" />}>
+        <PageBoundary resetKey={route.section}>
+        <Suspense fallback={<PageLoading />}>
           {route.section === "algorithms" && <AlgorithmsPage item={route.item} onChapter={setChapter} />}
           {route.section === "python" && <PythonPage item={route.item} />}
           {route.section === "sat" && <SatPage item={route.item} />}
           {isLearn(route.section) && <LearnApp section={route.section} item={route.item} />}
         </Suspense>
+        </PageBoundary>
       </main>
       <Outro />
       <TutorPanel />
